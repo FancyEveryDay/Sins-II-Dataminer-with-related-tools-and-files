@@ -1,0 +1,69 @@
+{
+    "version": 0,
+    "make_dead_on_parent_buff_made_dead": true,
+    "active_duration": "disruption_on_target_duration",
+    "stacking_limit":
+    {
+        "stacking_limit": "fixed_one",
+        "stacking_limit_met_behavior": "restart_existing_buff"
+    },
+    "stacking_ownership_type": "for_all_players",
+    "restart_other_stacked_buffs_when_started": true,
+    "trigger_event_actions": [
+    {
+        "trigger_event_type": "on_current_spawner_hyperspace_started",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "operator_type": "apply_damage",
+                    "damage_source": "ability",
+                    "damage_affect_type": "hull_only",
+                    "damage_value": "jump_destablization_hull_damage_value",
+                    "penetration_value": "jump_destablization_penetration_value"
+                }]
+            },
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "operator_type": "remove_antimatter",
+                    "antimatter_remove_value": "jump_destablization_antimatter_remove_value"
+                }]
+            }]
+        }
+    },
+    {
+        "trigger_event_type": "on_current_spawner_hyperspace_stopped",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "make_buff_dead"
+            }]
+        }
+    }],
+    "unit_mutations": [
+        "phase_jump_disruption"
+    ],
+    "are_mutations_finite": false,
+    "gui":
+    {
+        "hud_icon": "dlc3_herald_starbase_phase_jump_inhibitor_unit_item_hud_icon",
+        "name": "dlc3_herald_starbase_phase_jump_inhibitor_unit_item_name",
+        "is_expire_time_suppressed": true,
+        "is_visible_within_unit_tooltip": true,
+        "visibility_scope": "negative"
+    }
+}

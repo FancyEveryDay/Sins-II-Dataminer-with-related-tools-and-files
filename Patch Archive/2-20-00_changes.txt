@@ -1,0 +1,392 @@
+________________________________________
+    Entity Changes for Patch 2-20-00    
+________________________________________
+
+
+
+# Advent Changes
+
+## Ability Changes
+
+**Cleanse**
+	active_actions
+		actions
+			actions
+				use_unit_operators_on_units_in_radius_of_unit
+					[NEW] include_radius_origin_unit : False
+
+**Sanctify**
+	gui
+		tooltip_line_groups
+			[NEW] advent_unity_requires_dominant_culture_header : {'header_text': 'advent_unity_requires_dominant_culture_header', 'lines': []}
+
+## Action_data_source Changes
+
+**Cleanse**
+	action_values
+		cleanse_corruption_remove_value
+			action_value
+				transform_unit
+					unit_type : current_spawner -> target
+
+**Sanctify**
+	target_filters
+		sanctify_ai_auto_cast_high_priority_target_filter
+			target_filter
+				constraints
+					[NEW] composite_or : {'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'self'}, {'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'ally'}]}
+		sanctify_ai_auto_cast_low_priority_target_filter
+			target_filter
+				constraints
+					[NEW] composite_or : {'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'self'}, {'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'ally'}]}
+		sanctify_target_filter
+			target_filter
+				[NEW] constraints : [{'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'self'}, {'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'ally'}]}]
+
+## Player Changes
+
+**advent_loyalist**
+	[NEW] retreat_fleet_name_group : retreat_fleet
+	unit_names
+		[NEW] retreat_fleet : {'group_name': 'retreat_fleet', 'localized_text': {'id_prefix': 'fleet_name_retreat'}}
+	ai
+		[NEW] research_priorities : ['advent_unlock_tithe_collector_unit_item', 'advent_unlock_psicredit_mint_unit_item', 'advent_upgrade_tithe_collector_unit_item_0']
+
+**advent_rebel**
+	[NEW] retreat_fleet_name_group : retreat_fleet
+	unit_names
+		[NEW] retreat_fleet : {'group_name': 'retreat_fleet', 'localized_text': {'id_prefix': 'fleet_name_retreat'}}
+	ai
+		[NEW] research_priorities : ['advent_unlock_tithe_collector_unit_item', 'advent_unlock_psicredit_mint_unit_item', 'advent_upgrade_tithe_collector_unit_item_0']
+
+
+# TEC Changes
+
+## Ability Changes
+
+**Flechette Blast**
+	active_actions
+		firing_angle : 20.0 -> 10.0
+
+## Action_data_source Changes
+
+**Flechette Blast**
+	action_values
+		[REMOVED] flechette_blast_arc_angle_value : {'action_value_id': 'flechette_blast_arc_angle_value', 'action_value': {'values': [30.0]}}
+
+## Buff Changes
+
+**Ablative Armor**
+	trigger_event_actions
+		on_try_prevent_damage
+			action_group
+				constraint
+					constraints
+						weapon_has_weapon_tag
+							[NEW] weapon : trigger_event_weapon
+							[REMOVED] weapon : trigger_event_weapon
+
+**Flechette Blast**
+	trigger_event_actions
+		on_buff_started
+			action_group
+				actions
+					use_unit_operators_on_units_in_arc_of_unit
+						[NEW] arc_half_angle_value : flechette_blast_arc_half_angle_value
+						[REMOVED] arc_angle_value : flechette_blast_arc_angle_value
+
+**Reactive Plating**
+	trigger_event_actions
+		on_try_prevent_damage
+			action_group
+				constraint
+					constraints
+						weapon_has_weapon_tag
+							[NEW] weapon : trigger_event_weapon
+							[REMOVED] weapon : trigger_event_weapon
+
+## Unit Changes
+
+**Ankylon Titan**
+	item_builds
+		9
+			build_group
+				[REMOVED] trader_loyalist_titan_shield_array
+				[NEW] trader_loyalist_titan_planetary_shield_array
+
+## Player Changes
+
+**trader_loyalist**
+	[NEW] retreat_fleet_name_group : retreat_fleet
+	unit_names
+		[NEW] retreat_fleet : {'group_name': 'retreat_fleet', 'localized_text': {'id_prefix': 'fleet_name_retreat'}}
+
+**trader_rebel**
+	[NEW] retreat_fleet_name_group : retreat_fleet
+	unit_names
+		[NEW] retreat_fleet : {'group_name': 'retreat_fleet', 'localized_text': {'id_prefix': 'fleet_name_retreat'}}
+
+
+# Vasari Changes
+
+## Action_data_source Changes
+
+**The Maw**
+	action_values
+		[REMOVED] the_maw_arc_angle_value : {'action_value_id': 'the_maw_arc_angle_value', 'action_value': {'values': [60.0, 60.0, 60.0]}}
+
+## Buff Changes
+
+**vasari_loyalist_titan_the_maw_on_self**
+	time_actions
+		the_maw_consume_execution_interval_value
+			action_group
+				actions
+					use_unit_operators_on_units_in_arc_of_unit
+						[NEW] arc_half_angle_value : the_maw_arc_half_angle_value
+						[REMOVED] arc_angle_value : the_maw_arc_angle_value
+	trigger_event_actions
+		on_buff_started
+			action_group
+				actions
+					use_unit_operators_on_units_in_arc_of_unit
+						[NEW] arc_half_angle_value : the_maw_arc_half_angle_value
+						[REMOVED] arc_angle_value : the_maw_arc_angle_value
+
+## Player Changes
+
+**vasari_loyalist**
+	[NEW] retreat_fleet_name_group : retreat_fleet
+	unit_names
+		[NEW] retreat_fleet : {'group_name': 'retreat_fleet', 'localized_text': {'id_prefix': 'fleet_name_retreat'}}
+
+**vasari_rebel**
+	[NEW] retreat_fleet_name_group : retreat_fleet
+	unit_names
+		[NEW] retreat_fleet : {'group_name': 'retreat_fleet', 'localized_text': {'id_prefix': 'fleet_name_retreat'}}
+
+
+# Dlc3_herald Changes
+
+## Ability Changes
+
+**Continuity Field**
+	gui
+		tooltip_line_groups
+			tooltip.ability.on_activation
+				lines
+					buff_unit_modifier
+						unit_modifier_id : continuity_field_corruption_overflow_modifier -> continuity_field_max_overflow_shield_modifier
+
+**Phasic Wave**
+	active_actions
+		firing_angle : 20.0 -> 5.0
+
+## Action_data_source Changes
+
+**Continuity Field**
+	target_filters
+		continuity_field_target_filter
+			target_filter
+				constraints
+					composite_not
+						constraint
+							buff : dlc3_herald_super_continuity_field_passive_on_target_invulnerable -> dlc3_herald_phase_echo_marker
+							[NEW] include_pending_buffs : True
+	action_values
+		continuity_field_cooldown_time_value
+			action_value
+				values
+					0 : 90.0 -> 120.0
+					1 : 90.0 -> 120.0
+					2 : 90.0 -> 120.0
+					3 : 90.0 -> 120.0
+					4 : 90.0 -> 120.0
+		[NEW] continuity_field_max_overflow_shield_points_per_max_corruption_value : {'action_value_id': 'continuity_field_max_overflow_shield_points_per_max_corruption_value', 'action_value': {'values': [1.0, 1.0, 1.0, 1.0, 1.0]}}
+		continuity_field_phase_echo_chance
+			action_value
+				values
+					0 : 0.35 -> 0.2
+					1 : 0.4 -> 0.25
+					2 : 0.45 -> 0.3
+					3 : 0.5 -> 0.4
+					4 : 0.75 -> 0.5
+	buff_unit_modifiers
+		[NEW] continuity_field_max_overflow_shield_modifier : {'buff_unit_modifier_id': 'continuity_field_max_overflow_shield_modifier', 'buff_unit_modifier': {'modifier_type': 'max_overflow_shield_points_per_max_corruption', 'value_behavior': 'additive', 'value_id': 'continuity_field_max_overflow_shield_points_per_max_corruption_value'}}
+
+**Phasic Wave**
+	action_values
+		[REMOVED] phasic_wave_arc_angle_value : {'action_value_id': 'phasic_wave_arc_angle_value', 'action_value': {'values': [15.0, 15.0, 15.0, 15.0, 15.0]}}
+
+## Buff Changes
+
+**[NEW] dlc3_herald_phase_echo_marker**
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+
+**dlc3_herald_attack_corvette_corrupt_recursion_on_self**
+	trigger_event_actions
+		on_current_spawner_try_make_dead
+			action_group
+				constraint
+					constraints
+						[NEW] composite_or : {'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_attack_corvette_corrupt_recursion_on_self_invulnerable', 'include_pending_buffs': True}}, {'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_phase_echo_marker', 'include_pending_buffs': True}}}]}
+				actions
+					use_unit_operators_on_single_unit
+						[NEW] constraint : {'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_attack_corvette_corrupt_recursion_on_self_invulnerable', 'include_pending_buffs': True}}}
+						operators
+							apply_buff
+								buff : dlc3_herald_attack_corvette_corrupt_recursion_on_self_invulnerable -> dlc3_herald_phase_echo_marker
+
+**dlc3_herald_battle_capital_ship_persistence_on_self**
+	trigger_event_actions
+		on_current_spawner_try_make_dead
+			action_group
+				constraint
+					constraint_type : value_comparison -> composite_and
+					[NEW] constraints : [{'constraint_type': 'value_comparison', 'value_a': 'persistence_was_invulnerable_value', 'comparison_type': 'equal_to', 'value_b': 'fixed_zero'}, {'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_battle_capital_ship_persistence_on_self_invulnerable', 'include_pending_buffs': True}}, {'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_phase_echo_marker', 'include_pending_buffs': True}}}]}]
+					[REMOVED] value_a : persistence_was_invulnerable_value
+					[REMOVED] comparison_type : equal_to
+					[REMOVED] value_b : fixed_zero
+				actions
+					use_unit_operators_on_single_unit
+						[NEW] constraint : {'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_battle_capital_ship_persistence_on_self_invulnerable', 'include_pending_buffs': True}}}
+						operators
+							apply_buff
+								buff : dlc3_herald_battle_capital_ship_persistence_on_self_invulnerable -> dlc3_herald_phase_echo_marker
+
+**dlc3_herald_super_continuity_field_active**
+	trigger_event_actions
+		on_buff_started
+			action_group
+				actions
+					[NEW] use_unit_operators_on_units_in_radius_of_unit : {'action_type': 'use_unit_operators_on_units_in_radius_of_unit', 'radius_origin_unit': {'unit_type': 'current_spawner'}, 'radius_value': 'continuity_field_radius_value', 'operators': [{'constraint': {'constraint_type': 'unit_passes_target_filter', 'unit': {'unit_type': 'operand_destination'}, 'target_filter_id': 'continuity_field_active_target_filter'}, 'operator_type': 'reset_overflow_shield_points_budget'}]}
+
+**dlc3_herald_super_continuity_field_active_on_target**
+	unit_modifiers
+		[NEW] continuity_field_max_overflow_shield_modifier : {'buff_unit_modifier_id': 'continuity_field_max_overflow_shield_modifier'}
+	gui
+		tooltip_line_groups
+			lines
+				buff_unit_modifier
+					unit_modifier_id : continuity_field_corruption_overflow_modifier -> continuity_field_max_overflow_shield_modifier
+
+**dlc3_herald_super_continuity_field_passive_on_target**
+	trigger_event_actions
+		on_current_spawner_try_make_dead
+			action_group
+				constraint
+					constraints
+						[NEW] composite_or : {'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_super_continuity_field_passive_on_target_invulnerable', 'include_pending_buffs': True}}, {'constraint_type': 'composite_and', 'constraints': [{'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_phase_echo_marker', 'include_pending_buffs': True}}}, {'constraint_type': 'random_chance', 'chance_value': 'continuity_field_proc_chance_value'}]}]}
+						[REMOVED] random_chance : {'constraint_type': 'random_chance', 'chance_value': 'continuity_field_proc_chance_value'}
+				actions
+					use_unit_operators_on_single_unit
+						[NEW] constraint : {'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_super_continuity_field_passive_on_target_invulnerable', 'include_pending_buffs': True}}}
+						operators
+							[NEW] 2 : {'operator_type': 'apply_buff', 'buff': 'dlc3_herald_phase_echo_marker'}
+
+**dlc3_herald_super_continuity_field_passive_on_target_invulnerable**
+	trigger_event_actions
+		on_buff_started
+			action_group
+				actions
+					[NEW] use_unit_operators_on_single_unit : {'action_type': 'use_unit_operators_on_single_unit', 'destination_unit': {'unit_type': 'current_spawner'}, 'operators': [{'operator_type': 'apply_buff', 'buff': 'dlc3_herald_phase_echo_marker'}]}
+
+**dlc3_herald_super_phasic_wave_on_self**
+	trigger_event_actions
+		on_buff_started
+			action_group
+				actions
+					use_unit_operators_on_units_in_arc_of_unit
+						[NEW] arc_half_angle_value : phasic_wave_arc_half_angle_value
+						[REMOVED] arc_angle_value : phasic_wave_arc_angle_value
+
+**dlc3_herald_unlock_afterimage_on_self**
+	trigger_event_actions
+		on_current_spawner_try_make_dead
+			action_group
+				constraint
+					constraints
+						[NEW] composite_or : {'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_unlock_afterimage_on_self_invulnerable', 'include_pending_buffs': True}}, {'constraint_type': 'composite_and', 'constraints': [{'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_phase_echo_marker', 'include_pending_buffs': True}}}, {'constraint_type': 'random_chance', 'chance_value': 'afterimage_proc_chance_value'}]}]}
+						[REMOVED] random_chance : {'constraint_type': 'random_chance', 'chance_value': 'afterimage_proc_chance_value'}
+				actions
+					use_unit_operators_on_single_unit
+						[NEW] constraint : {'constraint_type': 'unit_passes_unit_constraint', 'unit': {'unit_type': 'current_spawner'}, 'unit_constraint': {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'has_buff', 'buff': 'dlc3_herald_unlock_afterimage_on_self_invulnerable', 'include_pending_buffs': True}}}
+						operators
+							apply_buff
+								buff : dlc3_herald_unlock_afterimage_on_self_invulnerable -> dlc3_herald_phase_echo_marker
+
+## Unit Changes
+
+**Kalizaeth Profaner**
+	[REMOVED] item_builds : [{'build_group': ['trader_antimatter_engine', 'trader_missile_guidance_computer', 'trader_rapid_autoloader', 'trader_reserve_squadron_hangar'], 'weight': 10.0}, {'build_group': ['trader_flak_burst'], 'weight': 8.0}, {'build_group': ['trader_antimatter_engine'], 'weight': 8.0}, {'build_group': ['trader_missile_armor', 'trader_salvage_kit'], 'weight': 5.0}, {'build_group': ['trader_beam_armor', 'trader_salvage_kit'], 'weight': 5.0}, {'build_group': ['trader_reserve_squadron_hangar'], 'weight': 5.0}, {'build_group': ['trader_radiation_bomb'], 'weight': 3.0}, {'build_group': ['trader_capital_ship_insurance']}]
+
+**Lakhaziel Archon**
+	[REMOVED] item_builds : [{'build_group': ['trader_flak_burst', 'trader_rapid_autoloader', 'trader_targeting_array'], 'weight': 10.0}, {'build_group': ['trader_flak_burst'], 'weight': 8.0}, {'build_group': ['trader_reserve_squadron_hangar'], 'weight': 5.0}, {'build_group': ['trader_beam_armor', 'trader_salvage_kit'], 'weight': 5.0}, {'build_group': ['trader_beam_armor'], 'weight': 5.0}, {'build_group': ['trader_heavy_armor'], 'weight': 5.0}, {'build_group': ['trader_salvage_kit'], 'weight': 5.0}, {'build_group': ['trader_radiation_bomb'], 'weight': 3.0}, {'build_group': ['trader_salvage_kit'], 'weight': 3.0}, {'build_group': ['trader_capital_ship_insurance']}]
+
+**Zhaltharien Anathema**
+	[REMOVED] item_builds : [{'build_group': ['trader_rebel_titan_unlock_rail_gun_weapon'], 'weight': 10.0}, {'build_group': ['trader_heavy_gauss_slugs', 'trader_rapid_autoloader', 'trader_targeting_array'], 'weight': 8.0}, {'build_group': ['trader_missile_guidance_computer', 'trader_rebel_titan_unlock_missile_weapon'], 'weight': 8.0}, {'build_group': ['trader_heavy_armor', 'trader_rebel_titan_hull_plating_0', 'trader_rebel_titan_hull_plating_1'], 'weight': 8.0}, {'build_group': ['trader_rebel_titan_hangar'], 'weight': 8.0}, {'build_group': ['trader_flak_burst'], 'weight': 5.0}, {'build_group': ['trader_missile_armor'], 'weight': 5.0}, {'build_group': ['trader_beam_armor'], 'weight': 5.0}, {'build_group': ['trader_combat_repair_system'], 'weight': 5.0}, {'build_group': ['trader_antimatter_engine'], 'weight': 3.0}, {'build_group': ['pranast_armored_citadel']}]
+
+## Loadout Changes
+
+**Thalkerin Revenant**
+	loadouts
+		default
+			required_items
+				0
+					candidates
+						[NEW] dlc3_herald_infused_armor : {'item': 'dlc3_herald_infused_armor', 'priority': 2}
+						[NEW] dlc3_herald_metamorphic_structure : {'item': 'dlc3_herald_metamorphic_structure', 'priority': 2}
+						[NEW] dlc3_herald_dissipation_field : {'item': 'dlc3_herald_dissipation_field', 'priority': 1}
+						[REMOVED] dlc3_herald_cloak_generator : {'item': 'dlc3_herald_cloak_generator', 'priority': 10}
+				[NEW] 1 : {'slot_index': 1, 'candidates': [{'item': 'dlc3_herald_null_catalyst', 'priority': 2}, {'item': 'dlc3_herald_immolation_beam', 'priority': 2}, {'item': 'dlc3_herald_cloak_detector_array', 'priority': 1}]}
+				[NEW] 2 : {'slot_index': 2, 'candidates': [{'item': 'dlc3_herald_safeguard', 'priority': 2}, {'item': 'dlc3_herald_energized_lattice', 'priority': 2}, {'item': 'dlc3_herald_infused_reactor', 'priority': 1}]}
+				[NEW] 3 : {'slot_index': 3, 'candidates': [{'item': 'dlc3_herald_antimatter_osmosis', 'priority': 2}, {'item': 'dlc3_herald_movement_boost_field', 'priority': 1}]}
+		cloak_detector_response
+			required_items
+				0
+					candidates
+						[NEW] dlc3_herald_cloak_detector_array : {'item': 'dlc3_herald_cloak_detector_array', 'priority': 10}
+						[REMOVED] dlc3_herald_cloak_generator : {'item': 'dlc3_herald_cloak_generator', 'priority': 10}
+				1
+					candidates
+						[NEW] dlc3_herald_infused_armor : {'item': 'dlc3_herald_infused_armor', 'priority': 2}
+						[NEW] dlc3_herald_metamorphic_structure : {'item': 'dlc3_herald_metamorphic_structure', 'priority': 2}
+						[NEW] dlc3_herald_dissipation_field : {'item': 'dlc3_herald_dissipation_field', 'priority': 1}
+						[REMOVED] dlc3_herald_cloak_detector_array : {'item': 'dlc3_herald_cloak_detector_array', 'priority': 10}
+				[NEW] 2 : {'slot_index': 2, 'candidates': [{'item': 'dlc3_herald_null_catalyst', 'priority': 2}, {'item': 'dlc3_herald_immolation_beam', 'priority': 2}]}
+				[NEW] 3 : {'slot_index': 3, 'candidates': [{'item': 'dlc3_herald_safeguard', 'priority': 2}, {'item': 'dlc3_herald_energized_lattice', 'priority': 2}, {'item': 'dlc3_herald_infused_reactor', 'priority': 1}]}
+
+## Player Changes
+
+**dlc3_herald**
+	[NEW] retreat_fleet_name_group : retreat_fleet
+	unit_names
+		[NEW] retreat_fleet : {'group_name': 'retreat_fleet', 'localized_text': {'id_prefix': 'fleet_name_retreat'}}
+
+
+# Viturak Changes
+
+
+# Pirate Changes
+
+
+# Pranast Changes
+
+
+# Jiskun Changes
+
+
+# Eivonns Changes
+
+
+# Aluxian Changes
+
+
+# Ancient Changes
+
+
+# Artifact Changes

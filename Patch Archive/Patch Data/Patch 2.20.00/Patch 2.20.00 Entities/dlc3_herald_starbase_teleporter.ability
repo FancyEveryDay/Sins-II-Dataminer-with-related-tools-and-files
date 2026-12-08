@@ -1,0 +1,58 @@
+{
+    "version": 0,
+    "action_data_source": "dlc3_herald_starbase_teleporter",
+    "level_source": "unit_item",
+    "active_actions":
+    {
+        "cooldown_time": "starbase_teleport_cooldown_time_value",
+        "stop_use_type": "on_spawned_buff_removed",
+        "actions":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_starbase_teleporter_charge_up"
+                }]
+            }]
+        },
+        "targeting_type": "position_targeted",
+        "targeting_ui": "pick_gravity_well",
+        "position_target_gravity_well_must_be_fully_detected": true,
+        "position_target_relocates_owner_unit": true,
+        "between_gravity_well_range": "starbase_teleport_range_value",
+        "watched_buff": "dlc3_herald_starbase_teleporter_charge_up"
+    },
+    "gui":
+    {
+        "targeting":
+        {
+            "targeting_type": "between_gravity_well_range",
+            "values":
+            {
+                "range": "starbase_teleport_range_value"
+            }
+        },
+        "tooltip_line_groups": [
+        {
+            "lines": [
+            {
+                "rendering_type": "single_line",
+                "label_text": "tooltip.ability.teleport_to_target",
+                "value_color": "positive"
+            },
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.charge_up_time",
+                "value_id": "starbase_teleport_charge_up_duration_value",
+                "value_suffix": "seconds"
+            }]
+        }]
+    }
+}

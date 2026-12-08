@@ -1,0 +1,153 @@
+{
+    "version": 0,
+    "level_count": 5,
+    "per_buff_memory_declaration":
+    {
+        "float_variable_ids": [
+            "purged_corruption",
+            "charged_corruption"]
+    },
+    "target_filters": [
+    {
+        "target_filter_id": "entropic_beam_auto_cast_high_priority_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "capital_ship",
+                "starbase",
+                "super_capital_ship",
+                "titan"
+            ],
+            "ownerships": [
+                "enemy"
+            ],
+            "constraints": [
+            {
+                "constraint_type": "is_always_a_threat"
+            }]
+        }
+    },
+    {
+        "target_filter_id": "entropic_beam_auto_cast_low_priority_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "cruiser",
+                "frigate",
+                "structure"
+            ],
+            "ownerships": [
+                "enemy"
+            ],
+            "constraints": [
+            {
+                "constraint_type": "is_always_a_threat"
+            }]
+        }
+    },
+    {
+        "target_filter_id": "entropic_beam_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "capital_ship",
+                "cruiser",
+                "frigate",
+                "starbase",
+                "structure",
+                "super_capital_ship",
+                "titan"
+            ],
+            "ownerships": [
+                "enemy"]
+        }
+    }],
+    "action_values": [
+    {
+        "action_value_id": "entropic_beam_activation_corruption_gain_value",
+        "action_value":
+        {
+            "transform_type": "source_ability_antimatter_cost",
+            "values": [1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_antimatter_cost_value",
+        "action_value":
+        {
+            "values": [85.0, 90.0, 95.0, 100.0, 110.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_charge_value",
+        "action_value":
+        {
+            "values": [4.0, 4.0, 4.0, 4.0, 4.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_cooldown_time_value",
+        "action_value":
+        {
+            "values": [40.0, 36.0, 32.0, 28.0, 20.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_damage_rate_value",
+        "action_value":
+        {
+            "values": [400.0, 500.0, 600.0, 750.0, 1000.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_penetration_value",
+        "action_value":
+        {
+            "values": [500.0, 500.0, 500.0, 500.0, 500.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_execution_interval_count_value",
+        "action_value":
+        {
+            "values": [4.0, 4.0, 4.0, 4.0, 4.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_range_value",
+        "action_value":
+        {
+            "values": [10000.0, 10000.0, 10000.0, 10000.0, 10000.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_corruption_remove_value",
+        "action_value":
+        {
+            "transform_type": "per_max_corruption",
+            "transform_unit":
+            {
+                "unit_type": "current_spawner"
+            },
+            "values": [0.25, 0.25, 0.25, 0.25, 0.25]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_corruption_charge_value",
+        "action_value":
+        {
+            "transform_type": "current_buff_memory_value",
+            "memory_float_variable_id": "purged_corruption",
+            "values": [1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+    },
+    {
+        "action_value_id": "entropic_beam_corruption_damage_rate_value",
+        "action_value":
+        {
+            "transform_type": "current_buff_memory_value",
+            "memory_float_variable_id": "charged_corruption",
+            "values": [0.25, 0.25, 0.25, 0.25, 0.25]
+        }
+    }]
+}

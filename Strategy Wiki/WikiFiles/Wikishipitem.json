@@ -1874,8 +1874,8 @@
   "build_group_id": "defense",
   "ability": "Alutar Safeguard Shield Unit Item",
   "unit_modifiers": [
-   "Shield Burst Restore Cooldown -25.0%",
-   "Shield Burst Restore Points +25.0%"
+   "Shield Burst Restore Cooldown -20.0%",
+   "Shield Burst Restore Points +20.0%"
   ],
   "item_ai_valuation": 500.0,
   "id": "alutar_safeguard_shield.unit_item",
@@ -2497,6 +2497,40 @@
   "quarnium": null,
   "unit_modifiers": null
  },
+ "Eidolon Additional Armor": {
+  "version": 0,
+  "item_type": "ship_component",
+  "hud_icon": "dlc3_herald_super_capital_ship_armor_0_hud_icon",
+  "tooltip_picture": "dlc3_herald_super_capital_ship_armor_0_tooltip_picture",
+  "name": "Additional Armor",
+  "description": "Increases the Command Ship's defensive attributes.",
+  "build_time": 60.0,
+  "required_unit_tags": [
+   "super_capital_ship"
+  ],
+  "required_item_access_tags": [
+   "dlc3_herald_super_capital_ship"
+  ],
+  "max_count_on_unit": 1,
+  "build_group_id": "defense",
+  "unit_modifiers": [
+   "Max. Armor Points +25.0%",
+   "Armor Regeneration In Combat +0.25",
+   "Armor Strength +25.0"
+  ],
+  "id": "dlc3_herald_super_capital_ship_armor_0.unit_item",
+  "race": "Eidolon",
+  "credits": 1000.0,
+  "metal": 175.0,
+  "crystal": 100.0,
+  "andvar": null,
+  "tauranite": null,
+  "indurium": null,
+  "kalanide": null,
+  "quarnium": null,
+  "ability": null,
+  "weapon_modifiers": null
+ },
  "Eidolon Additional Armor I": {
   "version": 0,
   "item_type": "ship_component",
@@ -2577,6 +2611,45 @@
   "andvar": null,
   "tauranite": null,
   "indurium": 1,
+  "kalanide": null,
+  "quarnium": null,
+  "ability": null,
+  "weapon_modifiers": null
+ },
+ "Eidolon Additional Engine": {
+  "version": 0,
+  "item_type": "ship_component",
+  "hud_icon": "dlc3_herald_super_capital_ship_tail_engine_hud_icon",
+  "tooltip_picture": "dlc3_herald_super_capital_ship_tail_engine_tooltip_picture",
+  "name": "Additional Engine",
+  "description": "Increases the Command Ship's movement attributes.",
+  "build_time": 60.0,
+  "required_unit_tags": [
+   "super_capital_ship"
+  ],
+  "required_item_access_tags": [
+   "dlc3_herald_super_capital_ship"
+  ],
+  "max_count_on_unit": 1,
+  "other_item_requirements": {
+   "mutually_exclusive_items": [
+    "dlc3_herald_super_capital_ship_back_temporal_echoes"
+   ]
+  },
+  "build_group_id": "utility",
+  "unit_modifiers": [
+   "Max. Speed +20.0%",
+   "Max. Acceleration +25.0%",
+   "Max. Turn Speed +25.0%"
+  ],
+  "id": "dlc3_herald_super_capital_ship_tail_engine.unit_item",
+  "race": "Eidolon",
+  "credits": 1000.0,
+  "metal": 175.0,
+  "crystal": 100.0,
+  "andvar": null,
+  "tauranite": null,
+  "indurium": null,
   "kalanide": null,
   "quarnium": null,
   "ability": null,
@@ -2973,7 +3046,7 @@
   "hud_icon": "dlc3_herald_starbase_teleporter_unit_item_hud_icon",
   "tooltip_picture": "dlc3_herald_starbase_teleporter_unit_item_tooltip_picture",
   "name": "Dimensional Shifter",
-  "description": "Temporarily shifts the starbase into a deep phase space layer in order to relocate it to the target planet.",
+  "description": "Temporarily shifts the starbase into a deep phase space layer in order to relocate it to the target planet.\\n\\nSelect a visible location in the target gravity well to begin the relocation charge up.",
   "build_time": 120.0,
   "required_unit_tags": [
    "starbase"
@@ -3066,6 +3139,45 @@
   "tauranite": null,
   "indurium": null,
   "kalanide": 1,
+  "quarnium": null,
+  "ability": null,
+  "weapon_modifiers": null
+ },
+ "Eidolon Enhanced Shield Generator": {
+  "version": 0,
+  "item_type": "ship_component",
+  "hud_icon": "dlc3_herald_super_capital_ship_tail_shield_hud_icon",
+  "tooltip_picture": "dlc3_herald_super_capital_ship_tail_shield_tooltip_picture",
+  "name": "Enhanced Shield Generator",
+  "description": "Increases the Command Ship's defensive attributes.",
+  "build_time": 60.0,
+  "required_unit_tags": [
+   "super_capital_ship"
+  ],
+  "required_item_access_tags": [
+   "dlc3_herald_super_capital_ship"
+  ],
+  "max_count_on_unit": 1,
+  "other_item_requirements": {
+   "mutually_exclusive_items": [
+    "dlc3_herald_super_capital_ship_back_cloak"
+   ]
+  },
+  "build_group_id": "defense",
+  "unit_modifiers": [
+   "Max. Shield Points +25.0%",
+   "Shield Regeneration In Combat +25.0%",
+   "Shield Burst Restore Points +25.0%"
+  ],
+  "id": "dlc3_herald_super_capital_ship_tail_shield.unit_item",
+  "race": "Eidolon",
+  "credits": 1000.0,
+  "metal": 175.0,
+  "crystal": 100.0,
+  "andvar": null,
+  "tauranite": null,
+  "indurium": null,
+  "kalanide": null,
   "quarnium": null,
   "ability": null,
   "weapon_modifiers": null
@@ -3578,6 +3690,39 @@
   "weapon_modifiers": null,
   "unit_modifiers": null
  },
+ "Eidolon Observation Array": {
+  "version": 0,
+  "item_type": "ship_component",
+  "hud_icon": "dlc3_herald_super_capital_ship_chin_detector_hud_icon",
+  "tooltip_picture": "dlc3_herald_super_capital_ship_chin_detector_tooltip_picture",
+  "name": "Observation Array",
+  "description": "This mobile dimensional observation array allows the Scion to detect nearby cloaked ships or observe phase lane and planetary activity nearby.",
+  "build_time": 60.0,
+  "required_unit_tags": [
+   "super_capital_ship"
+  ],
+  "required_item_access_tags": [
+   "dlc3_herald_super_capital_ship"
+  ],
+  "max_count_on_unit": 1,
+  "build_group_id": "utility",
+  "unit_modifiers": [
+   "Detection Quality +5.0",
+   "Detection Range +20000.0"
+  ],
+  "ability": "Dlc3 Herald Super Capital Ship Chin Detector",
+  "id": "dlc3_herald_super_capital_ship_chin_detector.unit_item",
+  "race": "Eidolon",
+  "credits": 1000.0,
+  "metal": 175.0,
+  "crystal": 100.0,
+  "andvar": null,
+  "tauranite": null,
+  "indurium": null,
+  "kalanide": null,
+  "quarnium": null,
+  "weapon_modifiers": null
+ },
  "Eidolon Phase Cannon Array": {
   "version": 0,
   "item_type": "ship_component",
@@ -3628,11 +3773,7 @@
   "exotic_price": [
    {
     "exotic_type": "utility",
-    "count": 3
-   },
-   {
-    "exotic_type": "ultimate",
-    "count": 1
+    "count": 2
    }
   ],
   "required_unit_tags": [
@@ -3643,6 +3784,7 @@
    "Phase Destabilizer Design"
   ],
   "build_group_id": "utility",
+  "ability": "Dlc3 Herald Starbase Phase Jump Inhibitor Jump Destablization",
   "id": "dlc3_herald_starbase_phase_jump_inhibitor.unit_item",
   "race": "Eidolon",
   "credits": 0,
@@ -3651,9 +3793,8 @@
   "andvar": null,
   "tauranite": null,
   "indurium": null,
-  "kalanide": 3,
-  "quarnium": 1,
-  "ability": null,
+  "kalanide": 2,
+  "quarnium": null,
   "weapon_modifiers": null,
   "unit_modifiers": null
  },
@@ -3765,6 +3906,51 @@
   "weapon_modifiers": null,
   "unit_modifiers": null
  },
+ "Eidolon Scion Cloak Generator": {
+  "version": 0,
+  "required_product": "dlc_Herald",
+  "item_type": "ship_component",
+  "hud_icon": "dlc3_herald_super_capital_ship_back_cloak_hud_icon",
+  "tooltip_picture": "dlc3_herald_super_capital_ship_back_cloak_tooltip_picture",
+  "name": "Scion Cloak Generator",
+  "description": "Allows the Command Ship to cloak.",
+  "build_time": 60.0,
+  "exotic_price": [
+   {
+    "exotic_type": "ultimate",
+    "count": 3
+   }
+  ],
+  "required_unit_tags": [
+   "super_capital_ship"
+  ],
+  "required_item_access_tags": [
+   "dlc3_herald_super_capital_ship"
+  ],
+  "max_count_on_unit": 1,
+  "other_item_requirements": {
+   "mutually_exclusive_items": [
+    "dlc3_herald_super_capital_ship_tail_shield"
+   ]
+  },
+  "build_prerequisites": [
+   "Scion Cloak Generator Design"
+  ],
+  "build_group_id": "utility",
+  "ability": "Dlc3 Herald Super Capital Ship Back Cloak",
+  "id": "dlc3_herald_super_capital_ship_back_cloak.unit_item",
+  "race": "Eidolon",
+  "credits": 1000.0,
+  "metal": 175.0,
+  "crystal": 100.0,
+  "andvar": null,
+  "tauranite": null,
+  "indurium": null,
+  "kalanide": null,
+  "quarnium": 3,
+  "weapon_modifiers": null,
+  "unit_modifiers": null
+ },
  "Eidolon Starbase Null Beams": {
   "version": 0,
   "item_type": "ship_component",
@@ -3819,6 +4005,60 @@
   "weapon_modifiers": null,
   "unit_modifiers": null
  },
+ "Eidolon Stellar Shrouding Beam": {
+  "version": 0,
+  "required_product": "dlc_Herald",
+  "item_type": "ship_component",
+  "hud_icon": "dlc3_herald_stellar_shrouding_beam_hud_icon",
+  "tooltip_picture": "dlc3_herald_stellar_shrouding_beam_tooltip_picture",
+  "name": "Stellar Shrouding Beam",
+  "description": "Focuses the Scion's corruption into the heart of a fully corrupted star. Shrouding is a channel: the Scion must hold the beam on the star for the whole duration, with its weapons offline. If the channel breaks the shroud holds for 5 minutes and then unravels until a Scion resumes it. Rifts open at nearby gravity wells as it progresses and throughout the system when it completes, and the star becomes a Dark Star, heralding Eidolon victory.",
+  "build_time": 120.0,
+  "exotic_price": [
+   {
+    "exotic_type": "offense",
+    "count": 5
+   },
+   {
+    "exotic_type": "defense",
+    "count": 5
+   },
+   {
+    "exotic_type": "utility",
+    "count": 5
+   },
+   {
+    "exotic_type": "economic",
+    "count": 5
+   },
+   {
+    "exotic_type": "ultimate",
+    "count": 10
+   }
+  ],
+  "required_unit_tags": [
+   "super_capital_ship"
+  ],
+  "max_count_on_unit": 1,
+  "build_prerequisites": [
+   "Stellar Shrouding Beam Blueprint"
+  ],
+  "build_group_id": "utility",
+  "ability": "Stellar Shrouding",
+  "is_factional_victory_item": true,
+  "id": "dlc3_herald_stellar_shrouding_beam.unit_item",
+  "race": "Eidolon",
+  "credits": 50000,
+  "metal": 40000,
+  "crystal": 40000,
+  "andvar": 5,
+  "tauranite": 5,
+  "indurium": 5,
+  "kalanide": 5,
+  "quarnium": 10,
+  "weapon_modifiers": null,
+  "unit_modifiers": null
+ },
  "Eidolon Stigmata Projector": {
   "version": 0,
   "required_product": "dlc_Herald",
@@ -3855,6 +4095,44 @@
   "indurium": 1,
   "kalanide": null,
   "quarnium": null,
+  "weapon_modifiers": null,
+  "unit_modifiers": null
+ },
+ "Eidolon Temporal Echo Device": {
+  "version": 0,
+  "item_type": "ship_component",
+  "hud_icon": "dlc3_herald_super_capital_ship_back_temporal_echoes_hud_icon",
+  "tooltip_picture": "dlc3_herald_super_capital_ship_back_temporal_echoes_tooltip_picture",
+  "name": "Temporal Echo Device",
+  "description": "Empowers Continuity Field to create a duplicate of a unit whenever it triggers a Phase Echo.",
+  "build_time": 60.0,
+  "required_unit_tags": [
+   "super_capital_ship"
+  ],
+  "required_item_access_tags": [
+   "dlc3_herald_super_capital_ship"
+  ],
+  "max_count_on_unit": 1,
+  "other_item_requirements": {
+   "mutually_exclusive_items": [
+    "dlc3_herald_super_capital_ship_tail_engine"
+   ]
+  },
+  "build_group_id": "utility",
+  "unit_mutations": [
+   "temporal_echoes_equipped"
+  ],
+  "id": "dlc3_herald_super_capital_ship_back_temporal_echoes.unit_item",
+  "race": "Eidolon",
+  "credits": 1000.0,
+  "metal": 175.0,
+  "crystal": 100.0,
+  "andvar": null,
+  "tauranite": null,
+  "indurium": null,
+  "kalanide": null,
+  "quarnium": null,
+  "ability": null,
   "weapon_modifiers": null,
   "unit_modifiers": null
  },
@@ -3953,7 +4231,7 @@
   "weapon_modifiers": null,
   "unit_modifiers": null
  },
- "Pirate Boarding Crew": {
+ "Pirates! Boarding Crew": {
   "version": 0,
   "item_type": "ship_component",
   "hud_icon": "pirate_boarding_crew_hud_icon",
@@ -3975,7 +4253,7 @@
   "ability": "Pirate Boarding Crew",
   "item_ai_valuation": 500.0,
   "id": "pirate_boarding_crew.unit_item",
-  "race": "Pirate",
+  "race": "Pirates!",
   "credits": 0,
   "metal": 0,
   "crystal": 0,
@@ -3987,7 +4265,7 @@
   "weapon_modifiers": null,
   "unit_modifiers": null
  },
- "Pirate Looting Crew": {
+ "Pirates! Looting Crew": {
   "version": 0,
   "item_type": "ship_component",
   "hud_icon": "pirate_looting_crew_hud_icon",
@@ -4006,7 +4284,7 @@
   "ability": "Pirate Looting Crew",
   "item_ai_valuation": 200.0,
   "id": "pirate_looting_crew.unit_item",
-  "race": "Pirate",
+  "race": "Pirates!",
   "credits": 0,
   "metal": 0,
   "crystal": 0,
@@ -7082,7 +7360,7 @@
   "hud_icon": "vasari_rebel_titan_improve_gravity_pulse_unit_item_hud_icon",
   "tooltip_picture": "vasari_rebel_titan_improve_gravity_pulse_unit_item_tooltip_picture",
   "name": "Gravity Pulse Enhancer",
-  "description": "Improves of the radius of effect of Gravity Pulse.",
+  "description": "Improves the radius of effect of Gravity Pulse.",
   "build_time": 120.0,
   "required_unit_tags": [
    "titan"
@@ -8295,12 +8573,16 @@
    "super_capital_ship",
    "titan"
   ],
+  "build_prerequisites": [
+   "Pilot Cloning Bay Blueprint"
+  ],
   "owner_constraint": {
    "constraint_type": "is_carrier"
   },
   "max_count_on_unit": 1,
   "build_group_id": "offense",
   "unit_modifiers": [
+   "Max. Squadron Slots +1.0",
    "Max. Squadron Slots Per Kind +1.0",
    "Strikecraft Build Time -48.0%"
   ],

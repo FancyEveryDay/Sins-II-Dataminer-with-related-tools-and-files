@@ -1,0 +1,81 @@
+{
+    "version": 0,
+    "name":
+    {
+        "group": "star"
+    },
+    "skin_stages": [
+    {
+        "is_main_view_icon_visible_camera_distance": 1681227.937275,
+        "min_camera_distance": 97527.2872,
+        "gui":
+        {
+            "hud_icon": "dark_star_hud_icon",
+            "hud_picture": "dark_star_hud_picture",
+            "tooltip_icon": "dark_star_tooltip_icon",
+            "name": "dark_star_name",
+            "description": "dark_star_description",
+            "show_description_in_unit_tooltip": true
+        },
+        "star_mesh":
+        {
+            "mesh": "dark_star",
+            "atmosphere":
+            {
+                "shader": "star_atmosphere",
+                "material": "dark_star_atmosphere",
+                "noise_texture": "star_atmosphere_noise_baw"
+            },
+            "corona":
+            {
+                "shader": "star_corona",
+                "color_texture": "dark_star_corona_clr_tex",
+                "noise_texture": "star_corona_noise_baw",
+                "color": "ff7a7680",
+                "radius_scalar": 4.0,
+                "animation_speed": 0.2,
+                "noise_1_zoom": 4.0,
+                "basic_constants":
+                {
+                    "emissive_factor": 1.0,
+                    "alpha_ramp_steepness": 0.5,
+                    "alpha_ramp_growth_delay": 3.0
+                }
+            }
+        },
+        "main_view_icon":
+        {
+            "group": "fixture",
+            "icon": "dark_star_main_view_icon",
+            "is_additive": true,
+            "has_rotation": false,
+            "use_owner_player_color": false
+        },
+        "effects":
+        {
+            "flair_effects": [
+            {
+                "mesh_point_name": "flair.StarParticle",
+                "particle_effect": "dark_star_solar_flare"
+            },
+            {
+                "mesh_point_name": "flair.StarParticle",
+                "particle_effect": "dark_star_solar_flare_2"
+            },
+            {
+                "mesh_point_name": "flair.StarParticle",
+                "particle_effect": "dark_star_solar_flare_3"
+            },
+            {
+                "mesh_point_name": "flair.StarParticle",
+                "particle_effect": "dark_star_solar_flare_4"
+            }]
+        },
+        "light":
+        {
+            "type": "point_infinite",
+            "color": "ff5a1e2a",
+            "intensity": 0.6
+        }
+    }]
+}

@@ -1,0 +1,117 @@
+{
+    "version": 0,
+    "make_dead_on_all_finite_time_actions_done": true,
+    "stacking_ownership_type": "for_all_players",
+    "restart_other_stacked_buffs_when_started": true,
+    "time_actions": [
+    {
+        "execution_interval_value": "fixed_one",
+        "execution_interval_count_value": "entropic_beam_charge_value",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "operator_type": "remove_corruption",
+                    "corruption_remove_value": "entropic_beam_corruption_remove_value",
+                    "actual_removed_corruption_float_variable": "purged_corruption"
+                }]
+            },
+            {
+                "action_type": "change_buff_memory_float_value",
+                "float_variable": "charged_corruption",
+                "math_operators": [
+                {
+                    "operator_type": "add",
+                    "operand_value": "entropic_beam_corruption_charge_value"
+                }]
+            }]
+        }
+    },
+    {
+        "first_action_delay_time_value": "entropic_beam_charge_value",
+        "execution_interval_value": "fixed_one",
+        "execution_interval_count_value": "entropic_beam_execution_interval_count_value",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "target"
+                },
+                "operators": [
+                {
+                    "operator_type": "apply_damage",
+                    "damage_source": "ability",
+                    "damage_affect_type": "hull_and_armor_and_shields",
+                    "damage_value": "entropic_beam_damage_rate_value",
+                    "penetration_value": "entropic_beam_penetration_value"
+                }]
+            },
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "target"
+                },
+                "operators": [
+                {
+                    "operator_type": "apply_damage",
+                    "damage_source": "ability",
+                    "damage_affect_type": "hull_and_armor_and_shields",
+                    "damage_value": "entropic_beam_corruption_damage_rate_value",
+                    "penetration_value": "entropic_beam_penetration_value"
+                }]
+            }]
+        }
+    }],
+    "trigger_event_actions": [
+    {
+        "trigger_event_type": "on_buff_started",
+        "action_group":
+        {
+            "actions": [
+			{
+                "action_type": "change_buff_memory_float_value",
+                "float_variable": "charged_corruption",
+                "math_operators": [
+                {
+                    "operator_type": "assign",
+                    "operand_value": "fixed_zero"
+                }]
+            },
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "target"
+                },
+                "operators": [
+                {
+                    "operator_type": "play_weapon_effects",
+                    "effect_alias_binding": "unit_skin",
+                    "mesh_point": "bomb",
+                    "effects":
+                    {
+                        "charge_effect": "dlc3_herald_super_entropic_beam_charge",
+                        "muzzle_effect": "dlc3_herald_super_entropic_beam_muzzle",
+                        "beam_effect": "dlc3_herald_super_entropic_beam_beam",
+                        "hit_hull_effect": "dlc3_herald_super_entropic_beam_hit_hull",
+                        "hit_shield_effect": "dlc3_herald_super_entropic_beam_hit_shield",
+                        "hit_shield_impact_radius_t": 1.0
+                    },
+                    "charge_duration": "entropic_beam_charge_value",
+                    "beam_duration": "entropic_beam_execution_interval_count_value"
+                }]
+            }]
+        }
+    }]
+}

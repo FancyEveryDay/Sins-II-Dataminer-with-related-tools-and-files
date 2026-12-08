@@ -321,61 +321,97 @@
   "crystal": 950.0,
   "image": "Advent Fortress of Faith"
  },
- "Advent Material Communion": {
+ "Advent Telepathic Coordination": {
+  "domain": "Harmony",
+  "tier": "Harmony I",
+  "field": "Material",
+  "field_coord": [
+   0,
+   10
+  ],
+  "research_time": 60.0,
+  "empire_modifiers": [
+   "Focus to {icon:credits} Credits Conversion Rate +2"
+  ],
+  "description": "The Advent economy is organized through telepathic coordination - a practice only recently augmented with the credit. When necessary, the Unity can still distrubte mental energy to the management of resources, allowing precious Focus to stand in for credits when a shortage occurs.",
+  "hud_icon": "advent_focus_conversion_0_research_subject_hud_icon",
+  "tooltip_picture": "advent_focus_conversion_0_research_subject_tooltip_picture",
+  "name": "Telepathic Coordination",
+  "id": "advent_focus_conversion_0",
+  "race": "Advent",
+  "credits": 250.0,
+  "metal": 25.0,
+  "crystal": 75.0,
+  "unlocks": [
+   {
+    "research_subject": "Advent Collective Distribution"
+   }
+  ],
+  "image": "Advent Telepathic Coordination"
+ },
+ "Advent Collective Distribution": {
   "domain": "Harmony",
   "tier": "Harmony II",
   "field": "Material",
   "field_coord": [
-   2,
+   3,
    10
   ],
-  "research_time": 120.0,
-  "empire_modifiers": [
-   "Focus Conversion Rates +0.1"
-  ],
-  "description": "By turning the collective will of the Unity upon the mundane, the Advent learn to translate raw Focus directly into credits, metal, and crystal, allowing psionic surplus to cover material shortfalls when making purchases.",
-  "hud_icon": "advent_focus_conversion_0_research_subject_hud_icon",
-  "tooltip_picture": "advent_focus_conversion_0_research_subject_tooltip_picture",
-  "name": "Material Communion",
-  "id": "advent_focus_conversion_0",
-  "race": "Advent",
-  "credits": 500.0,
-  "metal": 125.0,
-  "crystal": 300.0,
-  "unlocks": [
-   {
-    "research_subject": "Advent Greater Material Communion"
-   }
-  ],
-  "image": "Advent Material Communion"
- },
- "Advent Greater Material Communion": {
-  "domain": "Harmony",
-  "tier": "Harmony III",
-  "field": "Material",
-  "field_coord": [
-   4,
-   10
-  ],
-  "research_time": 225.0,
+  "research_time": 150.0,
   "prerequisites": [
    [
-    "Advent Material Communion"
+    "Advent Telepathic Coordination"
    ]
   ],
   "empire_modifiers": [
-   "Improved Focus Conversion Rates +0.15"
+   "Focus to {icon:credits} Credits Conversion Rate +3"
   ],
-  "description": "Deeper communion with the Unity sharpens the translation of Focus into material wealth, yielding greater quantities of credits, metal, and crystal for each point of Focus spent on a purchase.",
+  "description": "The growth of the Advent has brought many new perspectives and challenges to the Unity. New forms of logistical management are made possible by superluminal telepathy, ensuring that the Unity is never short of finance as long as there are minds capable of focusing.",
   "hud_icon": "advent_focus_conversion_1_research_subject_hud_icon",
   "tooltip_picture": "advent_focus_conversion_1_research_subject_tooltip_picture",
-  "name": "Greater Material Communion",
+  "name": "Collective Distribution",
   "id": "advent_focus_conversion_1",
   "race": "Advent",
-  "credits": 800.0,
-  "metal": 250.0,
-  "crystal": 600.0,
-  "image": "Advent Greater Material Communion"
+  "credits": 550.0,
+  "metal": 150.0,
+  "crystal": 350.0,
+  "andvar": 1,
+  "unlocks": [
+   {
+    "research_subject": "Advent Material Communion"
+   }
+  ],
+  "image": "Advent Collective Distribution"
+ },
+ "Advent Material Communion": {
+  "domain": "Harmony",
+  "tier": "Harmony V",
+  "field": "Material",
+  "field_coord": [
+   9,
+   10
+  ],
+  "research_time": 600.0,
+  "prerequisites": [
+   [
+    "Advent Collective Distribution"
+   ]
+  ],
+  "empire_modifiers": [
+   "Focus to {icon:metal} Metal Conversion Rate +1",
+   "Focus to {icon:crystal} Crystal Conversion Rate +1"
+  ],
+  "description": "Through advanced psionic energy conversion and material adaptation, the Unity can transform almost any substance into valuable resources when a shortage occurs.",
+  "hud_icon": "advent_focus_conversion_2_research_subject_hud_icon",
+  "tooltip_picture": "advent_focus_conversion_2_research_subject_tooltip_picture",
+  "name": "Material Communion",
+  "id": "advent_focus_conversion_2",
+  "race": "Advent",
+  "credits": 1450.0,
+  "metal": 625.0,
+  "crystal": 1250.0,
+  "quarnium": 1,
+  "image": "Advent Material Communion"
  },
  "Advent High Efficiency Jumps": {
   "domain": "Hostility",
@@ -1301,27 +1337,54 @@
  },
  "Advent Vespa Blueprint": {
   "domain": "Hostility",
-  "tier": "Hostility I",
+  "tier": "Hostility II",
   "field": "Ascension",
   "field_coord": [
-   1,
-   3
+   2,
+   2
   ],
-  "research_time": 75.0,
+  "research_time": 120.0,
   "hud_icon": "advent_antiarmor_corvette_hud_icon",
   "tooltip_picture": "advent_antiarmor_corvette_tooltip_picture",
   "name": "Vespa Blueprint",
   "id": "advent_unlock_antiarmor_corvette",
   "race": "Advent",
-  "credits": 300.0,
-  "metal": 50.0,
-  "crystal": 100.0,
+  "credits": 500.0,
+  "metal": 125.0,
+  "crystal": 300.0,
   "unlocks": [
    {
     "unit": "Advent Vespa Corvette"
    }
   ],
   "image": "Advent Vespa Corvette"
+ },
+ "Advent Overtures": {
+  "domain": "Harmony",
+  "tier": "Harmony II",
+  "field": "Material",
+  "field_coord": [
+   2,
+   3
+  ],
+  "research_time": 120.0,
+  "alliance_offer_unlocks": [
+   "assets",
+   "exotics",
+   "influence",
+   "items",
+   "planets"
+  ],
+  "description": "Allows resources, exotics, planets, items and influence to be traded to other players.",
+  "hud_icon": "alliance_offer_accepted_notification_icon",
+  "tooltip_picture": "alliance_offer_accepted_notification_tooltip_picture",
+  "name": "Overtures",
+  "id": "advent_unlock_asset_transfer",
+  "race": "Advent",
+  "credits": 500.0,
+  "metal": 125.0,
+  "crystal": 300.0,
+  "image": "Advent alliance_offer_accepted_notification_tooltip_picture"
  },
  "Advent Atmospheric Shield Dome Blueprint": {
   "domain": "Harmony",
@@ -7122,8 +7185,8 @@
   "image": "Advent Volcanic Development"
  },
  "Advent Telepathic Amplifier Blueprint": {
-  "domain": "Hostility",
-  "tier": "Hostility IV",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Ascension",
   "field_coord": [
    7,
@@ -7148,8 +7211,9 @@
   "image": "Advent Telepathic Guidance Amp"
  },
  "Advent Oblivia Blueprint": {
-  "domain": "Hostility",
-  "tier": "Hostility IV",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Ascension",
   "field_coord": [
    6,
@@ -7180,8 +7244,9 @@
   "image": "Advent advent_loyalist_super_capital_tooltip_picture"
  },
  "Advent Justicia Blueprint": {
-  "domain": "Hostility",
-  "tier": "Hostility IV",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Ascension",
   "field_coord": [
    6,
@@ -7212,8 +7277,9 @@
   "image": "Advent advent_rebel_super_capital_tooltip_picture"
  },
  "Advent Conceptual Duality": {
-  "domain": "Hostility",
-  "tier": "Hostility IV",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Ascension",
   "field_coord": [
    7,
@@ -7251,8 +7317,9 @@
   "image": "Advent dlc2_advent_upgrade_loyalist_super_limit_0_tooltip_picture"
  },
  "Advent Spiritual Triality": {
-  "domain": "Hostility",
-  "tier": "Hostility V",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military V",
   "field": "Ascension",
   "field_coord": [
    9,
@@ -7285,8 +7352,9 @@
   "image": "Advent dlc2_advent_upgrade_loyalist_super_limit_1_tooltip_picture"
  },
  "Advent Manifest Purity": {
-  "domain": "Hostility",
-  "tier": "Hostility IV",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Ascension",
   "field_coord": [
    7,
@@ -7324,8 +7392,9 @@
   "image": "Advent dlc2_advent_upgrade_rebel_super_limit_0_tooltip_picture"
  },
  "Advent Reflective Clarity": {
-  "domain": "Hostility",
-  "tier": "Hostility V",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military V",
   "field": "Ascension",
   "field_coord": [
    9,
@@ -7389,6 +7458,7 @@
   "image": "TEC Nuclear Strip Mining"
  },
  "TEC Takadaran Blueprint": {
+  "required_product": "dlc_Reinforcements",
   "domain": "Military",
   "tier": "Military IV",
   "field": "Experimental",
@@ -7421,6 +7491,7 @@
   "image": "TEC trader_loyalist_super_capital_tooltip_picture"
  },
  "TEC Khevarkov Blueprint": {
+  "required_product": "dlc_Reinforcements",
   "domain": "Military",
   "tier": "Military IV",
   "field": "Experimental",
@@ -7453,6 +7524,7 @@
   "image": "TEC trader_rebel_super_capital_tooltip_picture"
  },
  "TEC Command Comms Channel": {
+  "required_product": "dlc_Reinforcements",
   "domain": "Military",
   "tier": "Military IV",
   "field": "Experimental",
@@ -7492,6 +7564,7 @@
   "image": "TEC dlc2_trader_upgrade_loyalist_super_limit_0_tooltip_picture"
  },
  "TEC Remote High Command": {
+  "required_product": "dlc_Reinforcements",
   "domain": "Military",
   "tier": "Military V",
   "field": "Experimental",
@@ -7526,6 +7599,7 @@
   "image": "TEC dlc2_trader_upgrade_loyalist_super_limit_1_tooltip_picture"
  },
  "TEC Operational Flexibility": {
+  "required_product": "dlc_Reinforcements",
   "domain": "Military",
   "tier": "Military IV",
   "field": "Experimental",
@@ -7565,6 +7639,7 @@
   "image": "TEC dlc2_trader_upgrade_rebel_super_limit_0_tooltip_picture"
  },
  "TEC Standard Modular Interlink": {
+  "required_product": "dlc_Reinforcements",
   "domain": "Military",
   "tier": "Military V",
   "field": "Experimental",
@@ -7599,8 +7674,8 @@
   "image": "TEC dlc2_trader_upgrade_rebel_super_limit_1_tooltip_picture"
  },
  "Vasari Departure Planning": {
-  "domain": "Warfare",
-  "tier": "Warfare IV",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Remnants",
   "field_coord": [
    6,
@@ -7625,8 +7700,9 @@
   "image": "Vasari aluxian_exotic_vault_tooltip_picture"
  },
  "Vasari Anarkrul Blueprint": {
-  "domain": "Warfare",
-  "tier": "Warfare IV",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Remnants",
   "field_coord": [
    6,
@@ -7655,8 +7731,9 @@
   "image": "Vasari vasari_loyalist_super_capital_tooltip_picture"
  },
  "Vasari Sularkon Blueprint": {
-  "domain": "Warfare",
-  "tier": "Warfare IV",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Remnants",
   "field_coord": [
    6,
@@ -7682,8 +7759,9 @@
   "image": "Vasari vasari_rebel_super_capital_tooltip_picture"
  },
  "Vasari Efficient Subdivision": {
-  "domain": "Warfare",
-  "tier": "Warfare V",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military V",
   "field": "Remnants",
   "field_coord": [
    8,
@@ -7707,8 +7785,9 @@
   "image": "Vasari Adaptive Bulkheads"
  },
  "Vasari Dark Fleet Auxiliary": {
-  "domain": "Warfare",
-  "tier": "Warfare IV",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Remnants",
   "field_coord": [
    7,
@@ -7746,8 +7825,9 @@
   "image": "Vasari dlc2_vasari_upgrade_loyalist_super_limit_0_tooltip_picture"
  },
  "Vasari Desperate Recall": {
-  "domain": "Warfare",
-  "tier": "Warfare V",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military V",
   "field": "Remnants",
   "field_coord": [
    9,
@@ -7780,8 +7860,9 @@
   "image": "Vasari dlc2_vasari_upgrade_loyalist_super_limit_1_tooltip_picture"
  },
  "Vasari Symbols Of Authority": {
-  "domain": "Warfare",
-  "tier": "Warfare IV",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military IV",
   "field": "Remnants",
   "field_coord": [
    7,
@@ -7819,8 +7900,9 @@
   "image": "Vasari dlc2_vasari_upgrade_rebel_super_limit_0_tooltip_picture"
  },
  "Vasari Governance Placement Program": {
-  "domain": "Warfare",
-  "tier": "Warfare V",
+  "required_product": "dlc_Reinforcements",
+  "domain": "Military",
+  "tier": "Military V",
   "field": "Remnants",
   "field_coord": [
    9,
@@ -7853,34 +7935,182 @@
   "image": "Vasari dlc2_vasari_upgrade_rebel_super_limit_1_tooltip_picture"
  },
  "Advent Shrouded Embrace": {
+  "domain": "Civilian",
+  "tier": "Civilian I",
+  "field": "Reclamation",
+  "field_coord": [
+   0,
+   14
+  ],
+  "research_time": 60.0,
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +1"
+  ],
+  "description": "Through force of will and purity of purpose, even the hostile environment of a corrupted or shrouded world can be conquered by the determined pilgrims of the Unity.",
+  "hud_icon": "dlc3_advent_rebel_shroud_reduction_0_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_advent_rebel_shroud_reduction_0_research_subject_tooltip_picture",
   "required_product": "dlc_Herald",
-  "domain": "Harmony",
-  "tier": "Harmony III",
+  "name": "Shrouded Embrace",
+  "id": "dlc3_advent_loyalist_shroud_reduction_0",
+  "race": "Advent",
+  "credits": 250.0,
+  "metal": 25.0,
+  "crystal": 75.0,
+  "image": "Advent Telepathic Isolation"
+ },
+ "Advent Corruption Redirection": {
+  "domain": "Civilian",
+  "tier": "Civilian II",
+  "field": "Reclamation",
+  "field_coord": [
+   2,
+   14
+  ],
+  "research_time": 120.0,
+  "prerequisites": [
+   [
+    "dlc3_advent_loyalist_shroud_reduction_0"
+   ]
+  ],
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +1"
+  ],
+  "description": "Familiarity with the tide of psionically charged corruption allows the Unity to influence its flow, directing it away from population centers and resource processing hubs.",
+  "hud_icon": "dlc3_advent_rebel_shroud_reduction_1_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_advent_rebel_shroud_reduction_1_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Corruption Redirection",
+  "id": "dlc3_advent_loyalist_shroud_reduction_1",
+  "race": "Advent",
+  "credits": 500.0,
+  "metal": 125.0,
+  "crystal": 300.0,
+  "image": "Advent Sacrificial Cleansing"
+ },
+ "Advent Shrouded Attunement": {
+  "domain": "Civilian",
+  "tier": "Civilian III",
   "field": "Reclamation",
   "field_coord": [
    5,
-   5
+   14
   ],
   "research_time": 270.0,
-  "planet_modifiers": [
-   "Planetary Corruption Debuff Strength -50%",
-   "Shroud Restriction Reduction +4"
+  "prerequisites": [
+   [
+    "dlc3_advent_loyalist_shroud_reduction_1"
+   ]
   ],
-  "description": "",
-  "hud_icon": "dlc3_advent_rebel_shroud_removal_research_subject_hud_icon",
-  "tooltip_picture": "dlc3_advent_rebel_shroud_removal_research_subject_tooltip_picture",
-  "name": "Shrouded Embrace",
-  "id": "dlc3_advent_loyalist_shroud_mitigation",
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +2"
+  ],
+  "description": "Careful attunement with the psionic properties of corruption allows the Unity to make limited use of it in fueling PsiTech, transforming the danger of shrouded worlds into opportunity.",
+  "hud_icon": "dlc3_advent_rebel_shroud_reduction_2_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_advent_rebel_shroud_reduction_2_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Shrouded Attunement",
+  "id": "dlc3_advent_loyalist_shroud_reduction_2",
   "race": "Advent",
   "credits": 850.0,
   "metal": 275.0,
   "crystal": 650.0,
-  "image": "Advent Planetary Purging"
+  "andvar": 1,
+  "image": "Advent Incorruptible Unity"
+ },
+ "Advent Telepathic Isolation": {
+  "domain": "Civilian",
+  "tier": "Civilian II",
+  "field": "Reclamation",
+  "field_coord": [
+   2,
+   14
+  ],
+  "research_time": 120.0,
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +1"
+  ],
+  "description": "Advent communities overrun by corruption are rapidly isolated from the true Unity, leaving them to a dark fate while preserving the rest of Advent society on a corrupted planet.",
+  "hud_icon": "dlc3_advent_rebel_shroud_reduction_0_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_advent_rebel_shroud_reduction_0_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Telepathic Isolation",
+  "id": "dlc3_advent_rebel_shroud_reduction_0",
+  "race": "Advent",
+  "credits": 500.0,
+  "metal": 125.0,
+  "crystal": 300.0,
+  "image": "Advent Telepathic Isolation"
+ },
+ "Advent Sacrificial Cleansing": {
+  "domain": "Civilian",
+  "tier": "Civilian III",
+  "field": "Reclamation",
+  "field_coord": [
+   4,
+   14
+  ],
+  "research_time": 225.0,
+  "prerequisites": [
+   [
+    "dlc3_advent_rebel_shroud_reduction_0"
+   ]
+  ],
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +1"
+  ],
+  "description": "Individuals suspected of succumbing to outside psionic influences are ruthlessly eliminated from the true Unity, the energy of their demise repurposed to reinforce the telepathic defenses of the living.",
+  "hud_icon": "dlc3_advent_rebel_shroud_reduction_1_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_advent_rebel_shroud_reduction_1_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Sacrificial Cleansing",
+  "id": "dlc3_advent_rebel_shroud_reduction_1",
+  "race": "Advent",
+  "credits": 800.0,
+  "metal": 250.0,
+  "crystal": 600.0,
+  "andvar": 1,
+  "image": "Advent Sacrificial Cleansing"
+ },
+ "Advent Incorruptible Unity": {
+  "domain": "Civilian",
+  "tier": "Civilian IV",
+  "field": "Reclamation",
+  "field_coord": [
+   6,
+   14
+  ],
+  "research_time": 360.0,
+  "prerequisites": [
+   [
+    "dlc3_advent_rebel_shroud_reduction_1"
+   ]
+  ],
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +2"
+  ],
+  "description": "Constant vigilance and dedication to the pure ideal of the true Unity allows the Advent to continue making use of even the most horrifically distorted zones on shrouded worlds.",
+  "hud_icon": "dlc3_advent_rebel_shroud_reduction_2_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_advent_rebel_shroud_reduction_2_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Incorruptible Unity",
+  "id": "dlc3_advent_rebel_shroud_reduction_2",
+  "race": "Advent",
+  "credits": 1100.0,
+  "metal": 425.0,
+  "crystal": 900.0,
+  "andvar": 2,
+  "image": "Advent Incorruptible Unity"
  },
  "Advent Planetary Purging": {
   "required_product": "dlc_Herald",
-  "domain": "Harmony",
-  "tier": "Harmony IV",
+  "domain": "Civilian",
+  "tier": "Civilian IV",
   "field": "Reclamation",
   "field_coord": [
    7,
@@ -7904,8 +8134,8 @@
   "image": "Advent Planetary Purging"
  },
  "Eidolon Distributed Purging": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Coercion",
   "field_coord": [
    3,
@@ -7934,8 +8164,8 @@
   "image": "Eidolon dlc3_herald_culture_hull_restore_rate_0_tooltip_picture"
  },
  "Eidolon Phasic Sub-Channels": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Coercion",
   "field_coord": [
    5,
@@ -7959,8 +8189,8 @@
   "image": "Eidolon dlc3_herald_culture_hull_restore_rate_1_tooltip_picture"
  },
  "Eidolon Pursuit Provisioning": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Arrival",
   "field_coord": [
    0,
@@ -7984,8 +8214,8 @@
   "image": "Eidolon Pursuit Provisioning"
  },
  "Eidolon Arrival Logistics": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Arrival",
   "field_coord": [
    2,
@@ -8014,14 +8244,14 @@
   "image": "Eidolon Arrival Logistics"
  },
  "Eidolon Clandestine Caches": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Arrival",
   "field_coord": [
    3,
    0
   ],
-  "research_time": 155.0,
+  "research_time": 105.0,
   "prerequisites": [
    [
     "Eidolon Arrival Logistics"
@@ -8033,9 +8263,9 @@
   "name": "Clandestine Caches",
   "id": "dlc3_herald_max_supply_2",
   "race": "Eidolon",
-  "credits": 1000.0,
-  "metal": 350.0,
-  "crystal": 350.0,
+  "credits": 650.0,
+  "metal": 200.0,
+  "crystal": 200.0,
   "unlocks": [
    {
     "research_subject": "Eidolon Siphoned Industry"
@@ -8044,14 +8274,14 @@
   "image": "Eidolon Clandestine Caches"
  },
  "Eidolon Siphoned Industry": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Arrival",
   "field_coord": [
    5,
    0
   ],
-  "research_time": 235.0,
+  "research_time": 175.0,
   "prerequisites": [
    [
     "Eidolon Clandestine Caches"
@@ -8063,9 +8293,9 @@
   "name": "Siphoned Industry",
   "id": "dlc3_herald_max_supply_3",
   "race": "Eidolon",
-  "credits": 1400.0,
-  "metal": 600.0,
-  "crystal": 600.0,
+  "credits": 1050.0,
+  "metal": 400.0,
+  "crystal": 400.0,
   "kalanide": 1,
   "unlocks": [
    {
@@ -8075,14 +8305,14 @@
   "image": "Eidolon Siphoned Industry"
  },
  "Eidolon Vanguard Coordination": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Arrival",
   "field_coord": [
    7,
    0
   ],
-  "research_time": 330.0,
+  "research_time": 260.0,
   "prerequisites": [
    [
     "Eidolon Siphoned Industry"
@@ -8094,15 +8324,15 @@
   "name": "Vanguard Coordination",
   "id": "dlc3_herald_max_supply_4",
   "race": "Eidolon",
-  "credits": 1800.0,
-  "metal": 850.0,
-  "crystal": 850.0,
+  "credits": 1450.0,
+  "metal": 650.0,
+  "crystal": 650.0,
   "quarnium": 1,
   "image": "Eidolon Vanguard Coordination"
  },
  "Eidolon Ancient Prowess": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Awakening",
   "field_coord": [
    3,
@@ -8126,8 +8356,8 @@
   "image": "Eidolon Ancient Prowess"
  },
  "Eidolon Integrated Tactics": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Awakening",
   "field_coord": [
    6,
@@ -8156,8 +8386,8 @@
   "image": "Eidolon Integrated Tactics"
  },
  "Eidolon Arcane Knowledge": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Awakening",
   "field_coord": [
    8,
@@ -8181,8 +8411,8 @@
   "image": "Eidolon Arcane Knowledge"
  },
  "Eidolon Afterimage": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Shrouding",
   "field_coord": [
    6,
@@ -8237,8 +8467,8 @@
   "image": "Eidolon Afterimage"
  },
  "Eidolon Azgerin Suppressor Summoning": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Arrival",
   "field_coord": [
    1,
@@ -8261,8 +8491,8 @@
   "image": "Eidolon Azgerin Suppressor"
  },
  "Eidolon Antimatter Osmosis Device Design": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Awakening",
   "field_coord": [
    4,
@@ -8284,9 +8514,36 @@
   ],
   "image": "Eidolon Antimatter Osmosis"
  },
+ "Eidolon Coercive Transfer": {
+  "domain": "Dominion",
+  "tier": "Dominion II",
+  "field": "Coercion",
+  "field_coord": [
+   2,
+   5
+  ],
+  "research_time": 90.0,
+  "alliance_offer_unlocks": [
+   "assets",
+   "exotics",
+   "influence",
+   "items",
+   "planets"
+  ],
+  "description": "Allows resources, exotics, planets, items and influence to be traded to other players.",
+  "hud_icon": "alliance_offer_accepted_notification_icon",
+  "tooltip_picture": "alliance_offer_accepted_notification_tooltip_picture",
+  "name": "Coercive Transfer",
+  "id": "dlc3_herald_unlock_asset_transfer",
+  "race": "Eidolon",
+  "credits": 600.0,
+  "metal": 150.0,
+  "crystal": 150.0,
+  "image": "Eidolon alliance_offer_accepted_notification_tooltip_picture"
+ },
  "Eidolon Azithel Mote Summoning": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Arrival",
   "field_coord": [
    1,
@@ -8312,8 +8569,8 @@
   "image": "Eidolon Azithel Mote"
  },
  "Eidolon Azithel Mote Weapon Refit": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Arrival",
   "field_coord": [
    4,
@@ -8337,8 +8594,8 @@
   "image": "Eidolon Azithel Mote Weapon Refit"
  },
  "Eidolon Thalkerin Revenant Weapon Refit": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Awakening",
   "field_coord": [
    7,
@@ -8357,8 +8614,8 @@
   "image": "Eidolon Thalkerin Revenant Weapon Refit"
  },
  "Eidolon Amalgam Bomber Strikecraft Design": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Arrival",
   "field_coord": [
    4,
@@ -8382,8 +8639,8 @@
   "image": "Eidolon Amalgam Bomber"
  },
  "Eidolon Quarnium Forging": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Exploitation",
   "field_coord": [
    6,
@@ -8415,28 +8672,28 @@
   "image": "Eidolon Quarnium Forging"
  },
  "Eidolon Lakhaziel Archon Weapon Refit": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Awakening",
   "field_coord": [
-   5,
-   2
+   6,
+   1
   ],
-  "research_time": 175.0,
+  "research_time": 235.0,
   "description": "Adds heavy void missiles to the Lakhaziel Archon, making them more effective vs capital ships.",
   "hud_icon": "dlc3_herald_unlock_carrier_capital_weapon_research_subject_hud_icon",
   "tooltip_picture": "dlc3_herald_unlock_carrier_capital_weapon_research_subject_tooltip_picture",
   "name": "Lakhaziel Archon Weapon Refit",
   "id": "dlc3_herald_unlock_carrier_capital_weapon",
   "race": "Eidolon",
-  "credits": 1050.0,
-  "metal": 400.0,
-  "crystal": 400.0,
+  "credits": 1400.0,
+  "metal": 600.0,
+  "crystal": 600.0,
   "image": "Eidolon Lakhaziel Archon Weapon Refit"
  },
  "Eidolon Akeniel Geist Summoning": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Arrival",
   "field_coord": [
    3,
@@ -8465,8 +8722,8 @@
   "image": "Eidolon Akeniel Geist"
  },
  "Eidolon Akeniel Geist Weapon Refit": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Arrival",
   "field_coord": [
    5,
@@ -8491,8 +8748,8 @@
  },
  "Eidolon Kaziel Shade Summoning": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Arrival",
   "field_coord": [
    2,
@@ -8518,8 +8775,8 @@
   "image": "Eidolon Kaziel Shade"
  },
  "Eidolon Corruption Reservoir Blueprint": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Shrouding",
   "field_coord": [
    3,
@@ -8542,8 +8799,8 @@
   "image": "Eidolon Corruption Reservoir"
  },
  "Eidolon Anzarien Corruptor Summoning": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Arrival",
   "field_coord": [
    1,
@@ -8570,8 +8827,8 @@
  },
  "Eidolon Purging": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Arrival",
   "field_coord": [
    3,
@@ -8599,8 +8856,8 @@
   "image": "Eidolon Purge Corruption"
  },
  "Eidolon Crystalline Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    2,
@@ -8624,8 +8881,8 @@
   "image": "Eidolon Crystalline Colonization"
  },
  "Eidolon Crystal Portal Design": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Exploitation",
   "field_coord": [
    3,
@@ -8648,8 +8905,8 @@
   "image": "Eidolon Crystal Portal"
  },
  "Eidolon Communications Node Blueprint": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Coercion",
   "field_coord": [
    2,
@@ -8681,8 +8938,8 @@
   "image": "Eidolon Communications Node"
  },
  "Eidolon Defense Interlink Design": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Consolidation",
   "field_coord": [
    4,
@@ -8705,8 +8962,8 @@
   "image": "Eidolon Defense Interlink"
  },
  "Eidolon Nalazhin Defiler Summoning": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Arrival",
   "field_coord": [
    5,
@@ -8733,8 +8990,8 @@
  },
  "Eidolon Calcification": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Arrival",
   "field_coord": [
    7,
@@ -8762,8 +9019,8 @@
   "image": "Eidolon Calcify"
  },
  "Eidolon Desert Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    3,
@@ -8787,8 +9044,8 @@
   "image": "Eidolon Desert Colonization"
  },
  "Eidolon Dimensional Observatory Unlock": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Adaptation",
   "field_coord": [
    3,
@@ -8811,8 +9068,8 @@
   "image": "Eidolon Dimensional Observatory"
  },
  "Eidolon Energized Lattice Design": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Continuance",
   "field_coord": [
    6,
@@ -8840,8 +9097,8 @@
   "image": "Eidolon Energized Lattice"
  },
  "Eidolon Exotic Refinery Blueprint": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Exploitation",
   "field_coord": [
    4,
@@ -8869,9 +9126,41 @@
   ],
   "image": "Eidolon Exotic Refinery"
  },
+ "Eidolon Stellar Shrouding Beam Blueprint": {
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
+  "field": "Awakening",
+  "field_coord": [
+   9,
+   7
+  ],
+  "research_time": 360.0,
+  "prerequisites": [
+   [
+    "Eidolon Anrakhazh Scion Summoning"
+   ]
+  ],
+  "hud_icon": "dlc3_herald_stellar_shrouding_beam_hud_icon",
+  "tooltip_picture": "dlc3_herald_stellar_shrouding_beam_tooltip_picture",
+  "simulation_option_is_active": "factional_victory_enabled",
+  "required_product": "dlc_Herald",
+  "name": "Stellar Shrouding Beam Blueprint",
+  "id": "dlc3_herald_unlock_faction_victory_item",
+  "race": "Eidolon",
+  "credits": 1850.0,
+  "metal": 900.0,
+  "crystal": 900.0,
+  "quarnium": 5,
+  "unlocks": [
+   {
+    "unit_item": "Eidolon Stellar Shrouding Beam"
+   }
+  ],
+  "image": "Eidolon dlc3_herald_stellar_shrouding_beam_tooltip_picture"
+ },
  "Eidolon Ferrous Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    2,
@@ -8890,8 +9179,8 @@
   "image": "Eidolon Ferrous Colonization"
  },
  "Eidolon Gas Giant Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Subjugation",
   "field_coord": [
    5,
@@ -8910,8 +9199,8 @@
   "image": "Eidolon Gas Giant Colonization"
  },
  "Eidolon Phase Dart Defense Platform Design": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Consolidation",
   "field_coord": [
    1,
@@ -8937,8 +9226,8 @@
   "image": "Eidolon Phase Dart Defense Platform"
  },
  "Eidolon Phase Dart Platform Weapon Refit": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Consolidation",
   "field_coord": [
    4,
@@ -8962,8 +9251,8 @@
   "image": "Eidolon Phase Dart Platform Weapon Refit"
  },
  "Eidolon Nethril Husk Summoning": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Arrival",
   "field_coord": [
    0,
@@ -8981,8 +9270,8 @@
   "image": "Eidolon Nethril Husk"
  },
  "Eidolon Nethril Husk Weapon Refit": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Arrival",
   "field_coord": [
    3,
@@ -9001,8 +9290,8 @@
   "image": "Eidolon Nethril Husk Weapon Refit"
  },
  "Eidolon Long Range Jumps": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Traversal",
   "field_coord": [
    2,
@@ -9021,8 +9310,8 @@
   "image": "Eidolon Long Range Jumps"
  },
  "Eidolon Arctic Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Subjugation",
   "field_coord": [
    1,
@@ -9047,8 +9336,8 @@
  },
  "Eidolon Immolation Beams": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Eradication",
   "field_coord": [
    5,
@@ -9080,8 +9369,8 @@
   "image": "Eidolon Immolation Beam"
  },
  "Eidolon Infused Armor Design": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Awakening",
   "field_coord": [
    3,
@@ -9107,8 +9396,8 @@
   "image": "Eidolon Infused Armor"
  },
  "Eidolon Infused Reactor Design": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Awakening",
   "field_coord": [
    4,
@@ -9136,8 +9425,8 @@
   "image": "Eidolon Infused Reactor"
  },
  "Eidolon Irradiated Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Subjugation",
   "field_coord": [
    1,
@@ -9156,8 +9445,8 @@
   "image": "Eidolon Irradiated Colonization"
  },
  "Eidolon Shock Cannon Defense Platform Design": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Consolidation",
   "field_coord": [
    0,
@@ -9175,8 +9464,8 @@
   "image": "Eidolon Shock Cannon Defense Platform"
  },
  "Eidolon Israthil Silencer Summoning": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Arrival",
   "field_coord": [
    6,
@@ -9199,8 +9488,8 @@
   "image": "Eidolon Israthil Silencer"
  },
  "Eidolon Geomagnetic Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Subjugation",
   "field_coord": [
    7,
@@ -9219,8 +9508,8 @@
   "image": "Eidolon Geomagnetic Colonization"
  },
  "Eidolon Matter Infuser Design": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Exploitation",
   "field_coord": [
    4,
@@ -9243,8 +9532,8 @@
   "image": "Eidolon Matter Infuser"
  },
  "Eidolon Metal Portal Design": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Exploitation",
   "field_coord": [
    2,
@@ -9267,8 +9556,8 @@
   "image": "Eidolon Metal Portal"
  },
  "Eidolon Metamorphic Hardening Design": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Continuance",
   "field_coord": [
    4,
@@ -9296,8 +9585,8 @@
   "image": "Eidolon Metamorphic Hardening"
  },
  "Eidolon Sythren Onslaught Summoning": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Arrival",
   "field_coord": [
    3,
@@ -9321,8 +9610,8 @@
  },
  "Eidolon Celerity Catalyzer Design": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Traversal",
   "field_coord": [
    6,
@@ -9346,8 +9635,8 @@
  },
  "Eidolon Null Catalyst Design": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Eradication",
   "field_coord": [
    4,
@@ -9376,8 +9665,8 @@
  },
  "Eidolon Corrupted Null Bolts": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Eradication",
   "field_coord": [
    3,
@@ -9460,8 +9749,8 @@
   "image": "Eidolon Corrupted Null Bolts"
  },
  "Eidolon Oceanic Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    3,
@@ -9480,8 +9769,8 @@
   "image": "Eidolon Oceanic Colonization"
  },
  "Eidolon Phasic Network Node Design": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Coercion",
   "field_coord": [
    2,
@@ -9504,8 +9793,8 @@
   "image": "Eidolon Phasic Network Node"
  },
  "Eidolon Migration Portal Design": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Adaptation",
   "field_coord": [
    3,
@@ -9528,8 +9817,8 @@
   "image": "Eidolon Migration Portal"
  },
  "Eidolon Power Broker Design": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Adaptation",
   "field_coord": [
    1,
@@ -9557,8 +9846,8 @@
   "image": "Eidolon Power Brokerage"
  },
  "Eidolon Orbital Extraction": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Exploitation",
   "field_coord": [
    0,
@@ -9588,22 +9877,22 @@
   "image": "Eidolon Metal Extractor"
  },
  "Eidolon Retributive Capacitive Shield Design": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Awakening",
   "field_coord": [
    7,
    4
   ],
-  "research_time": 175.0,
+  "research_time": 260.0,
   "hud_icon": "dlc3_herald_retributive_capacitive_shield_unit_item_hud_icon",
   "tooltip_picture": "dlc3_herald_retributive_capacitive_shield_unit_item_tooltip_picture",
   "name": "Retributive Capacitive Shield Design",
   "id": "dlc3_herald_unlock_retributive_capacitive_field_item",
   "race": "Eidolon",
-  "credits": 1050.0,
-  "metal": 400.0,
-  "crystal": 400.0,
+  "credits": 1450.0,
+  "metal": 650.0,
+  "crystal": 650.0,
   "unlocks": [
    {
     "unit_item": "Eidolon Retributive Capacitive Shield"
@@ -9613,8 +9902,8 @@
  },
  "Eidolon Safeguard Device Design": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Awakening",
   "field_coord": [
    6,
@@ -9637,8 +9926,8 @@
   "image": "Eidolon Safeguard Device"
  },
  "Eidolon Scatter Field Design": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Consolidation",
   "field_coord": [
    3,
@@ -9661,8 +9950,8 @@
   "image": "Eidolon Scatter Field"
  },
  "Eidolon Jump Inhibition Immunity": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Traversal",
   "field_coord": [
    7,
@@ -9686,8 +9975,8 @@
   "image": "Eidolon Jump Inhibition Immunity"
  },
  "Eidolon Forced Generator Cycling": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Continuance",
   "field_coord": [
    4,
@@ -9741,8 +10030,8 @@
   "image": "Eidolon Forced Generator Cycling"
  },
  "Eidolon Sazhirel Annihilator Summoning": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Awakening",
   "field_coord": [
    5,
@@ -9761,8 +10050,8 @@
   "image": "Eidolon dlc3_herald_siege_capital_ship_main_view_icon"
  },
  "Eidolon Sazhirel Annihilator Weapon Refit": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Awakening",
   "field_coord": [
    8,
@@ -9781,8 +10070,8 @@
   "image": "Eidolon Sazhirel Annihilator Weapon Refit"
  },
  "Eidolon Sirathaz Scourge Summoning": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Arrival",
   "field_coord": [
    4,
@@ -9808,8 +10097,8 @@
   "image": "Eidolon Sirathaz Scourge"
  },
  "Eidolon Sirathaz Scourge Weapon Refit": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Arrival",
   "field_coord": [
    7,
@@ -9821,7 +10110,7 @@
     "Eidolon Sirathaz Scourge Summoning"
    ]
   ],
-  "description": "Adds a super heavy phase dart to Scourge assault cruisers, making them more effective vs starbases and titans.",
+  "description": "Adds a light phase cannon to Scourge assault cruisers, making them more effective vs starbases and titans.",
   "hud_icon": "dlc3_herald_unlock_siege_cruiser_weapon_research_subject_hud_icon",
   "tooltip_picture": "dlc3_herald_unlock_siege_cruiser_weapon_research_subject_tooltip_picture",
   "name": "Sirathaz Scourge Weapon Refit",
@@ -9833,8 +10122,8 @@
   "image": "Eidolon Sirathaz Scourge Weapon Refit"
  },
  "Eidolon Signal Nexus Unlock": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Coercion",
   "field_coord": [
    3,
@@ -9865,8 +10154,8 @@
   "image": "Eidolon Signal Nexus Unlock"
  },
  "Eidolon Iskazhar Epitaph Summoning": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Consolidation",
   "field_coord": [
    5,
@@ -9892,6 +10181,9 @@
     "research_subject": "Eidolon Epitaph Oblivion Silo Design"
    },
    {
+    "research_subject": "Eidolon Phase Destabilizer Design"
+   },
+   {
     "research_subject": "Eidolon Planetary Shield Design"
    },
    {
@@ -9902,8 +10194,8 @@
  },
  "Eidolon Consumption Matrix Design": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Consolidation",
   "field_coord": [
    7,
@@ -9932,8 +10224,8 @@
  },
  "Eidolon Epitaph Oblivion Silo Design": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Consolidation",
   "field_coord": [
    8,
@@ -9956,8 +10248,8 @@
   "image": "Eidolon Oblivion Silo"
  },
  "Eidolon Phase Destabilizer Design": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Consolidation",
   "field_coord": [
    6,
@@ -9966,7 +10258,7 @@
   "research_time": 235.0,
   "prerequisites": [
    [
-    "dlc3_herald_unlock_starbase"
+    "Eidolon Iskazhar Epitaph Summoning"
    ]
   ],
   "hud_icon": "dlc3_herald_starbase_phase_jump_inhibitor_unit_item_hud_icon",
@@ -9977,11 +10269,16 @@
   "credits": 1400.0,
   "metal": 600.0,
   "crystal": 600.0,
+  "unlocks": [
+   {
+    "unit_item": "Eidolon Phase Destablizer"
+   }
+  ],
   "image": "Eidolon Phase Destablizer"
  },
  "Eidolon Planetary Shield Design": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Consolidation",
   "field_coord": [
    5,
@@ -10009,8 +10306,8 @@
   "image": "Eidolon Planetary Shield"
  },
  "Eidolon Dimensional Shifter Design": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Consolidation",
   "field_coord": [
    9,
@@ -10039,8 +10336,8 @@
  },
  "Eidolon Stigmata Projector Design": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Awakening",
   "field_coord": [
    2,
@@ -10062,28 +10359,74 @@
   ],
   "image": "Eidolon Stigmata Projector"
  },
- "Eidolon Command Ship Blueprint": {
-  "domain": "Military",
-  "tier": "Military IV",
+ "Eidolon Anrakhazh Scion Summoning": {
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Awakening",
   "field_coord": [
-   7,
-   1
+   6,
+   5
   ],
-  "research_time": 260.0,
-  "hud_icon": "dlc3_herald_max_supply_0_research_subject_hud_icon",
-  "tooltip_picture": "dlc3_herald_max_supply_0_research_subject_tooltip_picture",
-  "name": "Command Ship Blueprint",
+  "research_time": 235.0,
+  "hud_icon": "dlc3_herald_super_capital_ship_hud_icon",
+  "tooltip_picture": "dlc3_herald_super_capital_ship_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Anrakhazh Scion Summoning",
   "id": "dlc3_herald_unlock_super_capital_ship",
   "race": "Eidolon",
-  "credits": 1450.0,
-  "metal": 650.0,
-  "crystal": 650.0,
-  "image": "Eidolon Pursuit Provisioning"
+  "credits": 1400.0,
+  "metal": 600.0,
+  "crystal": 600.0,
+  "quarnium": 1,
+  "unlocks": [
+   {
+    "unit": "Eidolon Anrakhazh Scion"
+   },
+   {
+    "research_subject": "Eidolon Stellar Shrouding Beam Blueprint"
+   },
+   {
+    "research_subject": "Eidolon Scion Cloak Generator Design"
+   },
+   {
+    "research_subject": "Eidolon Hierarchy Stabilization"
+   }
+  ],
+  "image": "Eidolon Anrakhazh Scion"
+ },
+ "Eidolon Scion Cloak Generator Design": {
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
+  "field": "Awakening",
+  "field_coord": [
+   8,
+   6
+  ],
+  "research_time": 330.0,
+  "prerequisites": [
+   [
+    "Eidolon Anrakhazh Scion Summoning"
+   ]
+  ],
+  "hud_icon": "dlc3_herald_super_capital_ship_back_cloak_hud_icon",
+  "tooltip_picture": "dlc3_herald_super_capital_ship_back_cloak_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Scion Cloak Generator Design",
+  "id": "dlc3_herald_unlock_super_capital_ship_back_cloak_unit_item",
+  "race": "Eidolon",
+  "credits": 1800.0,
+  "metal": 850.0,
+  "crystal": 850.0,
+  "unlocks": [
+   {
+    "unit_item": "Eidolon Scion Cloak Generator"
+   }
+  ],
+  "image": "Eidolon dlc3_herald_super_capital_ship_back_cloak_tooltip_picture"
  },
  "Eidolon Kalizaeth Profaner Summoning": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Awakening",
   "field_coord": [
    5,
@@ -10102,8 +10445,8 @@
   "image": "Eidolon dlc3_herald_support_capital_ship_main_view_icon"
  },
  "Eidolon Support Defense Platform Design": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Consolidation",
   "field_coord": [
    2,
@@ -10129,8 +10472,8 @@
   "image": "Eidolon Support Defense Platform"
  },
  "Eidolon Support Defense Platform Hangar Refit": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Consolidation",
   "field_coord": [
    4,
@@ -10154,8 +10497,8 @@
   "image": "Eidolon Support Defense Platform Hangar Refit"
  },
  "Eidolon Primordial Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    2,
@@ -10174,8 +10517,8 @@
   "image": "Eidolon Primordial Colonization"
  },
  "Eidolon Terran Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    3,
@@ -10194,8 +10537,8 @@
   "image": "Eidolon Terran Occupation"
  },
  "Eidolon Thought Harvester Unlock": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Coercion",
   "field_coord": [
    6,
@@ -10223,8 +10566,8 @@
   "image": "Eidolon Thought Harvester Unlock"
  },
  "Eidolon Zhaltharien Anathema Summoning": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Awakening",
   "field_coord": [
    8,
@@ -10257,8 +10600,8 @@
  },
  "Eidolon Cloak Generator Design": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Awakening",
   "field_coord": [
    9,
@@ -10287,8 +10630,8 @@
  },
  "Eidolon Anathema Oblivion Silo Design": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Awakening",
   "field_coord": [
    9,
@@ -10316,8 +10659,8 @@
   "image": "Eidolon Oblivion Silo"
  },
  "Eidolon Anathema Phase Cannon Array Design": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Awakening",
   "field_coord": [
    9,
@@ -10345,8 +10688,8 @@
   "image": "Eidolon Phase Cannon Array"
  },
  "Eidolon Volcanic Subjugation": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Subjugation",
   "field_coord": [
    1,
@@ -10365,8 +10708,8 @@
   "image": "Eidolon Volcanic Colonization"
  },
  "Eidolon Wormhole Navigation": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Traversal",
   "field_coord": [
    5,
@@ -10385,8 +10728,8 @@
   "image": "Eidolon Wormhole Navigation"
  },
  "Eidolon Persistent Afterimage": {
-  "domain": "Civilian",
-  "tier": "Civilian V",
+  "domain": "Dominion",
+  "tier": "Dominion V",
   "field": "Shrouding",
   "field_coord": [
    9,
@@ -10410,8 +10753,8 @@
   "image": "Eidolon Persistent Afterimage"
  },
  "Eidolon Infused Exotics": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Exploitation",
   "field_coord": [
    5,
@@ -10443,8 +10786,8 @@
   "image": "Eidolon Infused Exotics"
  },
  "Eidolon Saturated Exotics": {
-  "domain": "Civilian",
-  "tier": "Civilian V",
+  "domain": "Dominion",
+  "tier": "Dominion V",
   "field": "Exploitation",
   "field_coord": [
    9,
@@ -10471,8 +10814,8 @@
   "image": "Eidolon Saturated Exotics"
  },
  "Eidolon Isolation Reactors": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Continuance",
   "field_coord": [
    3,
@@ -10499,8 +10842,8 @@
   "image": "Eidolon Isolation Reactors"
  },
  "Eidolon Antiparticle Harvesting": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Continuance",
   "field_coord": [
    4,
@@ -10532,8 +10875,8 @@
   "image": "Eidolon Antiparticle Harvesting"
  },
  "Eidolon Active Reaction Chaining": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Continuance",
   "field_coord": [
    7,
@@ -10561,8 +10904,8 @@
   "image": "Eidolon Active Reaction Chaining"
  },
  "Eidolon Lithic Armor Retention": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Continuance",
   "field_coord": [
    2,
@@ -10594,8 +10937,8 @@
   "image": "Eidolon Lithic Armor Retention"
  },
  "Eidolon Subductive Regeneration": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Continuance",
   "field_coord": [
    6,
@@ -10627,8 +10970,8 @@
   "image": "Eidolon Subductive Regeneration"
  },
  "Eidolon Continuous Renewal": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Continuance",
   "field_coord": [
    9,
@@ -10655,8 +10998,8 @@
   "image": "Eidolon Continuous Renewal"
  },
  "Eidolon Crystalline Armor": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Continuance",
   "field_coord": [
    1,
@@ -10687,8 +11030,8 @@
   "image": "Eidolon Crystalline Armor"
  },
  "Eidolon Fused Plating": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Continuance",
   "field_coord": [
    3,
@@ -10724,8 +11067,8 @@
   "image": "Eidolon Fused Plating"
  },
  "Eidolon Refractive Materials": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Continuance",
   "field_coord": [
    5,
@@ -10761,8 +11104,8 @@
   "image": "Eidolon Refractive Materials"
  },
  "Eidolon Metamaterial Armor": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Continuance",
   "field_coord": [
    7,
@@ -10790,8 +11133,8 @@
   "image": "Eidolon Metamaterial Armor"
  },
  "Eidolon Vitrified Plating": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Continuance",
   "field_coord": [
    6,
@@ -10823,8 +11166,8 @@
   "image": "Eidolon Vitrified Plating"
  },
  "Eidolon Assimilative Layering": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Continuance",
   "field_coord": [
    8,
@@ -10852,8 +11195,8 @@
  },
  "Eidolon Improved Cloaking": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Arrival",
   "field_coord": [
    5,
@@ -10885,8 +11228,8 @@
   "image": "Eidolon Improved Cloaking"
  },
  "Eidolon Financial Seizure": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Exploitation",
   "field_coord": [
    3,
@@ -10908,8 +11251,8 @@
   "image": "Eidolon Financial Seizure"
  },
  "Eidolon Shroud Augmentation": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Shrouding",
   "field_coord": [
    1,
@@ -10933,8 +11276,8 @@
   "image": "Eidolon Shroud Augmentation"
  },
  "Eidolon Shroud Magnification": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Shrouding",
   "field_coord": [
    2,
@@ -10963,8 +11306,8 @@
   "image": "Eidolon Shroud Magnification"
  },
  "Eidolon Shroud Saturation": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Shrouding",
   "field_coord": [
    6,
@@ -10988,8 +11331,8 @@
   "image": "Eidolon Shroud Saturation"
  },
  "Eidolon Coerced Hopelessness": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Coercion",
   "field_coord": [
    3,
@@ -11022,8 +11365,8 @@
   "image": "Eidolon Coerced Hopelessness"
  },
  "Eidolon Fatalist Sentiment": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Coercion",
   "field_coord": [
    4,
@@ -11056,8 +11399,8 @@
   "image": "Eidolon Fatalist Sentiment"
  },
  "Eidolon Resigned Acceptance": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Coercion",
   "field_coord": [
    7,
@@ -11085,8 +11428,8 @@
   "image": "Eidolon Resigned Acceptance"
  },
  "Eidolon EM Deposit Mapping": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Exploitation",
   "field_coord": [
    1,
@@ -11119,8 +11462,8 @@
   "image": "Eidolon EM Deposit Mapping"
  },
  "Eidolon Null Field Excavation": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Exploitation",
   "field_coord": [
    2,
@@ -11153,8 +11496,8 @@
   "image": "Eidolon Null Field Excavation"
  },
  "Eidolon Phasic Extraction": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Exploitation",
   "field_coord": [
    5,
@@ -11182,8 +11525,8 @@
   "image": "Eidolon Phasic Extraction"
  },
  "Eidolon Extreme Environment Intensification": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    2,
@@ -11215,8 +11558,8 @@
   "image": "Eidolon Extreme Environment Intensification"
  },
  "Eidolon Extreme Environment Mastery": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Subjugation",
   "field_coord": [
    4,
@@ -11244,8 +11587,8 @@
   "image": "Eidolon Extreme Environment Mastery"
  },
  "Eidolon Hull Restoration Menials": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Continuance",
   "field_coord": [
    0,
@@ -11273,8 +11616,8 @@
   "image": "Eidolon Hull Restoration Menials"
  },
  "Eidolon Damage Control Thralls": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Continuance",
   "field_coord": [
    2,
@@ -11307,8 +11650,8 @@
   "image": "Eidolon Damage Control Thralls"
  },
  "Eidolon Enhanced System Integrity": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Continuance",
   "field_coord": [
    4,
@@ -11336,8 +11679,8 @@
   "image": "Eidolon Enhanced System Integrity"
  },
  "Eidolon Rapid Phase Descent": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Traversal",
   "field_coord": [
    3,
@@ -11364,8 +11707,8 @@
   "image": "Eidolon Rapid Phase Descent"
  },
  "Eidolon Deep Phase Transit": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Traversal",
   "field_coord": [
    8,
@@ -11393,8 +11736,8 @@
  },
  "Eidolon Immolation Efficiency": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Eradication",
   "field_coord": [
    7,
@@ -11418,8 +11761,8 @@
   "image": "Eidolon Immolation Efficiency"
  },
  "Eidolon Promise of Mercy": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Coercion",
   "field_coord": [
    0,
@@ -11432,7 +11775,7 @@
   "windfall": [
    "Influence Points Given: 1"
   ],
-  "description": "Grants Influence for use interacting with minor factions.",
+  "description": "Eidolon emissaries provide assurances to minor faction leadership that there is a place within their dominion for those who do not resist.",
   "hud_icon": "dlc3_herald_upgrade_influence_0_research_subject_hud_icon",
   "tooltip_picture": "dlc3_herald_upgrade_influence_0_research_subject_tooltip_picture",
   "name": "Promise of Mercy",
@@ -11449,8 +11792,8 @@
   "image": "Eidolon Promise of Mercy"
  },
  "Eidolon Promise of Power": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Coercion",
   "field_coord": [
    3,
@@ -11468,7 +11811,7 @@
   "windfall": [
    "Influence Points Given: 2"
   ],
-  "description": "Increases Influence capacity for use interacting with minor factions.",
+  "description": "Minor faction leaders are offered positions of authority and access to advanced technologies in exchange for greater cooperation.",
   "hud_icon": "dlc3_herald_upgrade_influence_1_research_subject_hud_icon",
   "tooltip_picture": "dlc3_herald_upgrade_influence_1_research_subject_tooltip_picture",
   "name": "Promise of Power",
@@ -11485,8 +11828,8 @@
   "image": "Eidolon Promise of Power"
  },
  "Eidolon Promise of Salvation": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Coercion",
   "field_coord": [
    6,
@@ -11504,7 +11847,7 @@
   "windfall": [
    "Influence Points Given: 3"
   ],
-  "description": "Increases Influence capacity for use interacting with minor factions.",
+  "description": "Demonstrations of loyalty by minor faction leaders are rewarded with access to unique augmentations capable of channeling phasic energy.",
   "hud_icon": "dlc3_herald_upgrade_influence_2_research_subject_hud_icon",
   "tooltip_picture": "dlc3_herald_upgrade_influence_2_research_subject_tooltip_picture",
   "name": "Promise of Salvation",
@@ -11516,8 +11859,8 @@
   "image": "Eidolon Promise of Salvation"
  },
  "Eidolon Geomagnetic Environment Intensification": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Subjugation",
   "field_coord": [
    0,
@@ -11544,8 +11887,8 @@
   "image": "Eidolon Geomagnetic Environment Intensification"
  },
  "Eidolon Geomagnetic Environment Mastery": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    2,
@@ -11572,8 +11915,8 @@
   "image": "Eidolon Geomagnetic Environment Mastery"
  },
  "Eidolon Marginal Environment Intensification": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Subjugation",
   "field_coord": [
    3,
@@ -11605,8 +11948,8 @@
   "image": "Eidolon Marginal Environment Intensification"
  },
  "Eidolon Marginal Environment Mastery": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Subjugation",
   "field_coord": [
    5,
@@ -11634,8 +11977,8 @@
   "image": "Eidolon Marginal Environment Mastery"
  },
  "Eidolon Lithic Reprocessing": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Exploitation",
   "field_coord": [
    2,
@@ -11663,8 +12006,8 @@
   "image": "Eidolon Lithic Reprocessing"
  },
  "Eidolon Esoteric Alloying": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Exploitation",
   "field_coord": [
    3,
@@ -11697,8 +12040,8 @@
   "image": "Eidolon Esoteric Alloying"
  },
  "Eidolon Dark Energy Forging": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Exploitation",
   "field_coord": [
    6,
@@ -11726,8 +12069,8 @@
   "image": "Eidolon Dark Energy Forging"
  },
  "Eidolon Dark Energy Channelling": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Eradication",
   "field_coord": [
    7,
@@ -11754,8 +12097,8 @@
   "image": "Eidolon Dark Energy Channelling"
  },
  "Eidolon Null Field Density": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Eradication",
   "field_coord": [
    2,
@@ -11789,8 +12132,8 @@
   "image": "Eidolon Null Field Density"
  },
  "Eidolon Rapid Decoherence": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Eradication",
   "field_coord": [
    4,
@@ -11823,8 +12166,8 @@
   "image": "Eidolon Rapid Decoherence"
  },
  "Eidolon Dispersed Disintegration": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Eradication",
   "field_coord": [
    6,
@@ -11858,8 +12201,8 @@
  },
  "Eidolon Exposed Null Cores": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Eradication",
   "field_coord": [
    7,
@@ -11889,8 +12232,8 @@
  },
  "Eidolon Null Core Overload": {
   "required_product": "dlc_Herald",
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Eradication",
   "field_coord": [
    9,
@@ -11914,8 +12257,8 @@
   "image": "Eidolon Null Core Overload"
  },
  "Eidolon Predictive Monitoring": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Eradication",
   "field_coord": [
    5,
@@ -11943,8 +12286,8 @@
   "image": "Eidolon Predictive Monitoring"
  },
  "Eidolon Prescient Targeting": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Eradication",
   "field_coord": [
    6,
@@ -11977,8 +12320,8 @@
   "image": "Eidolon Prescient Targeting"
  },
  "Eidolon Dynamic Trajectories": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Eradication",
   "field_coord": [
    8,
@@ -12011,8 +12354,8 @@
   "image": "Eidolon Dynamic Trajectories"
  },
  "Eidolon Rapid Programming": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Eradication",
   "field_coord": [
    9,
@@ -12039,8 +12382,8 @@
   "image": "Eidolon Rapid Programming"
  },
  "Eidolon Commercial Infiltration": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Adaptation",
   "field_coord": [
    0,
@@ -12070,8 +12413,8 @@
   "image": "Eidolon Commercial Infiltration"
  },
  "Eidolon Mercantile Exploitation": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Adaptation",
   "field_coord": [
    4,
@@ -12103,8 +12446,8 @@
   "image": "Eidolon Mercantile Exploitation"
  },
  "Eidolon Quantification Of Power": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Adaptation",
   "field_coord": [
    6,
@@ -12131,8 +12474,8 @@
   "image": "Eidolon Quantification Of Power"
  },
  "Eidolon Harvesting Menials": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Adaptation",
   "field_coord": [
    2,
@@ -12159,8 +12502,8 @@
   "image": "Eidolon Harvesting Menials"
  },
  "Eidolon Cultivation Menials": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Adaptation",
   "field_coord": [
    4,
@@ -12187,8 +12530,8 @@
   "image": "Eidolon Cultivation Menials"
  },
  "Eidolon Mining Thralls": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Adaptation",
   "field_coord": [
    1,
@@ -12215,8 +12558,8 @@
   "image": "Eidolon Mining Thralls"
  },
  "Eidolon Thrall Augmentation": {
-  "domain": "Civilian",
-  "tier": "Civilian II",
+  "domain": "Dominion",
+  "tier": "Dominion II",
   "field": "Adaptation",
   "field_coord": [
    3,
@@ -12243,8 +12586,8 @@
   "image": "Eidolon Thrall Augmentation"
  },
  "Eidolon Superior Generator Cycling": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Continuance",
   "field_coord": [
    6,
@@ -12272,8 +12615,8 @@
   "image": "Eidolon Superior Generator Cycling"
  },
  "Eidolon Dynamic Shield Charging": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Continuance",
   "field_coord": [
    3,
@@ -12308,8 +12651,8 @@
   "image": "Eidolon Dynamic Shield Charging"
  },
  "Eidolon Active Shield Tuning": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Continuance",
   "field_coord": [
    5,
@@ -12341,8 +12684,8 @@
   "image": "Eidolon Active Shield Tuning"
  },
  "Eidolon Prescient Shield Modulation": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Continuance",
   "field_coord": [
    9,
@@ -12369,8 +12712,8 @@
   "image": "Eidolon Prescient Shield Modulation"
  },
  "Eidolon Versatile Shield Arrays": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Continuance",
   "field_coord": [
    2,
@@ -12401,8 +12744,8 @@
   "image": "Eidolon Versatile Shield Arrays"
  },
  "Eidolon Conformal Shield Generation": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Continuance",
   "field_coord": [
    4,
@@ -12435,8 +12778,8 @@
   "image": "Eidolon Conformal Shield Generation"
  },
  "Eidolon Heavy Shield Arrays": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Continuance",
   "field_coord": [
    6,
@@ -12469,8 +12812,8 @@
   "image": "Eidolon Heavy Shield Arrays"
  },
  "Eidolon Overcharged Shield Emitters": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Continuance",
   "field_coord": [
    8,
@@ -12498,8 +12841,8 @@
   "image": "Eidolon Overcharged Shield Emitters"
  },
  "Eidolon Particle Pre-Charging": {
-  "domain": "Military",
-  "tier": "Military I",
+  "domain": "Vanguard",
+  "tier": "Vanguard I",
   "field": "Eradication",
   "field_coord": [
    1,
@@ -12526,8 +12869,8 @@
   "image": "Eidolon Particle Pre-Charging"
  },
  "Eidolon Shock Supercharging": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Eradication",
   "field_coord": [
    2,
@@ -12559,8 +12902,8 @@
   "image": "Eidolon Shock Supercharging"
  },
  "Eidolon Charged Plasma Injectors": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Eradication",
   "field_coord": [
    4,
@@ -12587,8 +12930,8 @@
   "image": "Eidolon Charged Plasma Injectors"
  },
  "Eidolon Hardened Structures": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Consolidation",
   "field_coord": [
    7,
@@ -12616,8 +12959,8 @@
   "image": "Eidolon Hardened Structures"
  },
  "Eidolon Obdurate Structures": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Consolidation",
   "field_coord": [
    8,
@@ -12645,9 +12988,82 @@
   "indurium": 1,
   "image": "Eidolon Obdurate Structures"
  },
+ "Eidolon Hierarchy Stabilization": {
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
+  "field": "Awakening",
+  "field_coord": [
+   8,
+   5
+  ],
+  "research_time": 330.0,
+  "prerequisites": [
+   [
+    "Eidolon Anrakhazh Scion Summoning"
+   ]
+  ],
+  "bonus_unit_limits": {
+   "global": [
+    {
+     "tag": "super_capital_ship",
+     "unit_limit": 1
+    }
+   ]
+  },
+  "description": "Before multiple similarly powerful Awakened Eidolon can be brought into the same sector, chains of authority and measures of power must be carefully calculated. Only by establishing a clear hierarchy can a second Command Ship be summoned without causing devastating infighting.",
+  "hud_icon": "dlc3_herald_upgrade_super_limit_0_hud_icon",
+  "tooltip_picture": "dlc3_herald_upgrade_super_limit_0_tooltip_picture",
+  "name": "Hierarchy Stabilization",
+  "id": "dlc3_herald_upgrade_super_limit_0",
+  "race": "Eidolon",
+  "credits": 1800.0,
+  "metal": 850.0,
+  "crystal": 850.0,
+  "quarnium": 2,
+  "unlocks": [
+   {
+    "research_subject": "Eidolon Entropic Enticement"
+   }
+  ],
+  "image": "Eidolon dlc3_herald_upgrade_super_limit_0_tooltip_picture"
+ },
+ "Eidolon Entropic Enticement": {
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
+  "field": "Awakening",
+  "field_coord": [
+   9,
+   5
+  ],
+  "research_time": 360.0,
+  "prerequisites": [
+   [
+    "Eidolon Hierarchy Stabilization"
+   ]
+  ],
+  "bonus_unit_limits": {
+   "global": [
+    {
+     "tag": "super_capital_ship",
+     "unit_limit": 1
+    }
+   ]
+  },
+  "description": "Once hierarchical clarity is established, summoning an additional Command Ship to a sector requires enticing the most capable of Awakened Eidolon with promises of power that can only be fulfilled by advancing the tide of entropy.",
+  "hud_icon": "dlc3_herald_upgrade_super_limit_1_hud_icon",
+  "tooltip_picture": "dlc3_herald_upgrade_super_limit_1_tooltip_picture",
+  "name": "Entropic Enticement",
+  "id": "dlc3_herald_upgrade_super_limit_1",
+  "race": "Eidolon",
+  "credits": 1850.0,
+  "metal": 900.0,
+  "crystal": 900.0,
+  "quarnium": 3,
+  "image": "Eidolon dlc3_herald_upgrade_super_limit_1_tooltip_picture"
+ },
  "Eidolon Pioneer Amalgams": {
-  "domain": "Civilian",
-  "tier": "Civilian I",
+  "domain": "Dominion",
+  "tier": "Dominion I",
   "field": "Exploitation",
   "field_coord": [
    0,
@@ -12660,7 +13076,7 @@
   "empire_modifiers": [
    "Survey Exotic Chance Bonus +0.1"
   ],
-  "description": "",
+  "description": "Eidolon Pioneers that do not meet cataloging quotas are processed into specialized amalgam platforms better suited to scouring dangerous environments for exotics resources.",
   "hud_icon": "dlc3_herald_upgrade_survey_0_research_subject_hud_icon",
   "tooltip_picture": "dlc3_herald_upgrade_survey_0_research_subject_tooltip_picture",
   "name": "Pioneer Amalgams",
@@ -12672,8 +13088,8 @@
   "image": "Eidolon Pioneer Amalgams"
  },
  "Eidolon Charged Quarnium": {
-  "domain": "Civilian",
-  "tier": "Civilian V",
+  "domain": "Dominion",
+  "tier": "Dominion V",
   "field": "Exploitation",
   "field_coord": [
    8,
@@ -12700,8 +13116,8 @@
   "image": "Eidolon Charged Quarnium"
  },
  "Eidolon Variable Environment Intensification": {
-  "domain": "Civilian",
-  "tier": "Civilian III",
+  "domain": "Dominion",
+  "tier": "Dominion III",
   "field": "Subjugation",
   "field_coord": [
    4,
@@ -12733,8 +13149,8 @@
   "image": "Eidolon Variable Environment Intensification"
  },
  "Eidolon Variable Environment Mastery": {
-  "domain": "Civilian",
-  "tier": "Civilian IV",
+  "domain": "Dominion",
+  "tier": "Dominion IV",
   "field": "Subjugation",
   "field_coord": [
    6,
@@ -12762,8 +13178,8 @@
   "image": "Eidolon Variable Environment Mastery"
  },
  "Eidolon Implosive Warheads": {
-  "domain": "Military",
-  "tier": "Military II",
+  "domain": "Vanguard",
+  "tier": "Vanguard II",
   "field": "Eradication",
   "field_coord": [
    3,
@@ -12790,8 +13206,8 @@
   "image": "Eidolon Implosive Warheads"
  },
  "Eidolon Phasic Guidance": {
-  "domain": "Military",
-  "tier": "Military III",
+  "domain": "Vanguard",
+  "tier": "Vanguard III",
   "field": "Eradication",
   "field_coord": [
    5,
@@ -12826,8 +13242,8 @@
   "image": "Eidolon Phasic Guidance"
  },
  "Eidolon Singularity Warheads": {
-  "domain": "Military",
-  "tier": "Military V",
+  "domain": "Vanguard",
+  "tier": "Vanguard V",
   "field": "Eradication",
   "field_coord": [
    8,
@@ -12854,8 +13270,8 @@
   "image": "Eidolon Singularity Warheads"
  },
  "Eidolon Remote Interlinking": {
-  "domain": "Military",
-  "tier": "Military IV",
+  "domain": "Vanguard",
+  "tier": "Vanguard IV",
   "field": "Eradication",
   "field_coord": [
    6,
@@ -12907,35 +13323,96 @@
   "image": "Eidolon dlc3_herald_upgrade_void_missile_weapon_targeting_tooltip_picture"
  },
  "TEC Phasic Catastrophe Mitigation": {
-  "required_product": "dlc_Herald",
   "domain": "Civilian",
   "tier": "Civilian V",
   "field": "Policy",
   "field_coord": [
-   9,
-   1
+   8,
+   9
   ],
-  "research_time": 600.0,
+  "research_time": 525.0,
+  "prerequisites": [
+   [
+    "dlc3_trader_shroud_reduction_1"
+   ]
+  ],
   "planet_modifiers": [
-   "Planetary Corruption Debuff Strength -50%",
-   "Shroud Restriction Reduction +4"
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +2"
   ],
-  "description": "",
-  "hud_icon": "dlc3_trader_shroud_mitigation_research_subject_hud_icon",
-  "tooltip_picture": "dlc3_trader_shroud_mitigation_research_subject_tooltip_picture",
+  "description": "A specialist logitical division of the TEC is empowered with near absolute authority on shrouded worlds, allowing the relocation of citizens and resources to dynamically avoid dangerous phasic surges and run the planetary economy at near full capacity.",
+  "hud_icon": "dlc3_trader_shroud_reduction_2_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_trader_shroud_reduction_2_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
   "name": "Phasic Catastrophe Mitigation",
-  "id": "dlc3_trader_shroud_mitigation",
+  "id": "dlc3_trader_shroud_reduction_2",
   "race": "TEC",
-  "credits": 2250.0,
-  "metal": 425.0,
-  "crystal": 750.0,
+  "credits": 2200.0,
+  "metal": 400.0,
+  "crystal": 700.0,
   "quarnium": 1,
   "image": "TEC Phasic Catastrophe Mitigation"
  },
+ "TEC Dark Zone Designation": {
+  "domain": "Civilian",
+  "tier": "Civilian II",
+  "field": "Policy",
+  "field_coord": [
+   3,
+   9
+  ],
+  "research_time": 150.0,
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +1"
+  ],
+  "description": "Planetary zones afflicted with large concentrations of harmful phasic energy are designated as dark zones, empowering TEC military forces to restrict access and conduct controlled evacuation in order to preserve economic function.",
+  "hud_icon": "dlc3_trader_shroud_reduction_0_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_trader_shroud_reduction_0_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Dark Zone Designation",
+  "id": "dlc3_trader_shroud_reduction_0",
+  "race": "TEC",
+  "credits": 750.0,
+  "metal": 125.0,
+  "crystal": 150.0,
+  "image": "TEC Dark Zone Designation"
+ },
+ "TEC Phasic Telemetry Monitoring": {
+  "domain": "Civilian",
+  "tier": "Civilian IV",
+  "field": "Policy",
+  "field_coord": [
+   6,
+   9
+  ],
+  "research_time": 360.0,
+  "prerequisites": [
+   [
+    "dlc3_trader_shroud_reduction_0"
+   ]
+  ],
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -25%",
+   "Shroud Restriction Reduction +1"
+  ],
+  "description": "Information analysis centers are established on corrupted or shrouded planets to make use of real time readings from phasic energy monitoring satellites and surface outposts.",
+  "hud_icon": "dlc3_trader_shroud_reduction_1_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_trader_shroud_reduction_1_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Phasic Telemetry Monitoring",
+  "id": "dlc3_trader_shroud_reduction_1",
+  "race": "TEC",
+  "credits": 1700.0,
+  "metal": 300.0,
+  "crystal": 500.0,
+  "indurium": 2,
+  "image": "TEC Phasic Telemetry Monitoring"
+ },
  "Vasari Phasic Energy Suppression": {
   "required_product": "dlc_Herald",
-  "domain": "Empire",
-  "tier": "Empire IV",
+  "domain": "Civilian",
+  "tier": "Civilian IV",
   "field": "Phase",
   "field_coord": [
    7,
@@ -12957,6 +13434,68 @@
   "crystal": 720.0,
   "andvar": 3,
   "image": "Vasari Phasic Energy Suppression"
+ },
+ "Vasari Phasic Counter Resonance": {
+  "domain": "Civilian",
+  "tier": "Civilian III",
+  "field": "Phase",
+  "field_coord": [
+   5,
+   6
+  ],
+  "research_time": 270.0,
+  "prerequisites": [
+   [
+    "dlc3_vasari_shroud_reduction_0"
+   ]
+  ],
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -18%",
+   "Shroud Restriction Reduction +1"
+  ],
+  "description": "Waveform analysis allows certain frequencies of harmful phasic energy to be negated through the use of counter-resonance projectors installed on surface of planets.",
+  "hud_icon": "dlc3_vasari_shroud_reduction_1_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_vasari_shroud_reduction_1_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Phasic Counter Resonance",
+  "id": "dlc3_vasari_shroud_reduction_1",
+  "race": "Vasari",
+  "credits": 0.0,
+  "metal": 450.0,
+  "crystal": 480.0,
+  "kalanide": 1,
+  "image": "Vasari Phasic Counter Resonance"
+ },
+ "Vasari Inhibitor Adaptation": {
+  "domain": "Civilian",
+  "tier": "Civilian IV",
+  "field": "Phase",
+  "field_coord": [
+   7,
+   6
+  ],
+  "research_time": 420.0,
+  "prerequisites": [
+   [
+    "dlc3_vasari_shroud_reduction_1"
+   ]
+  ],
+  "planet_modifiers": [
+   "Planetary Corruption Debuff Strength -36%",
+   "Shroud Restriction Reduction +2"
+  ],
+  "description": "Nanites are used to replicate select components of the mysterious phase jump inhibitor at key positions on shrouded planets in order to drive back harmful phasic energies.",
+  "hud_icon": "dlc3_vasari_shroud_reduction_2_research_subject_hud_icon",
+  "tooltip_picture": "dlc3_vasari_shroud_reduction_2_research_subject_tooltip_picture",
+  "required_product": "dlc_Herald",
+  "name": "Inhibitor Adaptation",
+  "id": "dlc3_vasari_shroud_reduction_2",
+  "race": "Vasari",
+  "credits": 0.0,
+  "metal": 630.0,
+  "crystal": 720.0,
+  "kalanide": 2,
+  "image": "Vasari Inhibitor Adaptation"
  },
  "TEC Triple Fortress": {
   "domain": "Military",
@@ -15152,10 +15691,10 @@
   "tier": "Civilian II",
   "field": "Policy",
   "field_coord": [
-   2,
+   3,
    8
   ],
-  "research_time": 120.0,
+  "research_time": 150.0,
   "npc_alliance": {
    "npc_tag": "pirates",
    "alliance_types": [
@@ -15168,9 +15707,9 @@
   "name": "Sordid Intel",
   "id": "trader_rebel_pirate_share_vision",
   "race": "TEC",
-  "credits": 700.0,
-  "metal": 100.0,
-  "crystal": 125.0,
+  "credits": 750.0,
+  "metal": 125.0,
+  "crystal": 150.0,
   "unlocks": [
    {
     "research_subject": "TEC Truce Amongst Rogues"
@@ -15772,7 +16311,7 @@
   "unit_factory_modifiers": [
    "Ship Build Time -40%"
   ],
-  "description": "Large portions of your empire's factory output is switched to military subcontracting, greatly increasing the rate at which frigates and capital ships are built.",
+  "description": "Large portions of your empire's factory output is switched to military subcontracting, greatly increasing the rate at which corvettes, frigates and cruisers are built.",
   "hud_icon": "trader_unit_factory_build_rate_research_subject_hud_icon",
   "tooltip_picture": "trader_unit_factory_build_rate_research_subject_tooltip_picture",
   "name": "Industrial Juggernaut",
@@ -15998,6 +16537,33 @@
   "metal": 125.0,
   "crystal": 150.0,
   "image": "TEC Archaeology Center Blueprint"
+ },
+ "TEC Universal Negotiation": {
+  "domain": "Civilian",
+  "tier": "Civilian II",
+  "field": "Policy",
+  "field_coord": [
+   2,
+   8
+  ],
+  "research_time": 120.0,
+  "alliance_offer_unlocks": [
+   "assets",
+   "exotics",
+   "influence",
+   "items",
+   "planets"
+  ],
+  "description": "Allows resources, exotics, planets, items and influence to be traded to other players.",
+  "hud_icon": "alliance_offer_accepted_notification_icon",
+  "tooltip_picture": "alliance_offer_accepted_notification_tooltip_picture",
+  "name": "Universal Negotiation",
+  "id": "trader_unlock_asset_transfer",
+  "race": "TEC",
+  "credits": 700.0,
+  "metal": 100.0,
+  "crystal": 125.0,
+  "image": "TEC alliance_offer_accepted_notification_tooltip_picture"
  },
  "TEC Flechette Blast": {
   "domain": "Military",
@@ -21495,10 +22061,10 @@
   "tier": "Empire II",
   "field": "Oppression",
   "field_coord": [
-   2,
+   3,
    6
   ],
-  "research_time": 120.0,
+  "research_time": 150.0,
   "buff_providers": [
    {
     "scope": "all_owned_units",
@@ -21534,8 +22100,8 @@
   "id": "vasari_shock_and_awe",
   "race": "Vasari",
   "credits": 0.0,
-  "metal": 240.0,
-  "crystal": 210.0,
+  "metal": 270.0,
+  "crystal": 240.0,
   "image": "Vasari vasari_shock_and_awe_hud_icon_tooltip_picture"
  },
  "Vasari Alliance Xeno Embassy Blueprint": {
@@ -21706,6 +22272,33 @@
    }
   ],
   "image": "Vasari Antimatter Recharger Blueprint"
+ },
+ "Vasari Xeno Influence": {
+  "domain": "Empire",
+  "tier": "Empire II",
+  "field": "Oppression",
+  "field_coord": [
+   2,
+   6
+  ],
+  "research_time": 120.0,
+  "alliance_offer_unlocks": [
+   "assets",
+   "exotics",
+   "influence",
+   "items",
+   "planets"
+  ],
+  "description": "Allows resources, exotics, planets, items and influence to be traded to other players.",
+  "hud_icon": "alliance_offer_accepted_notification_icon",
+  "tooltip_picture": "alliance_offer_accepted_notification_tooltip_picture",
+  "name": "Xeno Influence",
+  "id": "vasari_unlock_asset_transfer",
+  "race": "Vasari",
+  "credits": 0.0,
+  "metal": 240.0,
+  "crystal": 210.0,
+  "image": "Vasari alliance_offer_accepted_notification_tooltip_picture"
  },
  "Vasari Intercultural Exchange": {
   "domain": "Empire",
@@ -22259,6 +22852,30 @@
    }
   ],
   "image": "Vasari Mobile Retrofit"
+ },
+ "Vasari Pilot Cloning Bay Blueprint": {
+  "domain": "Warfare",
+  "tier": "Warfare II",
+  "field": "Revival",
+  "field_coord": [
+   3,
+   7
+  ],
+  "research_time": 150.0,
+  "hud_icon": "vasari_fighter_clone_bay_unit_item_hud_icon",
+  "tooltip_picture": "vasari_fighter_clone_bay_unit_item_tooltip_picture",
+  "name": "Pilot Cloning Bay Blueprint",
+  "id": "vasari_unlock_fighter_clone_bay_unit_item",
+  "race": "Vasari",
+  "credits": 0.0,
+  "metal": 270.0,
+  "crystal": 240.0,
+  "unlocks": [
+   {
+    "unit_item": "Vasari Pilot Cloning Bay"
+   }
+  ],
+  "image": "Vasari Pilot Cloning Bay"
  },
  "Vasari Gas Giant Occupation": {
   "domain": "Empire",

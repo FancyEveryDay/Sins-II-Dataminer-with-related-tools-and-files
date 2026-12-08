@@ -1,0 +1,33 @@
+{
+    "version": 0,
+    "action_data_source": "trader_phase_jump_inhibitor_purge_corruption",
+    "passive_actions":
+    {
+        "persistant_buff": "trader_phase_jump_inhibitor_purge_corruption_on_spawner"
+    },
+    "gui":
+    {
+        "hud_icon": "trader_phase_jump_inhibitor_purge_corruption_ability_hud_icon",
+        "tooltip_picture": "trader_phase_jump_inhibitor_purge_corruption_ability_tooltip_picture",
+        "name": "trader_phase_jump_inhibitor_purge_corruption_ability_name",
+        "description": "trader_phase_jump_inhibitor_purge_corruption_ability_description",
+        "tooltip_line_groups": [
+        {
+            "lines": [
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.corruption_purged",
+                "value_id": "inhibitor_purge_corruption_planet_remove_corruption_value",
+                "value_suffix": "per_second",
+                "value_float_format": "three_decimal_place_with_sign",
+                "value_color": "positive"
+            },
+            {
+                "rendering_type": "single_value",
+                "label_text": "planet_modifier.ignore_shroud_limit",
+                "value_id": "inhibitor_purge_corruption_ignore_shroud_limit_value",
+                "value_color": "positive"
+            }]
+        }]
+    }
+}

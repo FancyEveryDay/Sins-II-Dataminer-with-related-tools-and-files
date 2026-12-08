@@ -1,0 +1,99 @@
+{
+    "version": 0,
+    "active_duration": "phasic_wave_duration_value",
+    "stacking_limit":
+    {
+        "stacking_limit": "fixed_one",
+        "stacking_limit_met_behavior": "restart_existing_buff"
+    },
+    "stacking_ownership_type": "for_all_players",
+    "restart_other_stacked_buffs_when_started": true,
+    "trigger_event_actions": [
+    {
+        "trigger_event_type": "on_buff_started",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "start_buff_effect",
+                "effect_definition":
+                {
+                    "binding": "unit_skin",
+                    "mesh_point": "aura",
+                    "effect_by_size":
+                    {
+                        "small_unit": "dlc3_herald_super_phasic_wave_buff_on_target_small",
+                        "medium_unit": "dlc3_herald_super_phasic_wave_buff_on_target_medium",
+                        "large_unit": "dlc3_herald_super_phasic_wave_buff_on_target_large"
+                    }
+                }
+            },
+            {
+                "constraint":
+                {
+                    "constraint_type": "unit_passes_unit_constraint",
+                    "unit":
+                    {
+                        "unit_type": "current_spawner"
+                    },
+                    "unit_constraint":
+                    {
+                        "constraint_type": "can_ever_move"
+                    }
+                },
+                "action_type": "start_brake_to_stop"
+            }]
+        }
+    },
+    {
+        "trigger_event_type": "on_buff_made_dead",
+        "action_group":
+        {
+            "constraint":
+            {
+                "constraint_type": "unit_passes_unit_constraint",
+                "unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "unit_constraint":
+                {
+                    "constraint_type": "can_ever_move"
+                }
+            },
+            "actions": [
+            {
+                "action_type": "stop_brake_to_stop"
+            }]
+        }
+    }],
+    "time_actions": [
+    {
+        "execution_interval_value": "fixed_one",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "operator_type": "add_corruption",
+                    "corruption_add_value": "phasic_wave_target_corruption_gain_value"
+                }]
+            }]
+        }
+    }],
+    "unit_mutations": [
+        "in_phase_space"
+    ],
+    "gui":
+    {
+        "hud_icon": "dlc3_herald_super_phasic_wave_ability_hud_icon",
+        "name": "dlc3_herald_super_phasic_wave_ability_name",
+        "visibility_scope": "positive"
+    }
+}

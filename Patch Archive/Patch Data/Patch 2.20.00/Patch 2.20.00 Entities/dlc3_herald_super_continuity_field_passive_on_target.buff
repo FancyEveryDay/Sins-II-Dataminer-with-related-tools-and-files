@@ -1,0 +1,211 @@
+{
+    "version": 0,
+    "make_dead_on_current_spawner_made_dead": false,
+    "make_dead_on_parent_buff_made_dead": true,
+    "make_dead_on_distance_to_parent_buff_exceeded":
+    {
+        "distance": "continuity_field_radius_value"
+    },
+    "stacking_limit":
+    {
+        "stacking_limit": "fixed_one",
+        "stacking_limit_met_behavior": "preserve_existing_buff"
+    },
+    "stacking_ownership_type": "for_all_players",
+    "restart_other_stacked_buffs_when_started": true,
+    "trigger_event_actions": [
+    {
+        "trigger_event_type": "on_buff_started",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "change_buff_memory_float_value",
+                "float_variable": "proc_chance",
+                "math_operators": [
+                {
+                    "operator_type": "assign",
+                    "operand_value": "continuity_field_phase_echo_chance"
+                }]
+            }]
+        }
+	},
+    {
+        "trigger_event_type": "on_current_spawner_try_make_dead",
+        "action_group":
+                    {
+            "constraint":
+            {
+                "constraint_type": "composite_and",
+				"constraints": [
+				{			
+					"constraint_type": "unit_passes_target_filter",
+					"unit":
+					{
+						"unit_type": "current_spawner",
+						"redirection": "current_gravity_well_primary_fixture"
+					},
+					"target_filter_id": "uniforms_owned_planets"
+				},
+				{
+					"constraint_type": "value_comparison",
+					"value_a": "continuity_field_was_invulnerable_value",
+					"comparison_type": "equal_to",
+					"value_b": "fixed_zero"
+				},
+				{
+					"constraint_type": "composite_or",
+					"constraints": [
+					{
+						"constraint_type": "unit_passes_unit_constraint",
+						"unit":
+						{
+							"unit_type": "current_spawner"
+						},
+						"unit_constraint":
+						{
+							"constraint_type": "has_buff",
+							"buff": "dlc3_herald_super_continuity_field_passive_on_target_invulnerable",
+							"include_pending_buffs": true
+						}
+					},
+					{
+						"constraint_type": "composite_and",
+						"constraints": [
+						{
+							"constraint_type": "unit_passes_unit_constraint",
+							"unit":
+							{
+								"unit_type": "current_spawner"
+							},
+							"unit_constraint":
+							{
+								"constraint_type": "composite_not",
+								"constraint":
+								{
+									"constraint_type": "has_buff",
+									"buff": "dlc3_herald_phase_echo_marker",
+									"include_pending_buffs": true
+								}
+							}
+						},
+						{
+							"constraint_type": "random_chance",
+							"chance_value": "continuity_field_proc_chance_value"
+						}]
+					}]
+				}]
+            },
+            "actions": [
+            {
+                "action_type": "abort_make_dead"
+            },
+			{
+                "action_type": "change_buff_memory_float_value",
+                "float_variable": "proc_chance",
+                "math_operators": [
+                {
+                    "operator_type": "assign",
+                    "operand_value": "fixed_one"
+                }]
+            },
+            {
+                "constraint":
+                {
+                    "constraint_type": "unit_passes_unit_constraint",
+                    "unit":
+                    {
+                        "unit_type": "current_spawner"
+                    },
+                    "unit_constraint":
+                    {
+                        "constraint_type": "composite_not",
+                        "constraint":
+                        {
+                            "constraint_type": "has_buff",
+                            "buff": "dlc3_herald_super_continuity_field_passive_on_target_invulnerable",
+                            "include_pending_buffs": true
+                        }
+                    }
+                },
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "constraint":
+                    {
+                    "constraint_type": "unit_passes_unit_constraint",
+                    "unit":
+                    {
+                        "unit_type": "first_spawner"
+                    },
+                    "unit_constraint":
+                    {
+                        "constraint_type": "has_mutation",
+                        "mutation": "temporal_echoes_equipped"
+                    }
+                    },
+                    "operator_type": "create_clones",
+                    "clone_spawn_position":
+                    {
+                        "position_type": "distance_in_direction_from_position",
+                        "distance_value": "continuity_field_spawn_range_value",
+                        "direction":
+                        {
+                            "direction_type": "unit_cross",
+                            "unit":
+                            {
+                                "unit_type": "current_spawner"
+                            }
+                        },
+                        "source_position":
+                        {
+                            "position_type": "unit_position",
+                            "unit":
+                            {
+                                "unit_type": "current_spawner"
+                            }
+                        }
+                    },
+                    "clone_forward":
+                    {
+                        "direction_type": "unit_forward",
+                        "unit":
+                        {
+                            "unit_type": "current_spawner"
+                        }
+                    },
+                    "clone_count": "continuity_field_clone_count_value",
+                    "buff_on_clone": "dlc3_herald_super_continuity_field_passive_on_target_invulnerable"
+                },
+				{
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_super_continuity_field_passive_on_target_invulnerable"
+                },
+                {
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_phase_echo_marker"
+                }]
+            }]
+        }
+    }],
+    "gui":
+    {
+        "hud_icon": "dlc3_herald_super_continuity_field_ability_hud_icon",
+        "name": "dlc3_herald_super_continuity_field_ability_name",
+        "visibility_scope": "positive",
+		"tooltip_line_groups": [
+        {
+            "lines": [
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.chance_to_phase_echo_on_death",
+                "value_id": "continuity_field_phase_echo_chance",
+                "value_float_format": "percentage_one_decimal_place"
+            }]
+        }]
+    }
+}

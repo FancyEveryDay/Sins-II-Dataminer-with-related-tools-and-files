@@ -2620,9 +2620,9 @@
   "prerequisites": null,
   "level_prerequisites": null
  },
- "Pirate Smugglers' Den": {
+ "Pirates! Smugglers' Den": {
   "name": "Smugglers' Den",
-  "race": "Pirate",
+  "race": "Pirates!",
   "description": "A large scale contraband handling network that can also act as base for pirates to launch raids from.",
   "faction": null,
   "build_time": null,

@@ -1,0 +1,4023 @@
+________________________________________
+    Entity Changes for Patch 2-10-08    
+________________________________________
+
+
+
+# Advent Changes
+
+## Ability Changes
+
+**Avatar**
+	[NEW] uses_unity_range : True
+
+**Chastise**
+	[NEW] uses_unity_range : True
+	gui
+		tooltip_line_groups
+			[REMOVED] advent_unity_requires_dominant_culture_header : {'header_text': 'advent_unity_requires_dominant_culture_header', 'lines': []}
+
+**Clairvoyance**
+	[NEW] uses_unity_range : False
+
+**Cleanse**
+	[NEW] uses_unity_range : True
+
+**Conversion**
+	[NEW] uses_unity_range : True
+
+**Culture Deliverance**
+	gui
+		tooltip_line_groups
+			lines
+				buff_unit_modifier
+					unit_modifier_id : deliverance_engine_culture_spread_rebel_culture_rate_modifier -> deliverance_engine_culture_spread_rebel_unity_range_modifier
+
+**Fury**
+	[NEW] uses_unity_range : True
+
+**Proselytize**
+	[NEW] uses_unity_range : True
+
+**Recall**
+	[NEW] uses_unity_range : True
+
+**Resurrection**
+	[NEW] uses_unity_range : True
+	gui
+		tooltip_line_groups
+			[REMOVED] advent_unity_requires_dominant_culture_header : {'header_text': 'advent_unity_requires_dominant_culture_header', 'lines': []}
+
+**Sacrifice**
+	[NEW] uses_unity_range : True
+	gui
+		tooltip_line_groups
+			[REMOVED] advent_unity_requires_dominant_culture_header : {'header_text': 'advent_unity_requires_dominant_culture_header', 'lines': []}
+
+**Sanctify**
+	[NEW] uses_unity_range : True
+	gui
+		tooltip_line_groups
+			[REMOVED] advent_unity_requires_dominant_culture_header : {'header_text': 'advent_unity_requires_dominant_culture_header', 'lines': []}
+
+**Unity Meditation**
+	gui
+		tooltip_line_groups
+			lines
+				buff_unit_modifier
+					unit_modifier_id : unity_meditation_unity_points_modifier -> unity_meditation_unity_range_modifier
+
+## Action_data_source Changes
+
+**Chastise**
+	target_filters
+		chastise_planet_target_filter
+			target_filter
+				[REMOVED] constraints : [{'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'self'}, {'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'ally'}]}]
+
+**Culture Deliverance**
+	action_values
+		deliverance_engine_culture_spread_rebel_range_value
+			action_value
+				values
+					0 : 15.0 -> 20.0
+					1 : 20.0 -> 30.0
+		[NEW] deliverance_engine_culture_spread_rebel_unity_range_value : {'action_value_id': 'deliverance_engine_culture_spread_rebel_unity_range_value', 'action_value': {'values': [10.0, 10.0]}}
+	buff_unit_modifiers
+		[NEW] deliverance_engine_culture_spread_rebel_unity_range_modifier : {'buff_unit_modifier_id': 'deliverance_engine_culture_spread_rebel_unity_range_modifier', 'buff_unit_modifier': {'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value_id': 'deliverance_engine_culture_spread_rebel_unity_range_value'}}
+
+**Resurrection**
+	target_filters
+		resurrection_planet_target_filter
+			target_filter
+				[REMOVED] constraints : [{'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'self'}, {'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'ally'}]}]
+
+**Sacrifice**
+	target_filters
+		sacrifice_planet_target_filter
+			target_filter
+				constraints
+					[REMOVED] is_in_dominant_culture : {'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'self'}
+
+**Sanctify**
+	target_filters
+		sanctify_target_filter
+			target_filter
+				[REMOVED] constraints : [{'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'self'}, {'constraint_type': 'is_in_dominant_culture', 'dominant_culture_player_relationship': 'ally'}]}]
+
+**Shield Regeneration**
+	action_values
+		shield_regeneration_antimatter_cost_value
+			action_value
+				values
+					1 : 100.0 -> 140.0
+					2 : 75.0 -> 155.0
+		shield_regeneration_shield_restore_rate_value
+			action_value
+				values
+					0 : 25.0 -> 20.0
+					1 : 37.5 -> 25.0
+					2 : 50.0 -> 30.0
+				ratio
+					ratio_values
+						0 : 0.35 -> 0.3
+						2 : 0.45 -> 0.5
+
+**Unity Meditation**
+	action_values
+		[NEW] unity_meditation_unity_range_bonus_value : {'action_value_id': 'unity_meditation_unity_range_bonus_value', 'action_value': {'values': [10.0, 15.0, 20.0]}}
+	buff_unit_modifiers
+		[NEW] unity_meditation_unity_range_modifier : {'buff_unit_modifier_id': 'unity_meditation_unity_range_modifier', 'buff_unit_modifier': {'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value_id': 'unity_meditation_unity_range_bonus_value'}}
+
+## Buff Changes
+
+**Unity Meditation**
+	unit_modifiers
+		[NEW] unity_meditation_unity_range_modifier : {'buff_unit_modifier_id': 'unity_meditation_unity_range_modifier'}
+	gui
+		tooltip_line_groups
+			lines
+				buff_unit_modifier
+					unit_modifier_id : unity_meditation_unity_points_modifier -> unity_meditation_unity_range_modifier
+
+**advent_deliverance_engine_culture_spread_loyalist_on_buff_agent**
+	unit_modifiers
+		[NEW] deliverance_engine_culture_spread_loyalist_unity_range_modifier : {'buff_unit_modifier_id': 'deliverance_engine_culture_spread_loyalist_unity_range_modifier'}
+
+**advent_deliverance_engine_culture_spread_loyalist_on_planet**
+	gui
+		tooltip_line_groups
+			lines
+				buff_unit_modifier
+					unit_modifier_id : deliverance_engine_culture_spread_loyalist_culture_rate_modifier -> deliverance_engine_culture_spread_loyalist_unity_range_modifier
+
+**advent_deliverance_engine_culture_spread_rebel_on_buff_agent**
+	unit_modifiers
+		[NEW] deliverance_engine_culture_spread_rebel_unity_range_modifier : {'buff_unit_modifier_id': 'deliverance_engine_culture_spread_rebel_unity_range_modifier'}
+
+**advent_deliverance_engine_culture_spread_rebel_on_planet**
+	gui
+		tooltip_line_groups
+			lines
+				buff_unit_modifier
+					unit_modifier_id : deliverance_engine_culture_spread_rebel_culture_rate_modifier -> deliverance_engine_culture_spread_rebel_unity_range_modifier
+
+## Research_subject Changes
+
+**[NEW] advent_unlock_asset_transfer**
+	domain : civilian
+	tier : 1
+	field : civilian_material
+	field_coord
+		2
+		3
+	research_time : 120.0
+	price
+		credits : 500.0
+		metal : 125.0
+		crystal : 300.0
+	alliance_offer_unlocks
+		assets
+		exotics
+		influence
+		items
+		planets
+	name : Overtures
+	name_uppercase : OVERTURES
+	description : Allows resources, exotics, planets, items and influence to be traded to other players.
+	hud_icon : alliance_offer_accepted_notification_icon
+	tooltip_picture : alliance_offer_accepted_notification_tooltip_picture
+
+## Player Changes
+
+**advent_loyalist**
+	planet_types
+		asteroid
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+		ice_asteroid
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+		barren
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+		city
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+		crystalline
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+		desert
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+					5
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 25.0}]
+		ferrous
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		gas_giant
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+					5
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 25.0}]
+		ice
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		irradiated
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+					5
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 25.0}]
+		magnetic
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+					5
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 25.0}]
+		moon
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+		ice_moon
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		volcanic_moon
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		oceanic
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+		swamp
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+		terran
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+		volcanic
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		pirate_base
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+		ship_graveyard
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+	[NEW] alliance_offer_asset_transfer_tax_rate : 0.1
+
+**advent_rebel**
+	planet_types
+		asteroid
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+		ice_asteroid
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+		barren
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+		city
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+		crystalline
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+		desert
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+					5
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 25.0}]
+		ferrous
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		gas_giant
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+					5
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 25.0}]
+		ice
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		irradiated
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+					5
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 25.0}]
+		magnetic
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+					5
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 25.0}]
+		moon
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+					4
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 20.0}]
+		ice_moon
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		volcanic_moon
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		oceanic
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+		swamp
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+		terran
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+		volcanic
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+					2
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 10.0}]
+					3
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 15.0}]
+		pirate_base
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+		ship_graveyard
+			tracks
+				focus
+					1
+						[NEW] planet_modifiers : [{'modifier_type': 'unity_range_origin', 'value_behavior': 'additive', 'value': 5.0}]
+	[NEW] alliance_offer_asset_transfer_tax_rate : 0.1
+
+
+# TEC Changes
+
+## Action_data_source Changes
+
+**Phasic Energy Regulation**
+	buff_planet_modifiers
+		inhibitor_purge_corruption_ignore_shroud_limit_modifier
+			buff_planet_modifier
+				value_behavior : scalar -> additive
+
+## Buff Changes
+
+**Ablative Armor**
+	trigger_event_actions
+		on_try_prevent_damage
+			action_group
+				constraint
+					constraints
+						weapon_has_weapon_tag
+							[NEW] weapon : trigger_event_weapon
+							[REMOVED] weapon : trigger_event_weapon
+
+**Reactive Plating**
+	trigger_event_actions
+		on_try_prevent_damage
+			action_group
+				constraint
+					constraints
+						weapon_has_weapon_tag
+							[NEW] weapon : trigger_event_weapon
+							[REMOVED] weapon : trigger_event_weapon
+
+## Research_subject Changes
+
+**[NEW] trader_unlock_asset_transfer**
+	domain : civilian
+	tier : 1
+	field : civilian_policy
+	field_coord
+		2
+		8
+	research_time : 120.0
+	price
+		credits : 700.0
+		metal : 100.0
+		crystal : 125.0
+	alliance_offer_unlocks
+		assets
+		exotics
+		influence
+		items
+		planets
+	name : Universal Negotiation
+	name_uppercase : UNIVERSAL NEGOTIATION
+	description : Allows resources, exotics, planets, items and influence to be traded to other players.
+	hud_icon : alliance_offer_accepted_notification_icon
+	tooltip_picture : alliance_offer_accepted_notification_tooltip_picture
+
+**trader_rebel_pirate_share_vision**
+	field_coord
+		0 : 2 -> 3
+	research_time : 120.0 -> 150.0
+	price
+		credits : 700.0 -> 750.0
+		metal : 100.0 -> 125.0
+		crystal : 125.0 -> 150.0
+
+## Player Changes
+
+**trader_loyalist**
+	[NEW] alliance_offer_asset_transfer_tax_rate : 0.1
+
+**trader_rebel**
+	[NEW] alliance_offer_asset_transfer_tax_rate : 0.1
+
+
+# Vasari Changes
+
+## Unit_item Changes
+
+**Pilot Cloning Bay**
+	[NEW] build_prerequisites : [['vasari_unlock_fighter_clone_bay_unit_item']]
+	unit_modifiers
+		[NEW] max_squadron_capacity : {'modifier_type': 'max_squadron_capacity', 'value_behavior': 'additive', 'values': [1.0]}
+
+## Research_subject Changes
+
+**[NEW] vasari_unlock_asset_transfer**
+	domain : civilian
+	tier : 1
+	field : civilian_oppression
+	field_coord
+		2
+		6
+	research_time : 120.0
+	price
+		metal : 240.0
+		crystal : 210.0
+	alliance_offer_unlocks
+		assets
+		exotics
+		influence
+		items
+		planets
+	name : Xeno Influence
+	name_uppercase : XENO INFLUENCE
+	description : Allows resources, exotics, planets, items and influence to be traded to other players.
+	hud_icon : alliance_offer_accepted_notification_icon
+	tooltip_picture : alliance_offer_accepted_notification_tooltip_picture
+
+**[NEW] vasari_unlock_fighter_clone_bay_unit_item**
+	domain : military
+	tier : 1
+	field : military_revival
+	field_coord
+		3
+		7
+	research_time : 150.0
+	price
+		metal : 270.0
+		crystal : 240.0
+	name : Pilot Cloning Bay Blueprint
+	name_uppercase : PILOT CLONING BAY BLUEPRINT
+	hud_icon : vasari_fighter_clone_bay_unit_item_hud_icon
+	tooltip_picture : vasari_fighter_clone_bay_unit_item_tooltip_picture
+
+**vasari_shock_and_awe**
+	field_coord
+		0 : 2 -> 3
+	research_time : 120.0 -> 150.0
+	price
+		metal : 240.0 -> 270.0
+		crystal : 210.0 -> 240.0
+
+## Player Changes
+
+**vasari_loyalist**
+	research
+		research_subjects
+			[NEW] vasari_unlock_fighter_clone_bay_unit_item
+	[NEW] alliance_offer_asset_transfer_tax_rate : 0.1
+	phase_resonance
+		levels
+			0
+				tracks
+					utility
+						[NEW] action_data_source : phase_resonance_utility_0
+						[NEW] buff : phase_resonance_utility_0
+			1
+				tracks
+					utility
+						[NEW] action_data_source : phase_resonance_utility_1
+						[NEW] buff : phase_resonance_utility_0
+			2
+				tracks
+					utility
+						[NEW] action_data_source : phase_resonance_utility_2
+						[NEW] buff : phase_resonance_utility_1
+			3
+				tracks
+					utility
+						[NEW] action_data_source : phase_resonance_utility_3
+						[NEW] buff : phase_resonance_utility_1
+			4
+				tracks
+					utility
+						[NEW] action_data_source : phase_resonance_utility_4
+						[NEW] buff : phase_resonance_utility_2
+
+**vasari_rebel**
+	research
+		research_subjects
+			[NEW] vasari_unlock_fighter_clone_bay_unit_item
+	[NEW] alliance_offer_asset_transfer_tax_rate : 0.1
+
+
+# Dlc3_herald Changes
+
+## Unit_item Changes
+
+**[NEW] Additional Armor**
+	item_type : ship_component
+	hud_icon : dlc3_herald_super_capital_ship_armor_0_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_armor_0_tooltip_picture
+	name : Additional Armor
+	description : Increases the Command Ship's defensive attributes.
+	build_time : 60.0
+	price
+		credits : 1000.0
+		metal : 175.0
+		crystal : 100.0
+	required_unit_tags
+		super_capital_ship
+	required_item_access_tags
+		dlc3_herald_super_capital_ship
+	max_count_on_unit : 1
+	build_group_id : defense
+	unit_modifiers
+			modifier_type : max_armor_points
+			value_behavior : scalar
+			values
+				0.25
+			modifier_type : armor_point_restore_scalar_after_damage_taken
+			value_behavior : additive
+			values
+				0.25
+			modifier_type : armor_strength
+			value_behavior : additive
+			values
+				25.0
+
+**[NEW] Additional Engine**
+	item_type : ship_component
+	hud_icon : dlc3_herald_super_capital_ship_tail_engine_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_tail_engine_tooltip_picture
+	name : Additional Engine
+	description : Increases the Command Ship's movement attributes.
+	build_time : 60.0
+	price
+		credits : 1000.0
+		metal : 175.0
+		crystal : 100.0
+	required_unit_tags
+		super_capital_ship
+	required_item_access_tags
+		dlc3_herald_super_capital_ship
+	max_count_on_unit : 1
+	other_item_requirements
+		mutually_exclusive_items
+			dlc3_herald_super_capital_ship_back_temporal_echoes
+	build_group_id : utility
+	unit_modifiers
+			modifier_type : max_linear_speed
+			value_behavior : scalar
+			values
+				0.2
+			modifier_type : max_linear_acceleration
+			value_behavior : scalar
+			values
+				0.25
+			modifier_type : max_angular_speed
+			value_behavior : scalar
+			values
+				0.25
+
+**[NEW] Enhanced Shield Generator**
+	item_type : ship_component
+	hud_icon : dlc3_herald_super_capital_ship_tail_shield_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_tail_shield_tooltip_picture
+	name : Enhanced Shield Generator
+	description : Increases the Command Ship's defensive attributes.
+	build_time : 60.0
+	price
+		credits : 1000.0
+		metal : 175.0
+		crystal : 100.0
+	required_unit_tags
+		super_capital_ship
+	required_item_access_tags
+		dlc3_herald_super_capital_ship
+	max_count_on_unit : 1
+	other_item_requirements
+		mutually_exclusive_items
+			dlc3_herald_super_capital_ship_back_cloak
+	build_group_id : defense
+	unit_modifiers
+			modifier_type : max_shield_points
+			value_behavior : scalar
+			values
+				0.25
+			modifier_type : shield_point_restore_scalar_after_damage_taken
+			value_behavior : scalar
+			values
+				0.25
+			modifier_type : shield_burst_restore_points
+			value_behavior : scalar
+			values
+				0.25
+
+**[NEW] Hangar Expansion**
+	item_type : ship_component
+	hud_icon : dlc3_herald_super_capital_ship_tail_hangar_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_tail_hangar_tooltip_picture
+	name : Hangar Expansion
+	description : Increases the number of strikecraft squadrons available to the Scion Command Ship.
+	build_time : 60.0
+	price
+		credits : 1000.0
+		metal : 175.0
+		crystal : 100.0
+	required_unit_tags
+		super_capital_ship
+	required_item_access_tags
+		dlc3_herald_super_capital_ship
+	max_count_on_unit : 1
+	build_group_id : offense
+	unit_modifiers
+			modifier_type : max_squadron_capacity
+			value_behavior : additive
+			values
+				10.0
+
+**[NEW] Observation Array**
+	item_type : ship_component
+	hud_icon : dlc3_herald_super_capital_ship_chin_detector_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_chin_detector_tooltip_picture
+	name : Observation Array
+	description : This mobile dimensional observation array allows the Scion to detect nearby cloaked ships or observe phase lane and planetary activity nearby.
+	build_time : 60.0
+	price
+		credits : 1000.0
+		metal : 175.0
+		crystal : 100.0
+	required_unit_tags
+		super_capital_ship
+	required_item_access_tags
+		dlc3_herald_super_capital_ship
+	max_count_on_unit : 1
+	build_group_id : utility
+	unit_modifiers
+			modifier_type : detection_quality
+			value_behavior : additive
+			values
+				5.0
+			modifier_type : detection_range
+			value_behavior : additive
+			values
+				20000.0
+	ability : dlc3_herald_super_capital_ship_chin_detector
+
+**[NEW] Scion Cloak Generator**
+	required_product : dlc_Herald
+	item_type : ship_component
+	hud_icon : dlc3_herald_super_capital_ship_back_cloak_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_back_cloak_tooltip_picture
+	name : Scion Cloak Generator
+	description : Allows the Command Ship to cloak.
+	build_time : 60.0
+	price
+		credits : 1000.0
+		metal : 175.0
+		crystal : 100.0
+	exotic_price
+			exotic_type : ultimate
+			count : 3
+	required_unit_tags
+		super_capital_ship
+	required_item_access_tags
+		dlc3_herald_super_capital_ship
+	max_count_on_unit : 1
+	other_item_requirements
+		mutually_exclusive_items
+			dlc3_herald_super_capital_ship_tail_shield
+	build_prerequisites
+			dlc3_herald_unlock_super_capital_ship_back_cloak_unit_item
+	build_group_id : utility
+	ability : dlc3_herald_super_capital_ship_back_cloak
+
+**[NEW] Stellar Shrouding**
+	required_product : dlc_Herald
+	item_type : ship_component
+	hud_icon : dlc3_herald_stellar_shrouding_beam_hud_icon
+	tooltip_picture : dlc3_herald_stellar_shrouding_beam_tooltip_picture
+	name : Stellar Shrouding Beam
+	description : Focuses the Scion's corruption into the heart of a fully corrupted star. Shrouding is a channel: the Scion must hold the beam on the star for the whole duration, with its weapons offline. If the channel breaks the shroud holds for 5 minutes and then unravels until a Scion resumes it. Rifts open at nearby gravity wells as it progresses and throughout the system when it completes, and the star becomes a Dark Star, heralding Eidolon victory.
+	build_time : 120.0
+	price
+		credits : 50000
+		metal : 40000
+		crystal : 40000
+	exotic_price
+			exotic_type : offense
+			count : 5
+			exotic_type : defense
+			count : 5
+			exotic_type : utility
+			count : 5
+			exotic_type : economic
+			count : 5
+			exotic_type : ultimate
+			count : 10
+	required_unit_tags
+		super_capital_ship
+	max_count_on_unit : 1
+	build_prerequisites
+			dlc3_herald_unlock_faction_victory_item
+	build_group_id : utility
+	ability : dlc3_herald_stellar_shrouding_beam
+	is_factional_victory_item
+
+**[NEW] Temporal Echo Device**
+	item_type : ship_component
+	hud_icon : dlc3_herald_super_capital_ship_back_temporal_echoes_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_back_temporal_echoes_tooltip_picture
+	name : Temporal Echo Device
+	description : Empowers Continuity Field to create a duplicate of a unit whenever it triggers a Phase Echo.
+	build_time : 60.0
+	price
+		credits : 1000.0
+		metal : 175.0
+		crystal : 100.0
+	required_unit_tags
+		super_capital_ship
+	required_item_access_tags
+		dlc3_herald_super_capital_ship
+	max_count_on_unit : 1
+	other_item_requirements
+		mutually_exclusive_items
+			dlc3_herald_super_capital_ship_tail_engine
+	build_group_id : utility
+	unit_mutations
+		temporal_echoes_equipped
+
+**[NEW] Void Missile Silos**
+	item_type : ship_component
+	hud_icon : dlc3_herald_super_capital_ship_unlock_missile_0_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_unlock_missile_0_tooltip_picture
+	name : Void Missile Silos
+	description : Adds a full array of void missile weapons to the Scion Command Ship.
+	build_time : 60.0
+	price
+		credits : 1000.0
+		metal : 175.0
+		crystal : 100.0
+	required_unit_tags
+		super_capital_ship
+	required_item_access_tags
+		dlc3_herald_super_capital_ship
+	max_count_on_unit : 1
+	build_group_id : offense
+
+## Ability Changes
+
+**Dimensional Observatory**
+	gui
+		tooltip_line_groups
+			tooltip.research_subject.arbitary_unlock_label.unlock_phase_lane_detector
+				lines
+					single_value
+						label_text : tooltip.research_subject.arbitary_before_after_heading.unlock_phase_lane_detector -> tooltip.ability.phase_lane_detection_range
+
+**Predator Instinct**
+	gui
+		tooltip_line_groups
+			1
+				header_text : tooltip.ability.empowered_bonus -> tooltip.ability.has_corruption_high
+
+**Vortex Missile Salvo**
+	gui
+		tooltip_line_groups
+			0
+				[NEW] header_text : Salvo Properties:
+			[NEW] 1 : {'header_text': 'tooltip.ability.missile_properties', 'lines': [{'rendering_type': 'single_value', 'label_text': 'tooltip.ability.damage', 'value_id': 'vortex_missiles_damage_value', 'value_color': 'negative'}, {'visible_if_value_zero': True, 'rendering_type': 'single_value', 'label_text': 'tooltip.ability.armor_penetration', 'value_id': 'vortex_missiles_penetration_value'}]}
+			[NEW] 2 : {'header_text': 'tooltip.ability.area_effect_on_hit', 'lines': [{'rendering_type': 'buff_unit_modifier', 'unit_modifier_id': 'vortex_missiles_linear_speed_modifier'}, {'rendering_type': 'single_value', 'label_text': 'tooltip.ability.damage', 'value_id': 'vortex_missiles_agent_damage_rate_value', 'value_color': 'negative', 'value_suffix': 'per_second'}, {'visible_if_value_zero': True, 'rendering_type': 'single_value', 'label_text': 'tooltip.ability.armor_penetration', 'value_id': 'vortex_missiles_agent_penetration_value'}, {'visibility': 'upgrade_only', 'rendering_type': 'single_value', 'label_text': 'tooltip.ability.radius', 'value_id': 'vortex_missiles_agent_radius_value'}]}
+
+**[NEW] Continuity Field**
+	action_data_source : dlc3_herald_super_continuity_field
+	level_source : internal_level
+	min_required_unit_levels
+		0
+		2
+		4
+		6
+		8
+	passive_actions
+		persistant_buff : dlc3_herald_super_continuity_field_passive_on_spawner
+	active_actions
+		cooldown_time : continuity_field_cooldown_time_value
+		antimatter_cost : continuity_field_antimatter_cost_value
+		actions
+			actions
+					action_type : use_unit_operators_on_single_unit
+					destination_unit
+						unit_type : current_spawner
+					operators
+							operator_type : apply_buff
+							buff : dlc3_herald_super_continuity_field_active
+							operator_type : add_corruption
+							corruption_add_value : continuity_field_activation_corruption_gain_value
+		auto_cast
+			enabled_by_default_behavior : always
+			caster_constraint
+				constraint_type : composite_and
+				constraints
+						constraint_type : unit_passes_unit_constraint
+						unit
+							unit_type : current_spawner
+						unit_constraint
+							constraint_type : weapon_has_target
+						constraint_type : has_valid_targets_in_radius
+						radius_origin_unit
+							unit_type : current_spawner
+						target_filter_id : continuity_field_active_auto_cast_target_filter
+						radius_value : continuity_field_auto_cast_radius_value
+						target_count_value : continuity_field_auto_cast_target_count_value
+						target_override_filter_id : continuity_field_active_auto_cast_override_target_filter
+	gui
+		hud_icon : dlc3_herald_super_continuity_field_ability_hud_icon
+		tooltip_picture : dlc3_herald_super_continuity_field_ability_tooltip_picture
+		name : Continuity Field
+		description : Projects the unyielding will of the Anrakhazh Scion's awakened captain onto nearby ships, greatly increasing the chance that they will become a {color:corruption}Phase Echo{color:/} if they are destroyed.\n\nA {color:corruption}Phase Echo{color:/} is invulnerable, but will be completely destroyed when its duration expires.
+		targeting
+			targeting_type : radius
+			values
+				radius : continuity_field_radius_value
+		tooltip_line_groups
+				header_text : Aura:
+				lines
+						rendering_type : single_value
+						label_text : Radius:
+						value_id : continuity_field_radius_value
+						rendering_type : single_value
+						label_text : Chance to {color:corruption}Phase Echo{color:/} On Death:
+						value_id : continuity_field_phase_echo_chance
+						value_float_format : percentage
+						rendering_type : single_value
+						label_text : {color:corruption}Phase Echo{color:/} Duration:
+						value_id : continuity_field_invulnerable_duration_value
+						value_suffix : seconds
+				header_text : {color:highlighted_value}On Activation{color:/}:
+				lines
+						rendering_type : single_value
+						label_text : Radius:
+						value_id : continuity_field_radius_value
+						rendering_type : single_value
+						label_text : Duration:
+						value_id : continuity_field_duration_value
+						value_suffix : seconds
+						rendering_type : buff_unit_modifier
+						unit_modifier_id : continuity_field_corruption_overflow_modifier
+
+**[NEW] Entropic Beam**
+	action_data_source : dlc3_herald_super_entropic_beam
+	level_source : internal_level
+	min_required_unit_levels
+		0
+		2
+		4
+		6
+		8
+	active_actions
+		cooldown_time : entropic_beam_cooldown_time_value
+		antimatter_cost : entropic_beam_antimatter_cost_value
+		actions
+			actions
+					action_type : use_unit_operators_on_single_unit
+					destination_unit
+						unit_type : current_spawner
+					operators
+							operator_type : add_corruption
+							corruption_add_value : entropic_beam_activation_corruption_gain_value
+							operator_type : apply_buff
+							buff : dlc3_herald_super_entropic_beam_on_self
+		targeting_type : unit_targeted
+		target_filters
+			entropic_beam_target_filter
+		range : entropic_beam_range_value
+		move_alignment
+			type : yaw
+		firing_angle : 20.0
+		auto_cast
+			enabled_by_default_behavior : always
+			target_definitions
+					target_filter : entropic_beam_auto_cast_high_priority_target_filter
+					target_filter : entropic_beam_auto_cast_low_priority_target_filter
+	gui
+		hud_icon : dlc3_herald_super_entropic_beam_ability_hud_icon
+		tooltip_picture : dlc3_herald_super_entropic_beam_ability_tooltip_picture
+		name : Entropic Beam
+		description : Fired a charged beam at the target, dealing massive damage.\n\nThe Anrakhazh Scion's {color:corruption}Corruption{color:/} is drained while charging the beam in order to increase {color:negative_value}damage{color:/}.
+		targeting
+			targeting_type : range
+			values
+				range : entropic_beam_range_value
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : Damage Rate:
+						value_id : entropic_beam_damage_rate_value
+						value_suffix : per_second
+						visible_if_value_zero
+						rendering_type : single_value
+						label_text : Pierce:
+						value_id : entropic_beam_penetration_value
+						rendering_type : single_value
+						label_text : Duration:
+						value_id : entropic_beam_execution_interval_count_value
+						value_suffix : seconds
+
+**[NEW] Mass Summoning**
+	action_data_source : dlc3_herald_super_mass_summoning
+	level_source : internal_level
+	min_required_unit_levels
+		5
+		9
+	is_ultimate_ability
+	active_actions
+		cooldown_time : mass_summoning_cooldown_time_value
+		antimatter_cost : mass_summoning_antimatter_cost_value
+		actions
+			actions
+					action_type : use_position_operators_on_single_position
+					position
+						position_type : target_position
+					position_operators
+							operator_type : create_buff_agent
+							buff_on_agent : dlc3_herald_super_mass_summoning_on_spawner
+					action_type : use_unit_operators_on_single_unit
+					destination_unit
+						unit_type : current_spawner
+					operators
+							operator_type : add_corruption
+							corruption_add_value : mass_summoning_activation_corruption_gain_value
+		targeting_type : position_targeted
+		targeting_ui : pick_gravity_well
+		position_target_gravity_well_must_be_fully_detected
+		between_gravity_well_range : mass_summoning_range_value
+	gui
+		hud_icon : dlc3_herald_super_mass_summoning_ability_hud_icon
+		tooltip_picture : dlc3_herald_super_mass_summoning_ability_tooltip_picture
+		name : Mass Summoning
+		description : Warp space to {color:highlighted_value}teleport{color:/} your ships within a small radius of the target point in a nearby gravity well to the edge of the Anrakhazh Scion's own gravity well.\n\nWhile the teleport is charging, those ships are {color:highlighted_value}disabled{color:/}.
+		targeting
+			targeting_type : between_gravity_well_range
+			values
+				range : mass_summoning_range_value
+				radius : mass_summoning_radius_value
+		tooltip_line_groups
+				header_text : {color:highlighted_value}Teleport{color:/} Targets to Scion Gravity Well:
+				lines
+						rendering_type : single_value
+						label_text : Radius:
+						value_id : mass_summoning_radius_value
+						rendering_type : single_value
+						label_text : Charge Delay:
+						value_id : mass_summoning_charge_time_value
+						value_suffix : seconds
+
+**[NEW] Observation Array**
+	action_data_source : dlc3_herald_super_capital_ship_chin_detector
+	level_source : unit_item
+	passive_actions
+		persistant_buff : dlc3_herald_super_capital_ship_chin_detector_on_self
+	gui
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : Phase Lane Detection Range:
+						value_id : phase_lane_detection_phase_lane_distance
+						rendering_type : single_value
+						label_text : Gravity Well Detection Range:
+						value_id : gravity_well_distance_value
+
+**[NEW] Phasic Wave**
+	action_data_source : dlc3_herald_super_phasic_wave
+	level_source : internal_level
+	min_required_unit_levels
+		0
+		2
+		4
+		6
+		8
+	active_actions
+		cooldown_time : phasic_wave_cooldown_time_value
+		antimatter_cost : phasic_wave_antimatter_cost_value
+		actions
+			actions
+					action_type : use_unit_operators_on_single_unit
+					destination_unit
+						unit_type : current_spawner
+					operators
+							operator_type : add_corruption
+							corruption_add_value : phasic_wave_activation_corruption_gain_value
+							operator_type : apply_buff
+							buff : dlc3_herald_super_phasic_wave_on_self
+							operator_type : play_point_effect
+							effect_definition
+								binding : unit_skin
+								mesh_point : center
+								effect : dlc3_herald_super_phasic_wave_activate
+		targeting_type : unit_targeted
+		target_filters
+			phasic_wave_target_filter
+		range : phasic_wave_arc_radius_value
+		move_alignment
+			type : yaw
+		firing_angle : 20.0
+		auto_cast
+			enabled_by_default_behavior : always
+			target_definitions
+					target_filter : phasic_wave_auto_cast_target_filter
+			caster_constraint
+				constraint_type : has_valid_targets_in_radius
+				radius_origin_unit
+					unit_type : current_spawner
+				target_filter_id : phasic_wave_auto_cast_target_filter
+				radius_value : phasic_wave_auto_cast_radius_value
+				target_count_value : phasic_wave_auto_cast_target_count_value
+	gui
+		hud_icon : dlc3_herald_super_phasic_wave_ability_hud_icon
+		tooltip_picture : dlc3_herald_super_phasic_wave_ability_tooltip_picture
+		name : Phasic Wave
+		description : Disrupt phase space in a cone in front of the Anrakhazh Scion, temporarily banishing enemy ships into a deeper layer of phase space.\n\nWhile banished, effected units are {color:highlighted_value}disabled{color:/} and gain {color:corruption}Corruption{color:/} over time.
+		targeting
+			targeting_type : arc
+			values
+				range : phasic_wave_arc_radius_value
+				arc_half_angle : phasic_wave_arc_half_angle_value
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : Duration:
+						value_id : phasic_wave_duration_value
+						value_suffix : seconds
+
+**[NEW] Scion Cloak Generator**
+	action_data_source : dlc3_herald_super_capital_ship_back_cloak
+	level_source : unit_item
+	active_actions
+		cooldown_time : cooldown_time_value
+		cooldown_reset_type : on_start_use_ability
+		stop_use_type : on_stop_time_elapsed
+		actions
+			actions
+					action_type : use_unit_operators_on_single_unit
+					destination_unit
+						unit_type : current_spawner
+					operators
+							operator_type : apply_buff
+							buff : dlc3_herald_super_capital_ship_back_cloak
+							operator_type : play_point_effect
+							effect_definition
+								binding : action_data_source
+								mesh_point : center
+								effect : dlc3_herald_titan_crest_cloaking_start
+		ai_only_auto_cast
+			enabled_by_default_behavior : always
+			caster_constraint
+				constraint_type : composite_and
+				constraints
+						constraint_type : unit_passes_unit_constraint
+						unit
+							unit_type : current_spawner
+						unit_constraint
+							constraint_type : composite_not
+							constraint
+								constraint_type : has_recently_fired_weapon
+						constraint_type : unit_passes_unit_constraint
+						unit
+							unit_type : current_spawner
+						unit_constraint
+							constraint_type : composite_not
+							constraint
+								constraint_type : is_cloaked
+						constraint_type : has_enemy_units_in_gravity_well
+						gravity_well_reference_unit
+							unit_type : current_spawner
+						target_filter_id : dlc3_herald_cloak_auto_cast_enemy_target_filter
+
+**[NEW] Stellar Shrouding**
+	action_data_source : dlc3_herald_stellar_shrouding_beam
+	level_source : unit_item
+	active_actions
+		cooldown_time : stellar_shrouding_beam_cooldown_time_value
+		stop_use_type : on_spawned_buff_removed
+		actions
+			actions
+					constraint
+						constraint_type : player_can_begin_star_shrouding
+					action_type : use_unit_operators_on_single_unit
+					destination_unit
+						unit_type : target
+					operators_constraint
+						constraint_type : unit_passes_unit_constraint
+						unit
+							unit_type : target
+						unit_constraint
+							constraint_type : can_begin_star_shrouding
+					operators
+							operator_type : begin_star_shrouding
+							operator_type : play_weapon_effects
+							effect_alias_binding : action_data_source
+							mesh_point : bomb
+							effects
+								charge_effect : dlc3_herald_stellar_shrouding_beam_charge
+								muzzle_effect : dlc3_herald_stellar_shrouding_beam_muzzle
+								beam_effect : dlc3_herald_stellar_shrouding_beam_beam
+								hit_hull_effect : dlc3_herald_stellar_shrouding_beam_hit_hull
+								destination_ignores_fixture_rotation
+							charge_duration : stellar_shrouding_beam_charge_duration_value
+							beam_duration : stellar_shrouding_beam_beam_duration_value
+					constraint
+						constraint_type : unit_passes_unit_constraint
+						unit
+							unit_type : target
+						unit_constraint
+							constraint_type : is_shrouding
+							require_shrouding_player_is_targeter
+					action_type : use_unit_operators_on_single_unit
+					destination_unit
+						unit_type : current_spawner
+					operators
+							operator_type : apply_buff
+							buff : dlc3_herald_stellar_shrouding_beam_channel
+		targeting_type : unit_targeted
+		target_filters
+			stellar_shrouding_beam_target_filter
+		range : stellar_shrouding_beam_range_value
+		move_alignment
+			type : yaw
+		firing_angle : 20.0
+		watched_buff : dlc3_herald_stellar_shrouding_beam_channel
+	gui
+		hud_icon : dlc3_herald_stellar_shrouding_beam_hud_icon
+		name : Stellar Shrouding
+		description : Channel the beam into a star whose corruption is at maximum to shroud it. The shroud only advances while the Scion channels; if the channel breaks it pauses and its rifts close, holding for 5 minutes before it unravels until a Scion resumes it. Rifts open at nearby gravity wells as the shroud progresses, and throughout the system when it completes.
+		targeting
+			targeting_type : range
+			values
+				range : stellar_shrouding_beam_range_value
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : Duration:
+						value_id : stellar_shrouding_beam_shroud_duration_display_value
+						value_suffix : seconds
+
+## Action_data_source Changes
+
+**Dark Shell**
+	action_values
+		dark_shell_damage_prevented_value
+			action_value
+				values
+					0 : 0.25 -> 0.15
+					1 : 0.3 -> 0.2
+					2 : 0.35 -> 0.25
+					3 : 0.4 -> 0.3
+					4 : 0.5 -> 0.4
+		dark_shell_corruption_conversion_value
+			action_value
+				values
+					0 : 0.25 -> 0.15
+					1 : 0.3 -> 0.2
+					2 : 0.35 -> 0.25
+					3 : 0.4 -> 0.3
+					4 : 0.5 -> 0.4
+
+**Neural Overcharge**
+	action_values
+		neural_overcharge_antimatter_restore_rate_value
+			action_value
+				values
+					0 : 1.5 -> 1.0
+					1 : 2.0 -> 1.5
+					2 : 2.5 -> 2.0
+					3 : 3.0 -> 2.5
+					4 : 4.0 -> 3.5
+		neural_overcharge_corruption_gain_over_time_value
+			action_value
+				values
+					0 : 15.0 -> 5.0
+					1 : 20.0 -> 10.0
+					2 : 25.0 -> 15.0
+					3 : 30.0 -> 20.0
+					4 : 40.0 -> 30.0
+
+**Vile Presence**
+	target_filters
+		vile_presence_planet_target_filter
+			target_filter
+				unit_types
+					[NEW] star
+
+**Vortex Missile Salvo**
+	action_values
+		vortex_missiles_antimatter_cost_value
+			action_value
+				values
+					0 : 125.0 -> 150.0
+					1 : 130.0 -> 175.0
+					2 : 135.0 -> 200.0
+					3 : 140.0 -> 225.0
+					4 : 150.0 -> 275.0
+		vortex_missiles_agent_damage_rate_value
+			action_value
+				values
+					0 : 25.0 -> 15.0
+					1 : 35.0 -> 25.0
+					2 : 45.0 -> 35.0
+					3 : 60.0 -> 50.0
+					4 : 80.0 -> 70.0
+		vortex_missiles_linear_speed_modifier_value
+			action_value
+				values
+					0 : -0.25 -> -0.15
+					1 : -0.35 -> -0.25
+					2 : -0.45 -> -0.35
+					3 : -0.6 -> -0.5
+					4 : -0.8 -> -0.7
+
+**[NEW] Continuity Field**
+	level_count : 5
+	per_buff_memory_declaration
+		float_variable_ids
+			was_invulnerable
+			proc_chance
+	target_filters
+			target_filter_id : continuity_field_target_filter
+			target_filter
+				unit_types
+					corvette
+					cruiser
+					frigate
+				ownerships
+					self
+				constraints
+						constraint_type : composite_not
+						constraint
+							constraint_type : is_structure_builder
+						constraint_type : composite_not
+						constraint
+							constraint_type : has_buff
+							buff : dlc3_herald_super_continuity_field_passive_on_target_invulnerable
+			target_filter_id : continuity_field_active_target_filter
+			target_filter
+				unit_types
+					capital_ship
+					corvette
+					cruiser
+					frigate
+					starbase
+					structure
+					super_capital_ship
+					titan
+				ownerships
+					self
+				constraints
+						constraint_type : composite_not
+						constraint
+							constraint_type : is_structure_builder
+						constraint_type : composite_not
+						constraint
+							constraint_type : has_buff
+							buff : dlc3_herald_super_continuity_field_passive_on_target_invulnerable
+			target_filter_id : continuity_field_active_auto_cast_target_filter
+			target_filter
+				unit_types
+					capital_ship
+					corvette
+					cruiser
+					frigate
+					starbase
+					structure
+					super_capital_ship
+					titan
+				ownerships
+					self
+				constraints
+						constraint_type : has_weapon
+						constraint_type : composite_not
+						constraint
+							constraint_type : has_buff
+							buff : dlc3_herald_super_continuity_field_passive_on_target_invulnerable
+							include_pending_buffs
+						constraint_type : has_corruption_at_or_above_threshold
+						threshold : 0.9
+						constraint_type : has_missing_shields
+						percentage_missing_threshold : 0.25
+			target_filter_id : continuity_field_active_auto_cast_override_target_filter
+			target_filter
+				unit_types
+					capital_ship
+					corvette
+					cruiser
+					frigate
+					starbase
+					structure
+					super_capital_ship
+					titan
+				ownerships
+					self
+				constraints
+						constraint_type : has_weapon
+						constraint_type : composite_not
+						constraint
+							constraint_type : has_buff
+							buff : dlc3_herald_super_continuity_field_passive_on_target_invulnerable
+							include_pending_buffs
+						constraint_type : has_corruption_at_or_above_threshold
+						threshold : 0.9
+						constraint_type : has_missing_shields
+						percentage_missing_threshold : 0.25
+	action_values
+			action_value_id : continuity_field_activation_corruption_gain_value
+			action_value
+				transform_type : source_ability_antimatter_cost
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+			action_value_id : continuity_field_antimatter_cost_value
+			action_value
+				values
+					70.0
+					80.0
+					90.0
+					100.0
+					120.0
+			action_value_id : continuity_field_cooldown_time_value
+			action_value
+				values
+					90.0
+					90.0
+					90.0
+					90.0
+					90.0
+			action_value_id : continuity_field_duration_value
+			action_value
+				values
+					40.0
+					50.0
+					60.0
+					70.0
+					90.0
+			action_value_id : continuity_field_radius_value
+			action_value
+				values
+					5000.0
+					6500.0
+					8000.0
+					10000.0
+					12500.0
+			action_value_id : continuity_field_auto_cast_radius_value
+			action_value
+				values
+					4000.0
+					5500.0
+					7000.0
+					9000.0
+					11500.0
+			action_value_id : continuity_field_auto_cast_target_count_value
+			action_value
+				values
+					10.0
+					10.0
+					10.0
+					10.0
+					10.0
+			action_value_id : continuity_field_invulnerable_duration_value
+			action_value
+				values
+					20.0
+					25.0
+					30.0
+					40.0
+					60.0
+			action_value_id : continuity_field_phase_echo_chance
+			action_value
+				values
+					0.35
+					0.4
+					0.45
+					0.5
+					0.75
+			action_value_id : continuity_field_was_invulnerable_value
+			action_value
+				transform_type : current_buff_memory_value
+				memory_float_variable_id : was_invulnerable
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+			action_value_id : continuity_field_proc_chance_value
+			action_value
+				transform_type : current_buff_memory_value
+				memory_float_variable_id : proc_chance
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+			action_value_id : continuity_field_spawn_range_value
+			action_value
+				values
+					300.0
+					300.0
+					300.0
+					300.0
+					300.0
+			action_value_id : continuity_field_clone_count_value
+			action_value
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+			action_value_id : continuity_field_corruption_overflow_value
+			action_value
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+			action_value_id : continuity_field_corruption_overflow_threshold_value
+			action_value
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+	buff_unit_modifiers
+			buff_unit_modifier_id : continuity_field_corruption_overflow_threshold_modifier
+			buff_unit_modifier
+				modifier_type : corruption_overflow_threshold
+				value_behavior : additive
+				value_id : continuity_field_corruption_overflow_threshold_value
+			buff_unit_modifier_id : continuity_field_corruption_overflow_modifier
+			buff_unit_modifier
+				modifier_type : overflow_shield_points_per_corruption
+				value_behavior : additive
+				value_id : continuity_field_corruption_overflow_value
+
+**[NEW] Entropic Beam**
+	level_count : 5
+	per_buff_memory_declaration
+		float_variable_ids
+			purged_corruption
+			charged_corruption
+	target_filters
+			target_filter_id : entropic_beam_auto_cast_high_priority_target_filter
+			target_filter
+				unit_types
+					capital_ship
+					starbase
+					super_capital_ship
+					titan
+				ownerships
+					enemy
+				constraints
+						constraint_type : is_always_a_threat
+			target_filter_id : entropic_beam_auto_cast_low_priority_target_filter
+			target_filter
+				unit_types
+					cruiser
+					frigate
+					structure
+				ownerships
+					enemy
+				constraints
+						constraint_type : is_always_a_threat
+			target_filter_id : entropic_beam_target_filter
+			target_filter
+				unit_types
+					capital_ship
+					cruiser
+					frigate
+					starbase
+					structure
+					super_capital_ship
+					titan
+				ownerships
+					enemy
+	action_values
+			action_value_id : entropic_beam_activation_corruption_gain_value
+			action_value
+				transform_type : source_ability_antimatter_cost
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+			action_value_id : entropic_beam_antimatter_cost_value
+			action_value
+				values
+					85.0
+					90.0
+					95.0
+					100.0
+					110.0
+			action_value_id : entropic_beam_charge_value
+			action_value
+				values
+					4.0
+					4.0
+					4.0
+					4.0
+					4.0
+			action_value_id : entropic_beam_cooldown_time_value
+			action_value
+				values
+					40.0
+					36.0
+					32.0
+					28.0
+					20.0
+			action_value_id : entropic_beam_damage_rate_value
+			action_value
+				values
+					400.0
+					500.0
+					600.0
+					750.0
+					1000.0
+			action_value_id : entropic_beam_penetration_value
+			action_value
+				values
+					500.0
+					500.0
+					500.0
+					500.0
+					500.0
+			action_value_id : entropic_beam_execution_interval_count_value
+			action_value
+				values
+					4.0
+					4.0
+					4.0
+					4.0
+					4.0
+			action_value_id : entropic_beam_range_value
+			action_value
+				values
+					10000.0
+					10000.0
+					10000.0
+					10000.0
+					10000.0
+			action_value_id : entropic_beam_corruption_remove_value
+			action_value
+				transform_type : per_max_corruption
+				transform_unit
+					unit_type : current_spawner
+				values
+					0.25
+					0.25
+					0.25
+					0.25
+					0.25
+			action_value_id : entropic_beam_corruption_charge_value
+			action_value
+				transform_type : current_buff_memory_value
+				memory_float_variable_id : purged_corruption
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+			action_value_id : entropic_beam_corruption_damage_rate_value
+			action_value
+				transform_type : current_buff_memory_value
+				memory_float_variable_id : charged_corruption
+				values
+					0.25
+					0.25
+					0.25
+					0.25
+					0.25
+
+**[NEW] Mass Summoning**
+	level_count : 2
+	target_filters
+			target_filter_id : recall_planet_target_filter
+			target_filter
+				unit_types
+					planet
+					star
+				ownerships
+					enemy
+					friendly
+					none
+				constraints
+						constraint_type : composite_not
+						constraint
+							constraint_type : is_home_planet
+							targeter_relationship_type : self
+			target_filter_id : mass_summoning_ship_target_filter
+			target_filter
+				constraints
+						constraint_type : composite_not
+						constraint
+							constraint_type : is_structure_builder
+				unit_types
+					capital_ship
+					corvette
+					cruiser
+					frigate
+					super_capital_ship
+					titan
+				ownerships
+					self
+	action_values
+			action_value_id : mass_summoning_activation_corruption_gain_value
+			action_value
+				transform_type : source_ability_antimatter_cost
+				values
+					1.0
+					1.0
+			action_value_id : mass_summoning_antimatter_cost_value
+			action_value
+				values
+					200.0
+					300.0
+			action_value_id : mass_summoning_cooldown_time_value
+			action_value
+				values
+					300.0
+					120.0
+			action_value_id : mass_summoning_range_value
+			action_value
+				values
+					15.0
+					30.0
+			action_value_id : mass_summoning_charge_time_value
+			action_value
+				values
+					30.0
+					30.0
+			action_value_id : mass_summoning_radius_value
+			action_value
+				values
+					5000.0
+					5000.0
+	effect_alias_bindings
+			alias_name : advent_unity_recall_buff_large
+			alias_binding
+				particle_effect : advent_unity_recall_large
+			alias_name : advent_unity_recall_buff_medium
+			alias_binding
+				particle_effect : advent_unity_recall_medium
+			alias_name : advent_unity_recall_buff_small
+			alias_binding
+				particle_effect : advent_unity_recall_small
+
+**[NEW] Observation Array**
+	action_values
+			action_value_id : phase_lane_detection_phase_lane_distance
+			action_value
+				values
+					2.0
+			action_value_id : gravity_well_distance_value
+			action_value
+				values
+					1.0
+
+**[NEW] Phasic Wave**
+	level_count : 5
+	target_filters
+			target_filter_id : phasic_wave_auto_cast_target_filter
+			target_filter
+				unit_types
+					capital_ship
+					corvette
+					cruiser
+					frigate
+				ownerships
+					enemy
+				constraints
+						constraint_type : is_always_a_threat
+			target_filter_id : phasic_wave_target_filter
+			target_filter
+				unit_types
+					capital_ship
+					corvette
+					cruiser
+					frigate
+				ownerships
+					enemy
+	action_values
+			action_value_id : phasic_wave_activation_corruption_gain_value
+			action_value
+				transform_type : source_ability_antimatter_cost
+				values
+					1.0
+					1.0
+					1.0
+					1.0
+					1.0
+			action_value_id : phasic_wave_cooldown_time_value
+			action_value
+				values
+					50.0
+					45.0
+					40.0
+					35.0
+					25.0
+			action_value_id : phasic_wave_antimatter_cost_value
+			action_value
+				values
+					50.0
+					65.0
+					80.0
+					95.0
+					125.0
+			action_value_id : phasic_wave_duration_value
+			action_value
+				values
+					10.0
+					12.0
+					14.0
+					17.0
+					20.0
+			action_value_id : phasic_wave_target_corruption_gain_value
+			action_value
+				values
+					50.0
+					70.0
+					90.0
+					110.0
+					150.0
+			action_value_id : phasic_wave_arc_radius_value
+			action_value
+				values
+					15000.0
+					15000.0
+					15000.0
+					15000.0
+					15000.0
+			action_value_id : phasic_wave_max_target_value
+			action_value
+				values
+					10.0
+					15.0
+					20.0
+					30.0
+					40.0
+			action_value_id : phasic_wave_arc_angle_value
+			action_value
+				values
+					15.0
+					15.0
+					15.0
+					15.0
+					15.0
+			action_value_id : phasic_wave_arc_half_angle_value
+			action_value
+				values
+					7.5
+					7.5
+					7.5
+					7.5
+					7.5
+			action_value_id : phasic_wave_travel_speed_value
+			action_value
+				values
+					10000.0
+					10000.0
+					10000.0
+					10000.0
+					10000.0
+			action_value_id : phasic_wave_auto_cast_radius_value
+			action_value
+				values
+					500.0
+					500.0
+					500.0
+					500.0
+					500.0
+			action_value_id : phasic_wave_auto_cast_target_count_value
+			action_value
+				values
+					10.0
+					10.0
+					10.0
+					10.0
+					10.0
+
+**[NEW] Scion Cloak Generator**
+	target_filters
+			target_filter_id : dlc3_herald_cloak_auto_cast_enemy_target_filter
+			target_filter
+				ownerships
+					enemy
+	per_buff_memory_declaration
+		float_variable_ids
+			cloak_quality_memory
+	action_values
+			action_value_id : cooldown_time_value
+			action_value
+				values
+					30.0
+			action_value_id : cloak_alpha_value
+			action_value
+				values
+					0.3
+			action_value_id : cloak_fade_duration_value
+			action_value
+				values
+					3.0
+			action_value_id : cloak_quality_value
+			action_value
+				values
+					5.0
+			action_value_id : cloak_quality_from_memory_value
+			action_value
+				transform_type : current_buff_memory_value
+				memory_float_variable_id : cloak_quality_memory
+				values
+					1.0
+			action_value_id : offensive_action_cloak_quality_degrade_modifier_value
+			action_value
+				values
+					-5.0
+			action_value_id : offensive_action_cloak_quality_degrade_duration_value
+			action_value
+				values
+					20.0
+			action_value_id : damage_taken_cloak_quality_degrade_modifier_value
+			action_value
+				values
+					-1.0
+			action_value_id : damage_taken_cloak_quality_degrade_duration_value
+			action_value
+				values
+					20.0
+			action_value_id : hyperspace_cloak_quality_degrade_modifier_value
+			action_value
+				values
+					-1.0
+			action_value_id : hyperspace_cloak_quality_degrade_duration_value
+			action_value
+				values
+					20.0
+			action_value_id : cloaking_weapon_damage_boost_duration_value
+			action_value
+				values
+					20.0
+			action_value_id : cloaking_weapon_damage_boost_value
+			action_value
+				values
+					0.25
+	buff_weapon_modifiers
+			buff_weapon_modifier_id : cloaking_weapon_damage_boost_modifier
+			buff_weapon_modifier
+				modifier_type : damage
+				value_behavior : scalar
+				value_id : cloaking_weapon_damage_boost_value
+	effect_alias_bindings
+			alias_name : dlc3_herald_titan_crest_cloaking_start
+			alias_binding
+				particle_effect : dlc3_super_capital_cloaking_start
+			alias_name : dlc3_herald_titan_crest_cloaking_end
+			alias_binding
+				particle_effect : dlc3_super_capital_cloaking_end
+
+**[NEW] Stellar Shrouding**
+	target_filters
+			target_filter_id : stellar_shrouding_beam_target_filter
+			target_filter
+				unit_types
+					star
+				ownerships
+					enemy
+					friendly
+					none
+					self
+				constraints
+						constraint_type : can_begin_star_shrouding
+	action_values
+			action_value_id : stellar_shrouding_beam_cooldown_time_value
+			action_value
+				values
+					60.0
+			action_value_id : stellar_shrouding_beam_range_value
+			action_value
+				values
+					30000.0
+			action_value_id : stellar_shrouding_beam_shroud_duration_display_value
+			action_value
+				values
+					900.0
+			action_value_id : stellar_shrouding_beam_charge_duration_value
+			action_value
+				values
+					1.0
+			action_value_id : stellar_shrouding_beam_beam_duration_value
+			action_value
+				values
+					4.0
+			action_value_id : stellar_shrouding_beam_sustain_interval_value
+			action_value
+				values
+					1.0
+			action_value_id : stellar_shrouding_beam_first_beam_segment_delay_value
+			action_value
+				values
+					3.0
+			action_value_id : stellar_shrouding_beam_segment_duration_value
+			action_value
+				values
+					2.0
+	effect_alias_bindings
+			alias_name : dlc3_herald_stellar_shrouding_beam_charge
+			alias_binding
+				particle_effect : dlc3_herald_bombardment_muzzle_charge
+				sounds
+					weapon_muzzle_phase_medium_wavecannon_charge
+					weapon_muzzle_phase_medium_wavecannon_charge_01
+			alias_name : dlc3_herald_stellar_shrouding_beam_muzzle
+			alias_binding
+				particle_effect : dlc3_herald_bombardment_muzzle
+				sounds
+					weapon_muzzle_phase_energy_planetbomb
+			alias_name : dlc3_herald_stellar_shrouding_beam_beam
+			alias_binding
+				beam : dlc3_bombardment_beam
+				sounds
+					weapon_loop_phase_energy_planetbomb
+			alias_name : dlc3_herald_stellar_shrouding_beam_segment
+			alias_binding
+				beam : dlc3_herald_stellar_shrouding_channel_beam
+			alias_name : dlc3_herald_stellar_shrouding_beam_hit_hull
+			alias_binding
+				particle_effect : dlc3_herald_bombardment_impact
+				sounds
+					weapon_impact_phase_energy_planetbomb_hithull
+
+**dlc3_herald_planet_corruption_spread_mode**
+	target_filters
+		spread_corruption_target_filter
+			target_filter
+				unit_types
+					[NEW] star
+				ownerships
+					[NEW] ally
+
+## Buff Changes
+
+**[NEW] Scion Cloak Generator**
+	make_dead_on_source_ability_released
+	provides_cloak
+	required_product : dlc_Herald
+	cloak_alpha_value : cloak_alpha_value
+	cloak_fade_duration_value : cloak_fade_duration_value
+	unit_modifiers
+			modifier_type : cloak_quality
+			value_behavior : additive
+			value_id : cloak_quality_from_memory_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : replace_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : change_buff_memory_float_value
+						float_variable : cloak_quality_memory
+						math_operators
+								operator_type : assign
+								operand_value : cloak_quality_value
+			trigger_event_type : on_current_spawner_hyperspace_stopped
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_back_cloak_hyperspace_degrade
+			trigger_event_type : on_current_spawner_damaged
+			action_group
+				constraint
+					constraint_type : composite_and
+					constraints
+							constraint_type : damage_can_be_propagated
+							constraint_type : damage_has_damage_source
+							damage_source : weapon
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_back_cloak_damage_taken_degrade
+			trigger_event_type : on_unit_damaged_by_current_spawner
+			action_group
+				constraint
+					constraint_type : damage_has_damage_source
+					damage_source : weapon
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_back_cloak_offensive_action_degrade
+			trigger_event_type : on_unit_planet_bombed_by_current_spawner
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_back_cloak_offensive_action_degrade
+			trigger_event_type : on_buff_made_dead
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_back_cloak_damage_boost
+								operator_type : play_point_effect
+								effect_definition
+									binding : action_data_source
+									mesh_point : center
+									effect : dlc3_herald_titan_crest_cloaking_end
+	unit_mutations
+		disable_can_auto_acquire_weapon_targets
+		disable_can_shields_absorb_damage
+		disable_can_use_missile_weapons
+		disable_can_launch_or_dock_strikecraft
+	gui
+		hud_icon : dlc3_herald_battle_capital_ship_cloak_ability_hud_icon
+		name : Cloak
+		visibility_scope : positive
+
+**[NEW] dlc3_herald_stellar_shrouding_beam_channel**
+	make_dead_on_current_spawner_made_dead
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : for_all_players
+	time_actions
+			execution_interval_value : stellar_shrouding_beam_sustain_interval_value
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : target
+						operators
+								operator_type : sustain_shrouding
+						constraint
+							constraint_type : composite_not
+							constraint
+								constraint_type : unit_passes_unit_constraint
+								unit
+									unit_type : target
+								unit_constraint
+									constraint_type : is_shrouding
+									require_shrouding_player_is_targeter
+						action_type : make_buff_dead
+			first_action_delay_time_value : stellar_shrouding_beam_first_beam_segment_delay_value
+			execution_interval_value : stellar_shrouding_beam_segment_duration_value
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : target
+						operators
+								operator_type : play_weapon_effects
+								effect_alias_binding : action_data_source
+								mesh_point : bomb
+								effects
+									beam_effect : dlc3_herald_stellar_shrouding_beam_segment
+									destination_ignores_fixture_rotation
+								beam_duration : stellar_shrouding_beam_segment_duration_value
+
+**[NEW] dlc3_herald_super_capital_ship_back_cloak_damage_boost**
+	make_dead_on_source_ability_released
+	active_duration : cloaking_weapon_damage_boost_duration_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : restart_existing_buff
+	stacking_ownership_type : for_all_players
+	weapon_modifiers
+			buff_weapon_modifier_id : cloaking_weapon_damage_boost_modifier
+	gui
+		hud_icon : dlc3_herald_battle_capital_ship_decloak_ability_hud_icon
+		name : Decloaking Bonus
+		visibility_scope : positive
+		is_visible_within_unit_tooltip
+		tooltip_line_groups
+				lines
+						rendering_type : buff_weapon_modifier
+						weapon_modifier_id : cloaking_weapon_damage_boost_modifier
+
+**[NEW] dlc3_herald_super_capital_ship_back_cloak_damage_taken_degrade**
+	make_dead_on_source_ability_released
+	active_duration : damage_taken_cloak_quality_degrade_duration_value
+	unit_modifiers
+			modifier_type : cloak_quality
+			value_behavior : additive
+			value_id : damage_taken_cloak_quality_degrade_modifier_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : restart_existing_buff
+	stacking_ownership_type : for_all_players
+	gui
+		hud_icon : dlc3_herald_battle_capital_ship_decloak_ability_hud_icon
+		name : Cloak Weakened by Taking Damage
+		visibility_scope : negative
+		is_visible_within_unit_tooltip
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : Cloak Quality:
+						value_id : damage_taken_cloak_quality_degrade_modifier_value
+						value_color : negative
+
+**[NEW] dlc3_herald_super_capital_ship_back_cloak_hyperspace_degrade**
+	make_dead_on_source_ability_released
+	active_duration : hyperspace_cloak_quality_degrade_duration_value
+	unit_modifiers
+			modifier_type : cloak_quality
+			value_behavior : additive
+			value_id : hyperspace_cloak_quality_degrade_modifier_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : restart_existing_buff
+	stacking_ownership_type : for_all_players
+	gui
+		hud_icon : dlc3_herald_battle_capital_ship_decloak_ability_hud_icon
+		name : Cloak Weakened by Phase Jump
+		visibility_scope : negative
+		is_visible_within_unit_tooltip
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : Cloak Quality:
+						value_id : hyperspace_cloak_quality_degrade_modifier_value
+						value_color : negative
+
+**[NEW] dlc3_herald_super_capital_ship_back_cloak_offensive_action_degrade**
+	make_dead_on_source_ability_released
+	active_duration : offensive_action_cloak_quality_degrade_duration_value
+	unit_modifiers
+			modifier_type : cloak_quality
+			value_behavior : additive
+			value_id : offensive_action_cloak_quality_degrade_modifier_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : restart_existing_buff
+	stacking_ownership_type : for_all_players
+	gui
+		hud_icon : dlc3_herald_battle_capital_ship_decloak_ability_hud_icon
+		name : Cloak Weakened by Attacking
+		visibility_scope : negative
+		is_visible_within_unit_tooltip
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : Cloak Quality:
+						value_id : offensive_action_cloak_quality_degrade_modifier_value
+						value_color : negative
+
+**[NEW] dlc3_herald_super_capital_ship_chin_detector_on_gravity_well**
+	make_dead_on_parent_buff_made_dead
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : use_unit_operators_on_phase_lanes
+						gravity_well_origin_unit
+							unit_type : current_spawner
+						max_jump_distance_value : phase_lane_detection_phase_lane_distance
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_chin_detector_on_phase_lane
+						action_type : use_unit_operators_on_gravity_wells
+						gravity_well_origin_unit
+							unit_type : current_spawner
+						max_jump_distance_value : gravity_well_distance_value
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_chin_detector_on_gravity_well_target
+			trigger_event_type : on_phase_lanes_changed
+			action_group
+				actions
+						action_type : make_buff_dead
+						buff : all_child_buffs
+						action_type : use_unit_operators_on_phase_lanes
+						gravity_well_origin_unit
+							unit_type : current_spawner
+						max_jump_distance_value : phase_lane_detection_phase_lane_distance
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_chin_detector_on_phase_lane
+						action_type : use_unit_operators_on_gravity_wells
+						gravity_well_origin_unit
+							unit_type : current_spawner
+						max_jump_distance_value : gravity_well_distance_value
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_chin_detector_on_gravity_well_target
+
+**[NEW] dlc3_herald_super_capital_ship_chin_detector_on_gravity_well_target**
+	make_dead_on_parent_buff_made_dead
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	provides_detection
+
+**[NEW] dlc3_herald_super_capital_ship_chin_detector_on_phase_lane**
+	make_dead_on_parent_buff_made_dead
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	provides_detection
+
+**[NEW] dlc3_herald_super_capital_ship_chin_detector_on_self**
+	make_dead_on_source_ability_released
+	make_dead_on_current_spawner_ownership_changed_from_buff_ownership
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				constraint
+					constraint_type : composite_not
+					constraint
+						constraint_type : unit_comparison
+						unit_a
+							unit_type : current_spawner
+							redirection : current_gravity_well
+						unit_b
+							unit_type : none
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+							redirection : current_gravity_well
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_chin_detector_on_gravity_well
+			trigger_event_type : on_current_spawner_current_gravity_well_changed
+			action_group
+				actions
+						action_type : make_buff_dead
+						buff : all_child_buffs
+						constraint
+							constraint_type : composite_not
+							constraint
+								constraint_type : unit_comparison
+								unit_a
+									unit_type : current_spawner
+									redirection : current_gravity_well
+								unit_b
+									unit_type : none
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+							redirection : current_gravity_well
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_capital_ship_chin_detector_on_gravity_well
+
+**[NEW] dlc3_herald_super_continuity_field_active**
+	active_duration : continuity_field_duration_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : restart_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	time_actions
+			execution_interval_value : fixed_one
+			action_group
+				actions
+						action_type : use_unit_operators_on_units_in_radius_of_unit
+						radius_origin_unit
+							unit_type : current_spawner
+						radius_value : continuity_field_radius_value
+						operators
+								constraint
+									constraint_type : unit_passes_target_filter
+									unit
+										unit_type : operand_destination
+									target_filter_id : continuity_field_active_target_filter
+								operator_type : apply_buff
+								buff : dlc3_herald_super_continuity_field_active_on_target
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : start_buff_effect
+						effect_definition
+							binding : unit_skin
+							mesh_point : center
+							effect : dlc3_herald_super_continuity_field_active
+
+**[NEW] dlc3_herald_super_continuity_field_active_on_target**
+	make_dead_on_parent_buff_made_dead
+	make_dead_on_distance_to_parent_buff_exceeded
+		distance : continuity_field_radius_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	unit_modifiers
+			buff_unit_modifier_id : continuity_field_corruption_overflow_threshold_modifier
+			buff_unit_modifier_id : continuity_field_corruption_overflow_modifier
+	gui
+		hud_icon : dlc3_herald_super_continuity_field_ability_hud_icon
+		name : Continuity Field
+		visibility_scope : positive
+		tooltip_line_groups
+				lines
+						rendering_type : buff_unit_modifier
+						unit_modifier_id : continuity_field_corruption_overflow_modifier
+
+**[NEW] dlc3_herald_super_continuity_field_passive_on_spawner**
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	time_actions
+			execution_interval_value : fixed_one
+			action_group
+				actions
+						action_type : use_unit_operators_on_units_in_radius_of_unit
+						radius_origin_unit
+							unit_type : current_spawner
+						radius_value : continuity_field_radius_value
+						operators
+								constraint
+									constraint_type : unit_passes_target_filter
+									unit
+										unit_type : operand_destination
+									target_filter_id : continuity_field_target_filter
+								operator_type : apply_buff
+								buff : dlc3_herald_super_continuity_field_passive_on_target
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : start_buff_effect
+						effect_definition
+							binding : unit_skin
+							mesh_point : center
+							effect : dlc3_herald_super_continuity_field_passive_on_spawner
+
+**[NEW] dlc3_herald_super_continuity_field_passive_on_target**
+	make_dead_on_parent_buff_made_dead
+	make_dead_on_distance_to_parent_buff_exceeded
+		distance : continuity_field_radius_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : change_buff_memory_float_value
+						float_variable : proc_chance
+						math_operators
+								operator_type : assign
+								operand_value : continuity_field_phase_echo_chance
+			trigger_event_type : on_current_spawner_try_make_dead
+			action_group
+				constraint
+					constraint_type : composite_and
+					constraints
+							constraint_type : unit_passes_target_filter
+							unit
+								unit_type : current_spawner
+								redirection : current_gravity_well_primary_fixture
+							target_filter_id : uniforms_owned_planets
+							constraint_type : value_comparison
+							value_a : continuity_field_was_invulnerable_value
+							comparison_type : equal_to
+							value_b : fixed_zero
+							constraint_type : random_chance
+							chance_value : continuity_field_proc_chance_value
+				actions
+						action_type : abort_make_dead
+						action_type : change_buff_memory_float_value
+						float_variable : proc_chance
+						math_operators
+								operator_type : assign
+								operand_value : fixed_one
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								constraint
+									constraint_type : unit_passes_unit_constraint
+									unit
+										unit_type : first_spawner
+									unit_constraint
+										constraint_type : has_mutation
+										mutation : temporal_echoes_equipped
+								operator_type : create_clones
+								clone_spawn_position
+									position_type : distance_in_direction_from_position
+									distance_value : continuity_field_spawn_range_value
+									direction
+										direction_type : unit_cross
+										unit
+											unit_type : current_spawner
+									source_position
+										position_type : unit_position
+										unit
+											unit_type : current_spawner
+								clone_forward
+									direction_type : unit_forward
+									unit
+										unit_type : current_spawner
+								clone_count : continuity_field_clone_count_value
+								buff_on_clone : dlc3_herald_super_continuity_field_passive_on_target_invulnerable
+								operator_type : apply_buff
+								buff : dlc3_herald_super_continuity_field_passive_on_target_invulnerable
+	gui
+		hud_icon : dlc3_herald_super_continuity_field_ability_hud_icon
+		name : Continuity Field
+		visibility_scope : positive
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : Chance to {color:corruption}Phase Echo{color:/} On Death:
+						value_id : continuity_field_phase_echo_chance
+						value_float_format : percentage_one_decimal_place
+
+**[NEW] dlc3_herald_super_continuity_field_passive_on_target_invulnerable**
+	make_current_spawner_dead_on_buff_made_dead
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	active_duration : continuity_field_invulnerable_duration_value
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : start_buff_effect
+						effect_definition
+							binding : unit_skin
+							mesh_point : center
+							effect_by_size
+								small_unit : dlc3_herald_super_continuity_field_buff_on_target_small
+								medium_unit : dlc3_herald_super_continuity_field_buff_on_target_medium
+								large_unit : dlc3_herald_super_continuity_field_buff_on_target_large
+	unit_mutations
+		invulnerable
+		disable_can_have_hull_restored
+		disable_can_hyperspace
+	time_actions
+			first_action_delay_time_value : fixed_one
+			execution_interval_value : fixed_one
+			execution_interval_count_value : fixed_one
+			action_group
+				actions
+						action_type : change_buff_memory_float_value
+						buff : parent_buff
+						float_variable : was_invulnerable
+						math_operators
+								operator_type : assign
+								operand_value : fixed_one
+	gui
+		hud_icon : dlc3_herald_super_continuity_field_ability_hud_icon
+		name : Continuity Field
+		is_visible_within_unit_tooltip
+		visibility_scope : positive
+
+**[NEW] dlc3_herald_super_entropic_beam_on_self**
+	make_dead_on_all_finite_time_actions_done
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	time_actions
+			execution_interval_value : fixed_one
+			execution_interval_count_value : entropic_beam_charge_value
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : remove_corruption
+								corruption_remove_value : entropic_beam_corruption_remove_value
+								actual_removed_corruption_float_variable : purged_corruption
+						action_type : change_buff_memory_float_value
+						float_variable : charged_corruption
+						math_operators
+								operator_type : add
+								operand_value : entropic_beam_corruption_charge_value
+			first_action_delay_time_value : entropic_beam_charge_value
+			execution_interval_value : fixed_one
+			execution_interval_count_value : entropic_beam_execution_interval_count_value
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : target
+						operators
+								operator_type : apply_damage
+								damage_source : ability
+								damage_affect_type : hull_and_armor_and_shields
+								damage_value : entropic_beam_damage_rate_value
+								penetration_value : entropic_beam_penetration_value
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : target
+						operators
+								operator_type : apply_damage
+								damage_source : ability
+								damage_affect_type : hull_and_armor_and_shields
+								damage_value : entropic_beam_corruption_damage_rate_value
+								penetration_value : entropic_beam_penetration_value
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : change_buff_memory_float_value
+						float_variable : charged_corruption
+						math_operators
+								operator_type : assign
+								operand_value : fixed_zero
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : target
+						operators
+								operator_type : play_weapon_effects
+								effect_alias_binding : unit_skin
+								mesh_point : bomb
+								effects
+									charge_effect : dlc3_herald_super_entropic_beam_charge
+									muzzle_effect : dlc3_herald_super_entropic_beam_muzzle
+									beam_effect : dlc3_herald_super_entropic_beam_beam
+									hit_hull_effect : dlc3_herald_super_entropic_beam_hit_hull
+									hit_shield_effect : dlc3_herald_super_entropic_beam_hit_shield
+									hit_shield_impact_radius_t : 1.0
+								charge_duration : entropic_beam_charge_value
+								beam_duration : entropic_beam_execution_interval_count_value
+
+**[NEW] dlc3_herald_super_mass_summoning_on_spawner**
+	make_dead_on_all_finite_time_actions_done
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : start_buff_effect
+						effect_definition
+							binding : unit_skin
+							mesh_point : center
+							effect : dlc3_herald_super_mass_summoning_area
+	time_actions
+			execution_interval_count_value : fixed_one
+			action_group
+				actions
+						action_type : use_unit_operators_on_units_in_radius_of_unit
+						radius_origin_unit
+							unit_type : current_spawner
+						radius_value : mass_summoning_radius_value
+						operators_constraint
+							constraint_type : unit_passes_target_filter
+							unit
+								unit_type : operand_destination
+							target_filter_id : mass_summoning_ship_target_filter
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_mass_summoning_on_target
+			first_action_delay_time_value : mass_summoning_charge_time_value
+			execution_interval_count_value : fixed_one
+			action_group
+				actions
+						action_type : use_unit_operators_on_units_in_gravity_well_of_unit
+						gravity_well_origin_unit
+							unit_type : current_spawner
+						operators_constraint
+							constraint_type : composite_and
+							constraints
+									constraint_type : unit_passes_target_filter
+									unit
+										unit_type : operand_destination
+									target_filter_id : mass_summoning_ship_target_filter
+									constraint_type : unit_passes_unit_constraint
+									unit
+										unit_type : operand_destination
+									unit_constraint
+										constraint_type : has_buff
+										buff : dlc3_herald_super_mass_summoning_on_target
+										include_pending_buffs
+						operators
+								operator_type : teleport_to_gravity_well
+								destination_reference_unit
+									unit_type : first_spawner
+
+**[NEW] dlc3_herald_super_mass_summoning_on_target**
+	make_dead_on_parent_buff_made_dead
+	make_dead_on_current_spawner_ownership_changed_from_buff_ownership
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : start_buff_effect
+						effect_definition
+							binding : unit_skin
+							mesh_point : center
+							effect_by_size
+								small_unit : dlc3_herald_super_mass_summoning_buff_small
+								medium_unit : dlc3_herald_super_mass_summoning_buff_medium
+								large_unit : dlc3_herald_super_mass_summoning_buff_large
+						constraint
+							constraint_type : unit_passes_unit_constraint
+							unit
+								unit_type : current_spawner
+							unit_constraint
+								constraint_type : can_ever_move
+						action_type : start_brake_to_stop
+			trigger_event_type : on_current_spawner_current_gravity_well_changed
+			action_group
+				actions
+						action_type : make_buff_dead
+			trigger_event_type : on_buff_made_dead
+			action_group
+				actions
+						action_type : stop_brake_to_stop
+	unit_mutations
+		disable_can_hyperspace
+		disable_can_use_active_abilities
+		disable_can_use_weapons
+	gui
+		hud_icon : dlc3_herald_super_mass_summoning_ability_hud_icon
+		name : Mass Summoning
+		is_visible_within_unit_tooltip
+		visibility_scope : positive
+
+**[NEW] dlc3_herald_super_phasic_wave_on_self**
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : use_unit_operators_on_units_in_arc_of_unit
+						arc_origin_unit
+							unit_type : current_spawner
+						arc_direction
+							direction_type : unit_forward
+							unit
+								unit_type : current_spawner
+						arc_radius_value : phasic_wave_arc_radius_value
+						arc_angle_value : phasic_wave_arc_angle_value
+						max_target_count_value : phasic_wave_max_target_value
+						travel_time
+							travel_time_source : speed_and_distance
+							travel_speed_value : phasic_wave_travel_speed_value
+						operators_constraint
+							constraint_type : unit_passes_target_filter
+							unit
+								unit_type : operand_destination
+							target_filter_id : phasic_wave_target_filter
+						operators
+								operator_type : apply_buff
+								buff : dlc3_herald_super_phasic_wave_on_target
+						action_type : make_buff_dead
+
+**[NEW] dlc3_herald_super_phasic_wave_on_target**
+	active_duration : phasic_wave_duration_value
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : restart_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_buff_started
+			action_group
+				actions
+						action_type : start_buff_effect
+						effect_definition
+							binding : unit_skin
+							mesh_point : aura
+							effect_by_size
+								small_unit : dlc3_herald_super_phasic_wave_buff_on_target_small
+								medium_unit : dlc3_herald_super_phasic_wave_buff_on_target_medium
+								large_unit : dlc3_herald_super_phasic_wave_buff_on_target_large
+						constraint
+							constraint_type : unit_passes_unit_constraint
+							unit
+								unit_type : current_spawner
+							unit_constraint
+								constraint_type : can_ever_move
+						action_type : start_brake_to_stop
+			trigger_event_type : on_buff_made_dead
+			action_group
+				constraint
+					constraint_type : unit_passes_unit_constraint
+					unit
+						unit_type : current_spawner
+					unit_constraint
+						constraint_type : can_ever_move
+				actions
+						action_type : stop_brake_to_stop
+	time_actions
+			execution_interval_value : fixed_one
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : add_corruption
+								corruption_add_value : phasic_wave_target_corruption_gain_value
+	unit_mutations
+		in_phase_space
+	gui
+		hud_icon : dlc3_herald_super_phasic_wave_ability_hud_icon
+		name : Phasic Wave
+		visibility_scope : positive
+
+**dlc3_herald_carrier_capital_ship_vortex_missiles_on_agent_target**
+	gui
+		[NEW] tooltip_line_groups : [{'lines': [{'rendering_type': 'buff_unit_modifier', 'unit_modifier_id': 'vortex_missiles_linear_speed_modifier'}, {'rendering_type': 'single_value', 'label_text': 'tooltip.ability.damage', 'value_id': 'vortex_missiles_agent_damage_rate_value', 'value_color': 'negative', 'value_suffix': 'per_second', 'is_resolved_value': True}, {'visible_if_value_zero': True, 'rendering_type': 'single_value', 'label_text': 'tooltip.ability.armor_penetration', 'value_id': 'vortex_missiles_agent_penetration_value'}]}]
+
+**dlc3_herald_planet_corruption_spread_link**
+	[NEW] trigger_current_spawner_ownership_changed_while_pending : True
+	time_actions
+		spread_corruption_interval_value
+			action_group
+				actions
+					use_unit_operators_on_single_unit
+						operators
+							[NEW] constraint : {'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'players_have_alliance_relationship', 'player_a': {'player_type': 'buff_owner_player'}, 'player_b': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'operand_destination'}}, 'relationship_type': 'ally'}}, {'constraint_type': 'player_has_race', 'player': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'operand_destination'}}, 'race': 'dlc3_herald'}]}
+					[NEW] make_buff_dead : {'constraint': {'constraint_type': 'composite_and', 'constraints': [{'constraint_type': 'players_have_alliance_relationship', 'player_a': {'player_type': 'buff_owner_player'}, 'player_b': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'current_spawner'}}, 'relationship_type': 'ally'}, {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'player_has_race', 'player': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'current_spawner'}}, 'race': 'dlc3_herald'}}]}, 'action_type': 'make_buff_dead'}
+	[NEW] trigger_event_actions : [{'trigger_event_type': 'on_current_spawner_player_ownership_changed', 'action_group': {'actions': [{'constraint': {'constraint_type': 'composite_and', 'constraints': [{'constraint_type': 'players_have_alliance_relationship', 'player_a': {'player_type': 'buff_owner_player'}, 'player_b': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'current_spawner'}}, 'relationship_type': 'ally'}, {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'player_has_race', 'player': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'current_spawner'}}, 'race': 'dlc3_herald'}}]}, 'action_type': 'make_buff_dead'}]}}, {'trigger_event_type': 'on_current_spawner_player_alliance_changed', 'action_group': {'actions': [{'constraint': {'constraint_type': 'composite_and', 'constraints': [{'constraint_type': 'players_have_alliance_relationship', 'player_a': {'player_type': 'buff_owner_player'}, 'player_b': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'current_spawner'}}, 'relationship_type': 'ally'}, {'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'player_has_race', 'player': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'current_spawner'}}, 'race': 'dlc3_herald'}}]}, 'action_type': 'make_buff_dead'}]}}]
+
+**dlc3_herald_planet_corruption_spread_mode**
+	time_actions
+		spread_corruption_link_apply_interval_value
+			action_group
+				actions
+					use_unit_operators_on_planets_in_radius_of_unit
+						[NEW] include_stars : True
+						operators
+							[NEW] constraint : {'constraint_type': 'composite_or', 'constraints': [{'constraint_type': 'composite_not', 'constraint': {'constraint_type': 'players_have_alliance_relationship', 'player_a': {'player_type': 'buff_owner_player'}, 'player_b': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'operand_destination'}}, 'relationship_type': 'ally'}}, {'constraint_type': 'player_has_race', 'player': {'player_type': 'unit_owner', 'owned_unit': {'unit_type': 'operand_destination'}}, 'race': 'dlc3_herald'}]}
+
+## Unit Changes
+
+**Anrakhazh Scion**
+	spatial
+		radius : 1265.98291 -> 853.071167
+		box
+			center
+				0 : -1.5e-05 -> -0.00029
+				1 : 20.10466 -> -0.05014
+				2 : -92.644714 -> -0.039169
+			extents
+				0 : 396.810608 -> 390.614258
+				1 : 290.569519 -> 677.025513
+				2 : 1171.342041 -> 389.354492
+	physics
+		max_linear_speed : 575.0 -> 650.0
+		time_to_max_linear_speed : 7.1875 -> 8.125
+		time_to_max_angular_speed : 12.5 -> 15.0
+		strafe_max_linear_speed : 200.0 -> 250.0
+	attack
+		attack_pattern
+			[REMOVED] alignment : {'type': 'yaw', 'angle': 85.0, 'allow_opposite_angle': False}
+	ai
+		attack_target_type_groups_matching_weapon : dlc2_trader_loyalist_super_capital_ship_beam -> dlc3_herald_super_capital_ship_beam
+	user_interface
+		[REMOVED] can_show_max_weapon_range_in_tactical_view : False
+	weapons
+		weapons
+			[NEW] dlc3_herald_super_capital_ship_beam : {'weapon': 'dlc3_herald_super_capital_ship_beam', 'mesh_point': 'child.dlc3_herald_type_1_heavy_titan_mount_7', 'weapon_position': [-163.728577, -106.160362, 337.797791], 'forward': [-0.007954, -0.134212, 0.990921], 'up': [-0.984226, 0.176193, 0.015963], 'yaw_arc': {'min_angle': -180.0, 'max_angle': 180.0}, 'pitch_arc': {'min_angle': -70.0, 'max_angle': 0.0}}
+			[NEW] dlc3_herald_super_capital_ship_null_cannon : {'weapon': 'dlc3_herald_super_capital_ship_null_cannon', 'mesh_point': 'child.dlc3_herald_type_4_heavy_titan_mount_5', 'weapon_position': [-104.357773, 179.914474, -41.581421], 'forward': [-0.024773, 0.066889, 0.997453], 'up': [-0.927726, -0.373257, 0.001989], 'yaw_arc': {'min_angle': -180.0, 'max_angle': 180.0}, 'pitch_arc': {'min_angle': -70.0, 'max_angle': -10.0}}
+			dlc3_herald_super_capital_ship_point_defense_shock_cannon
+				point_defense_shock_cannon
+					turret
+						biaxial_base_mesh : dlc3_herald_type_5_pd_mount_0 -> dlc3_herald_type_5_pd_large_mount_0
+						biaxial_barrel_mesh : dlc3_herald_type_5_pd_barrel_0 -> dlc3_herald_type_5_pd_large_barrel_0
+						barrel_position
+							1 : 0.623519 -> 3.957795
+							2 : -0.200719 -> -1.274063
+						muzzle_positions
+							0 : 0.010557 -> 0.06701
+							1 : 0.764306 -> 4.851456
+							2 : 1.921563 -> 12.197128
+				mesh_point : center -> child.dlc3_herald_type_5_pd_large_mount_17
+				weapon_position
+					0 : 54.563721 -> -0.117806
+					1 : 36.892036 -> 200.571014
+					2 : -45.070797 -> -40.056702
+				forward
+					0 : -0.0 -> 0.017838
+					1 : -0.0 -> -0.998468
+					2 : 1.0 -> 0.052372
+				up
+					0 : 0.0 -> 0.02673
+					1 : 1.0 -> -0.051886
+					2 : 0.0 -> -0.998295
+				pitch_arc
+					min_angle : -70.0 -> -90.0
+					max_angle : 5.0 -> -20.0
+			[NEW] dlc3_herald_super_capital_ship_missile : {'weapon': 'dlc3_herald_super_capital_ship_missile', 'required_unit_item': 'dlc3_herald_super_capital_ship_unlock_missile_0', 'mesh_point': 'weapon.1_left', 'weapon_position': [-12.520607, 298.362915, 283.515015], 'non_turret_muzzle_positions': [[-23.312782, 256.814606, 294.291748], [-9.85997, 326.075317, 276.46701], [-21.971424, 260.223877, 292.83432], [-13.346037, 281.963623, 287.528229], [-18.378714, 283.394836, 287.162445], [-14.596716, 287.283142, 286.400818], [-17.214884, 290.107452, 285.060303], [-16.276098, 295.314972, 285.060303], [-8.978438, 308.272034, 280.824341], [-12.457707, 312.941925, 280.273071], [-6.703828, 314.075195, 279.555206], [-10.633794, 319.587982, 278.270447], [-4.468142, 320.99292, 277.829834], [-21.971424, 264.555847, 291.723083], [-4.147648, 328.393463, 276.000641], [-7.073244, 332.320496, 275.310883], [-4.093727, 337.653473, 273.366699], [-7.19215, 341.341553, 272.953979], [-3.641298, 345.448151, 271.54248], [-6.40093, 349.318542, 270.267975], [-15.437858, 265.903351, 291.723083], [-11.278912, 265.903351, 291.723083], [-16.402435, 270.471466, 290.373199], [-11.7637, 270.471466, 290.373199], [-19.6099, 272.861633, 289.524048], [-13.062068, 275.55368, 289.232635], [-17.782585, 278.55365, 289.232666]], 'forward': [-0.043331, 0.107609, 0.993249], 'up': [0.0, 0.994182, -0.10771], 'yaw_arc': {'min_angle': -45.0, 'max_angle': 45.0}, 'pitch_arc': {'min_angle': -45.0, 'max_angle': 45.0}}
+			[NEW] dlc3_herald_super_capital_ship_missile_large : {'weapon': 'dlc3_herald_super_capital_ship_missile_large', 'required_unit_item': 'dlc3_herald_super_capital_ship_unlock_missile_0', 'mesh_point': 'weapon.0_center', 'weapon_position': [-0.031352, 523.405029, 7.293878], 'non_turret_muzzle_positions': [[12.87058, 485.517975, 64.634392], [-13.783169, 485.517975, 64.634392], [-8.275567, 521.456604, 10.517188], [0.103043, 529.324097, -1.782891], [10.065156, 538.600037, -15.692638], [-9.829211, 538.600037, -15.692636], [-0.5818, 545.997559, -27.55879], [7.429428, 583.044678, -83.718788], [-7.415831, 583.044678, -83.718788], [-0.221882, 591.687561, -95.24646], [7.145494, 491.332672, 55.795376], [-7.893988, 491.332672, 55.795357], [17.233578, 498.022705, 45.594532], [-16.698767, 498.022705, 45.594532], [7.687768, 503.323059, 37.83609], [-8.302028, 503.323059, 37.836094], [0.42117, 511.685394, 25.945663], [9.481689, 521.456604, 10.517186]], 'forward': [0.0, 0.743383, 0.668866], 'up': [0.0, 0.668866, -0.743383], 'yaw_arc': {'min_angle': -180.0, 'max_angle': 180.0}, 'pitch_arc': {'min_angle': -180.0, 'max_angle': 180.0}}
+			[NEW] dlc3_herald_super_capital_ship_planet_bombing : {'weapon': 'dlc3_herald_super_capital_ship_planet_bombing', 'mesh_point': 'bomb', 'weapon_position': [0.090246, 65.88208, 324.732849], 'non_turret_muzzle_positions': [[0.090246, 65.88208, 324.732849]], 'forward': [-0.0, 0.0, 1.0], 'up': [0.0, 1.0, -0.0], 'yaw_arc': {'min_angle': -10.0, 'max_angle': 10.0}, 'pitch_arc': {'min_angle': -10.0, 'max_angle': 10.0}}
+	spawn_debris
+		spawn_loot
+			loot_name : dlc2_trader_loyalist_super_capital_ship_loot_name -> dlc3_herald_super_capital_ship_loot_name
+		[REMOVED] custom_debris : [{'unit': 'dlc2_trader_loyalist_super_capital_ship_debris_front', 'basis': {'position': [-300.0, -50.0, 0.0], 'rotation': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}}, {'unit': 'dlc2_trader_loyalist_super_capital_ship_debris_mid', 'basis': {'position': [50.0, -25.0, -500.0], 'rotation': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}}, {'unit': 'dlc2_trader_loyalist_super_capital_ship_debris_back', 'basis': {'position': [5.0, -50.0, -1200.0], 'rotation': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}}]
+	health
+		levels
+			0
+				max_hull_points : 8500.0 -> 6000.0
+				hull_point_restore_rate : 4.5 -> 6.0
+				hull_crippled_percentage : 0.5 -> 0.75
+				max_armor_points : 3820.0 -> 5000.0
+				armor_point_restore_rate : 6.0 -> 8.0
+				armor_strength : 85.0 -> 120.0
+				max_shield_points : 5850.0 -> 11000.0
+				shield_point_restore_rate : 7.5 -> 10.0
+				experience_given_on_death : 250.0 -> 400.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			1
+				max_hull_points : 9165.0 -> 6535.0
+				hull_point_restore_rate : 5.25 -> 7.0
+				hull_crippled_percentage : 0.55 -> 0.8
+				max_armor_points : 4035.0 -> 5225.0
+				armor_point_restore_rate : 6.9 -> 9.2
+				armor_strength : 90.0 -> 125.0
+				max_shield_points : 6310.0 -> 11980.0
+				shield_point_restore_rate : 9.4 -> 12.4
+				experience_given_on_death : 300.0 -> 480.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			2
+				max_hull_points : 9830.0 -> 7070.0
+				hull_point_restore_rate : 6.0 -> 8.0
+				hull_crippled_percentage : 0.6 -> 0.85
+				max_armor_points : 4250.0 -> 5450.0
+				armor_point_restore_rate : 7.8 -> 10.4
+				armor_strength : 95.0 -> 130.0
+				max_shield_points : 6765.0 -> 12960.0
+				shield_point_restore_rate : 11.3 -> 14.8
+				experience_given_on_death : 375.0 -> 600.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			3
+				max_hull_points : 10490.0 -> 7605.0
+				hull_point_restore_rate : 6.75 -> 9.0
+				hull_crippled_percentage : 0.65 -> 0.9
+				max_armor_points : 4465.0 -> 5675.0
+				armor_point_restore_rate : 8.7 -> 11.6
+				armor_strength : 100.0 -> 135.0
+				max_shield_points : 7220.0 -> 13940.0
+				shield_point_restore_rate : 13.2 -> 17.200001
+				experience_given_on_death : 475.0 -> 760.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			4
+				max_hull_points : 11155.0 -> 8140.0
+				hull_point_restore_rate : 7.5 -> 10.0
+				hull_crippled_percentage : 0.7 -> 0.95
+				max_armor_points : 4680.0 -> 5900.0
+				armor_point_restore_rate : 9.6 -> 12.8
+				armor_strength : 105.0 -> 140.0
+				max_shield_points : 7680.0 -> 14920.0
+				shield_point_restore_rate : 15.1 -> 19.6
+				experience_given_on_death : 600.0 -> 960.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			5
+				max_hull_points : 11815.0 -> 8670.0
+				hull_point_restore_rate : 8.25 -> 11.0
+				hull_crippled_percentage : 0.75 -> 1.0
+				max_armor_points : 4890.0 -> 6125.0
+				armor_point_restore_rate : 10.5 -> 14.0
+				armor_strength : 110.0 -> 145.0
+				max_shield_points : 8135.0 -> 15895.0
+				shield_point_restore_rate : 17.0 -> 22.0
+				experience_given_on_death : 750.0 -> 1200.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			6
+				max_hull_points : 12480.0 -> 9205.0
+				hull_point_restore_rate : 9.0 -> 12.0
+				hull_crippled_percentage : 0.8 -> 1.05
+				max_armor_points : 5105.0 -> 6350.0
+				armor_point_restore_rate : 11.4 -> 15.2
+				armor_strength : 115.0 -> 150.0
+				max_shield_points : 8590.0 -> 16875.0
+				shield_point_restore_rate : 18.9 -> 24.4
+				experience_given_on_death : 925.0 -> 1480.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			7
+				max_hull_points : 13145.0 -> 9740.0
+				hull_point_restore_rate : 9.75 -> 13.0
+				hull_crippled_percentage : 0.85 -> 1.1
+				max_armor_points : 5320.0 -> 6575.0
+				armor_point_restore_rate : 12.3 -> 16.4
+				armor_strength : 120.0 -> 155.0
+				max_shield_points : 9045.0 -> 17855.0
+				shield_point_restore_rate : 20.8 -> 26.799999
+				experience_given_on_death : 1125.0 -> 1800.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			8
+				max_hull_points : 13805.0 -> 10275.0
+				hull_point_restore_rate : 10.5 -> 14.0
+				hull_crippled_percentage : 0.92 -> 1.17
+				max_armor_points : 5535.0 -> 6800.0
+				armor_point_restore_rate : 13.2 -> 17.6
+				armor_strength : 125.0 -> 160.0
+				max_shield_points : 9505.0 -> 18835.0
+				shield_point_restore_rate : 22.7 -> 29.200001
+				experience_given_on_death : 1350.0 -> 2160.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+			9
+				max_hull_points : 14470.0 -> 10810.0
+				hull_point_restore_rate : 11.25 -> 15.0
+				hull_crippled_percentage : 1.0 -> 1.25
+				max_armor_points : 5750.0 -> 7025.0
+				armor_point_restore_rate : 14.1 -> 18.799999
+				armor_strength : 130.0 -> 165.0
+				max_shield_points : 9960.0 -> 19815.0
+				shield_point_restore_rate : 24.6 -> 31.6
+				experience_given_on_death : 1600.0 -> 2560.0
+				[REMOVED] hull_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] armor_point_restore_scalar_after_damage_taken : 0.0
+				[REMOVED] shield_point_restore_scalar_after_damage_taken : 0.0
+	[NEW] antimatter : {'max_antimatter': 0.0, 'antimatter_restore_rate': 0.0}
+	corruption
+		max_corruption : 7500.0 -> 10000.0
+	levels
+		levels
+			0
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 520.0
+						[NEW] antimatter_restore_rate : 1.2
+						[NEW] max_squadron_capacity : 5.0
+			1
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 550.0
+						[NEW] antimatter_restore_rate : 1.32
+						[NEW] max_squadron_capacity : 6.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.01 -> 0.03
+						cooldown_duration : -0.03 -> -0.005
+			2
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 580.0
+						[NEW] antimatter_restore_rate : 1.44
+						[NEW] max_squadron_capacity : 6.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.02 -> 0.06
+						cooldown_duration : -0.06 -> -0.01
+			3
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 610.0
+						[NEW] antimatter_restore_rate : 1.56
+						[NEW] max_squadron_capacity : 7.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.03 -> 0.09
+						cooldown_duration : -0.09 -> -0.015
+			4
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 640.0
+						[NEW] antimatter_restore_rate : 1.68
+						[NEW] max_squadron_capacity : 7.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.04 -> 0.12
+						cooldown_duration : -0.12 -> -0.02
+			5
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 670.0
+						[NEW] antimatter_restore_rate : 1.8
+						[NEW] max_squadron_capacity : 8.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.05 -> 0.15
+						cooldown_duration : -0.15 -> -0.025
+			6
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 700.0
+						[NEW] antimatter_restore_rate : 1.92
+						[NEW] max_squadron_capacity : 8.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.06 -> 0.18
+						cooldown_duration : -0.18 -> -0.03
+			7
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 730.0
+						[NEW] antimatter_restore_rate : 2.04
+						[NEW] max_squadron_capacity : 9.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.07 -> 0.21
+						cooldown_duration : -0.21 -> -0.035
+			8
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 760.0
+						[NEW] antimatter_restore_rate : 2.16
+						[NEW] max_squadron_capacity : 9.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.08 -> 0.24
+						cooldown_duration : -0.24 -> -0.04
+			9
+				unit_modifiers
+					additive_values
+						[NEW] max_antimatter : 790.0
+						[NEW] antimatter_restore_rate : 2.28
+						[NEW] max_squadron_capacity : 10.0
+				weapon_modifiers
+					scalar_values
+						damage : 0.09 -> 0.27
+						cooldown_duration : -0.27 -> -0.045
+	build
+		build_time : 200.0 -> 300.0
+		price
+			credits : 5000.0 -> 6500.0
+			metal : 1750.0 -> 3000.0
+			crystal : 1250.0 -> 2750.0
+		exotic_price
+			[NEW] offense : {'exotic_type': 'offense', 'count': 1}
+			defense
+				count : 2 -> 1
+			[NEW] utility : {'exotic_type': 'utility', 'count': 2}
+			[NEW] ultimate : {'exotic_type': 'ultimate', 'count': 1}
+			[REMOVED] economic : {'exotic_type': 'economic', 'count': 2}
+		supply_cost : 100 -> 150
+		[NEW] build_point_offset : [0.0, 0.0, 400.715187]
+	carrier
+		[NEW] launch_points : [{'position': [0.09024, 19.094084, 250.277542], 'rotation': [1.0, -1e-06, 1e-06, -0.0, 0.707106, 0.707107, -1e-06, -0.707107, 0.707106]}]
+		[NEW] land_points : [{'position': [0.090213, 232.669846, -18.940481], 'rotation': [1.0, -0.0, 0.0, 0.0, 1.0, -0.0, -0.0, 0.0, 1.0]}]
+		[REMOVED] hangar_data : [{'hangar_basis': {'position': [-0.09914, 98.989235, -808.620117], 'rotation': [-1.0, 0.0, -0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0]}}]
+	items
+		levels
+			max_ship_component_count : 6 -> 8
+	item_builds
+		0
+			build_group
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_unlock_missile_weapon
+				[REMOVED] trader_missile_guidance_computer
+				[REMOVED] trader_targeting_array
+				[REMOVED] trader_rapid_autoloader
+				[REMOVED] trader_missile_armor
+				[REMOVED] trader_heavy_armor
+				[NEW] dlc3_herald_infused_armor
+				[NEW] dlc3_herald_infused_reactor
+				[NEW] dlc3_herald_safeguard
+				[NEW] dlc3_herald_stellar_shrouding_beam
+		1
+			build_group
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_factory_supplies
+				[REMOVED] trader_reserve_squadron_hangar
+				[REMOVED] trader_targeting_array
+				[REMOVED] trader_rapid_autoloader
+				[REMOVED] trader_combat_repair_system
+				[REMOVED] trader_heavy_armor
+				[NEW] dlc3_herald_dissipation_field
+				[NEW] dlc3_herald_energized_lattice
+				[NEW] dlc3_herald_immolation_beam
+				[NEW] dlc3_herald_stigmata_projector
+		2
+			build_group
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_antimatter_reserves
+				[REMOVED] trader_antimatter_engine
+				[REMOVED] trader_targeting_array
+				[REMOVED] trader_rapid_autoloader
+				[REMOVED] trader_beam_armor
+				[REMOVED] trader_flak_burst
+				[NEW] dlc3_herald_amalgam_grafter
+				[NEW] dlc3_herald_metamorphic_structure
+				[NEW] dlc3_herald_null_catalyst
+				[NEW] dlc3_herald_retributive_capacitive_shield
+	[NEW] item_access_tags : ['dlc3_herald_super_capital_ship']
+	[NEW] abilities : [{'abilities': ['dlc3_herald_super_entropic_beam', 'dlc3_herald_super_phasic_wave', 'dlc3_herald_super_continuity_field', 'dlc3_herald_super_mass_summoning']}]
+	[NEW] cloak_ability : dlc3_herald_super_capital_ship_back_cloak
+	child_meshes
+		[NEW] dlc3_herald_super_capital_ship_prong_0 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_0', 'mesh_point': 'child.dlc3_herald_super_capital_ship_prong_0', 'is_weapon_effects_destination': True, 'will_transition_positions': True, 'state_constraint': 'in_phase_jump_or_charging', 'transition_time': 1.5, 'position_states': [{'state_name': 'idle', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.984808, -0.173648, 0.0, 0.173648, 0.984808, 0.0, 0.0, 0.0, 1.0]}, {'state_name': 'phase_space', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_prong_1 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_1', 'mesh_point': 'child.dlc3_herald_super_capital_ship_prong_1', 'is_weapon_effects_destination': True, 'will_transition_positions': True, 'state_constraint': 'in_phase_jump_or_charging', 'transition_time': 1.5, 'position_states': [{'state_name': 'idle', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.984808, 0.173648, 0.0, -0.173648, 0.984808, 0.0, 0.0, 0.0, 1.0]}, {'state_name': 'phase_space', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_prong_2 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_2', 'mesh_point': 'child.dlc3_herald_super_capital_ship_prong_2', 'is_weapon_effects_destination': True, 'will_transition_positions': True, 'state_constraint': 'in_phase_jump_or_charging', 'transition_time': 1.5, 'transition_delay': 0.3, 'position_states': [{'state_name': 'idle', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.829038, 0.559193, 0.0, -0.559193, 0.829038, 0.0, 0.0, 0.0, 1.0]}, {'state_name': 'phase_space', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_prong_3 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_3', 'mesh_point': 'child.dlc3_herald_super_capital_ship_prong_3', 'is_weapon_effects_destination': True, 'will_transition_positions': True, 'state_constraint': 'in_phase_jump_or_charging', 'transition_time': 1.5, 'transition_delay': 0.3, 'position_states': [{'state_name': 'idle', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.829038, -0.559193, 0.0, 0.559193, 0.829038, 0.0, 0.0, 0.0, 1.0]}, {'state_name': 'phase_space', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_prong_4 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_4', 'mesh_point': 'child.dlc3_herald_super_capital_ship_prong_4', 'is_weapon_effects_destination': True, 'will_transition_positions': True, 'state_constraint': 'in_phase_jump_or_charging', 'transition_time': 1.5, 'transition_delay': 0.6, 'position_states': [{'state_name': 'idle', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.968381, -0.241922, 0.060925, 0.241445, 0.970296, 0.01519, -0.062791, 0.0, 0.998027]}, {'state_name': 'phase_space', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.99889, 0.0, -0.047106, 0.0, 1.0, 0.0, 0.047106, 0.0, 0.99889]}]}
+		[NEW] dlc3_herald_super_capital_ship_prong_5 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_5', 'mesh_point': 'child.dlc3_herald_super_capital_ship_prong_5', 'is_weapon_effects_destination': True, 'will_transition_positions': True, 'state_constraint': 'in_phase_jump_or_charging', 'transition_time': 1.5, 'transition_delay': 0.6, 'position_states': [{'state_name': 'idle', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.96166, 0.241922, 0.129167, -0.239769, 0.970296, -0.032205, -0.133121, 0.0, 0.9911]}, {'state_name': 'phase_space', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.999229, 0.0, -0.03926, 0.0, 1.0, 0.0, 0.03926, 0.0, 0.999229]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_armor_0 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_armor_0', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_armor_0', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_armor_0'}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak'}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_0 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_0', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_0', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak', 'will_transition_positions': True, 'transition_time': 1.5, 'position_states': [{'state_name': 'is_cloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.818029, 0.151005, -0.555, -0.042871, 0.978245, 0.202973, 0.573577, -0.142244, 0.806707]}, {'state_name': 'uncloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_1 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_1', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_1', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak', 'will_transition_positions': True, 'transition_time': 1.5, 'position_states': [{'state_name': 'is_cloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.818029, -0.151005, 0.555, 0.042871, 0.978245, 0.202973, -0.573577, -0.142244, 0.806707]}, {'state_name': 'uncloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_2 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_2', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_2', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak', 'will_transition_positions': True, 'transition_time': 1.5, 'transition_delay': 0.3, 'position_states': [{'state_name': 'is_cloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.898794, 0.0, -0.438371, 0.0, 1.0, 0.0, 0.438371, 0.0, 0.898794]}, {'state_name': 'uncloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_3 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_3', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_3', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak', 'will_transition_positions': True, 'transition_time': 1.5, 'transition_delay': 0.3, 'position_states': [{'state_name': 'is_cloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.898794, 0.0, 0.438371, 0.0, 1.0, 0.0, -0.438371, 0.0, 0.898794]}, {'state_name': 'uncloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_4 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_4', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_4', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak', 'will_transition_positions': True, 'transition_time': 1.5, 'transition_delay': 0.6, 'position_states': [{'state_name': 'is_cloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.927043, -0.06941, -0.368476, 0.016182, 0.989207, -0.145626, 0.374607, 0.129039, 0.918161]}, {'state_name': 'uncloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_5 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_5', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_5', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak', 'will_transition_positions': True, 'transition_time': 1.5, 'transition_delay': 0.6, 'position_states': [{'state_name': 'is_cloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.927043, 0.06941, 0.368476, -0.016182, 0.989207, -0.145626, -0.374607, 0.129039, 0.918161]}, {'state_name': 'uncloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_6 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_6', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_6', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak', 'will_transition_positions': True, 'transition_time': 1.5, 'transition_delay': 0.9, 'position_states': [{'state_name': 'is_cloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.994181, -0.003639, -0.10766, -0.026034, 0.961686, -0.272913, 0.104528, 0.274127, 0.955996]}, {'state_name': 'uncloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_7 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_7', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_7', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_cloak', 'will_transition_positions': True, 'transition_time': 1.5, 'transition_delay': 0.9, 'position_states': [{'state_name': 'is_cloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.994181, 0.053965, 0.093229, -0.026034, 0.960178, -0.278173, -0.104528, 0.274127, 0.955996]}, {'state_name': 'uncloaked', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_shield_upgrade : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_shield_upgrade', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_shield_upgrade', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_tail_shield'}
+		[NEW] dlc3_herald_super_capital_ship_component_shield_upgrade_prong_0 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_shield_upgrade_prong_0', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_shield_upgrade_prong_0', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_tail_shield', 'will_transition_positions': True, 'state_constraint': 'in_phase_jump_or_charging', 'transition_time': 1.5, 'position_states': [{'state_name': 'idle', 'position_offset': [6.290307, 0.0, 0.0], 'rotation_offset': [0.925913, -0.147375, -0.347801, 0.048525, 0.959528, -0.277402, 0.374607, 0.239973, 0.895591]}, {'state_name': 'phase_space', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_shield_upgrade_prong_1 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_shield_upgrade_prong_1', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_shield_upgrade_prong_1', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_tail_shield', 'will_transition_positions': True, 'state_constraint': 'in_phase_jump_or_charging', 'transition_time': 1.5, 'position_states': [{'state_name': 'idle', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [0.925913, 0.04627, 0.374892, 0.048525, 0.969676, -0.239527, -0.374607, 0.239973, 0.895591]}, {'state_name': 'phase_space', 'position_offset': [0.0, 0.0, 0.0], 'rotation_offset': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]}
+		[NEW] dlc3_herald_super_capital_ship_component_engine_upgrade : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_engine_upgrade', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_engine_upgrade', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_tail_engine'}
+		[NEW] dlc3_herald_super_capital_ship_component_shield_stinger : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_shield_stinger', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_shield_stinger', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc3_herald_super_capital_ship_back_temporal_echoes'}
+		[NEW] dlc3_herald_super_capital_ship_component_missile_upgrade : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_missile_upgrade', 'mesh_point': 'child.dlc3_herald_super_capital_ship_component_missile_upgrade', 'is_weapon_effects_destination': True, 'hidden_by_unit_item': 'dlc3_herald_super_capital_ship_unlock_missile_0'}
+		[REMOVED] dlc2_trader_loyalist_super_capital_ship_component_cargo : {'mesh_alias_name': 'dlc2_trader_loyalist_super_capital_ship_component_cargo', 'mesh_point': 'child.dlc2_trader_loyalist_super_capital_ship_component_cargo', 'is_weapon_effects_destination': True, 'hidden_by_unit_item': 'dlc2_trader_loyalist_super_capital_ship_unlock_missile_weapon'}
+		[REMOVED] dlc2_trader_loyalist_super_capital_ship_component_missile : {'mesh_alias_name': 'dlc2_trader_loyalist_super_capital_ship_component_missile', 'mesh_point': 'child.dlc2_trader_loyalist_super_capital_ship_component_missile', 'is_weapon_effects_destination': True, 'required_unit_item': 'dlc2_trader_loyalist_super_capital_ship_unlock_missile_weapon'}
+	capture_points : 10 -> 15
+	[REMOVED] unit_factory : {'build_kinds': ['corvette', 'frigate', 'cruiser'], 'base_build_point': {'position': [-0.099104, 0.0, 58.754948], 'rotation': [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.0, -0.0, 1.0]}}
+
+**Athezil Creator**
+	build
+		[NEW] build_point_offset : [0.0, 0.0, 49.749069]
+
+**Azgerin Suppressor**
+	build
+		build_point_offset
+			2 : 37.83548 -> 36.688286
+
+**Iskazhar Epitaph**
+	weapons
+		weapons
+			dlc3_herald_starbase_void_missile
+				void_missile
+					tags
+						[REMOVED] missile
+						[NEW] void_missile
+
+**Israthil Silencer**
+	ai
+		pursuit
+			min_distance_to_target : 8500.0 -> 10000.0
+	build
+		build_point_offset
+			2 : 164.249023 -> 163.815445
+
+**Ithasaz Invader**
+	build
+		build_point_offset
+			2 : 112.75013 -> 109.75548
+
+**Izharien Demiurge**
+	build
+		build_time : 115.0 -> 150.0
+		price
+			credits : 3000.0 -> 3450.0
+			metal : 1425.0 -> 1800.0
+			crystal : 1000.0 -> 1500.0
+		build_point_offset
+			2 : 495.221375 -> 484.29352
+
+**Kalizaeth Profaner**
+	build
+		build_time : 115.0 -> 150.0
+		price
+			credits : 3000.0 -> 3450.0
+			metal : 1425.0 -> 1800.0
+			crystal : 1000.0 -> 1500.0
+
+**Lakhaziel Archon**
+	build
+		build_time : 115.0 -> 150.0
+		price
+			credits : 3000.0 -> 3450.0
+			metal : 1425.0 -> 1800.0
+			crystal : 1000.0 -> 1500.0
+
+**Major Portal**
+	child_meshes
+		dlc3_herald_titan_factory_structure_prong_0
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> -122.63431
+						1 : 0.0 -> -1124.794
+						2 : 0.0 -> -1460.9481
+					rotation_offset
+						0 : 1.0 -> 0.93263894
+						1 : 0.0 -> 0.36081097
+						3 : 0.0 -> -0.36081097
+						4 : 1.0 -> 0.93263894
+		dlc3_herald_titan_factory_structure_prong_1
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> -45.19936
+						1 : 0.0 -> 198.61389
+						2 : 0.0 -> -1999.4192
+					rotation_offset
+						0 : 1.0 -> 0.93819135
+						1 : 0.0 -> 0.34611702
+						3 : 0.0 -> -0.34611702
+						4 : 1.0 -> 0.93819135
+		dlc3_herald_titan_factory_structure_prong_2
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> 350.4353
+						1 : 0.0 -> 1305.1415
+						2 : 0.0 -> -1684.5403
+					rotation_offset
+						0 : 1.0 -> 0.93819135
+						1 : 0.0 -> 0.34611702
+						3 : 0.0 -> -0.34611702
+						4 : 1.0 -> 0.93819135
+		dlc3_herald_titan_factory_structure_prong_3
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> 123.06871
+						1 : 0.0 -> 1902.0471
+						2 : 0.0 -> -1046.1937
+		dlc3_herald_titan_factory_structure_prong_4
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> 119.97826
+						1 : 0.0 -> 1902.907
+						2 : 0.0 -> 1020.8862
+		dlc3_herald_titan_factory_structure_prong_5
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> 352.82086
+						1 : 0.0 -> 1417.6384
+						2 : 0.0 -> 1592.1796
+					rotation_offset
+						0 : 1.0 -> 0.93819135
+						1 : 0.0 -> 0.34611702
+						3 : 0.0 -> -0.34611702
+						4 : 1.0 -> 0.93819135
+		dlc3_herald_titan_factory_structure_prong_6
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> -124.402534
+						1 : 0.0 -> 233.3565
+						2 : 0.0 -> 1819.2773
+					rotation_offset
+						0 : 1.0 -> 0.93819135
+						1 : 0.0 -> 0.34611702
+						3 : 0.0 -> -0.34611702
+						4 : 1.0 -> 0.93819135
+		dlc3_herald_titan_factory_structure_prong_7
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> -128.37254
+						1 : 0.0 -> -1117.5083
+						2 : 0.0 -> 1456.1166
+					rotation_offset
+						0 : 1.0 -> 0.93263894
+						1 : 0.0 -> 0.36081097
+						3 : 0.0 -> -0.36081097
+						4 : 1.0 -> 0.93263894
+		dlc3_herald_titan_factory_structure_prong_top
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> 132.44604
+						1 : 0.0 -> 2273.6785
+		dlc3_herald_titan_factory_structure_prong_bottom
+			position_states
+				super_capital_ship
+					position_offset
+						0 : 0.0 -> -81.175766
+						1 : 0.0 -> -1963.271
+
+**Sazhirel Annihilator**
+	build
+		build_time : 115.0 -> 150.0
+		price
+			credits : 3000.0 -> 3450.0
+			metal : 1425.0 -> 1800.0
+			crystal : 1000.0 -> 1500.0
+
+**Sythren Onslaught**
+	build
+		build_point_offset
+			2 : 64.77951 -> 64.489994
+
+**Thalkerin Revenant**
+	build
+		build_time : 115.0 -> 150.0
+		price
+			credits : 3000.0 -> 3450.0
+			metal : 1425.0 -> 1800.0
+			crystal : 1000.0 -> 1500.0
+
+**Zhaltharien Anathema**
+	build
+		build_time : 400.0 -> 500.0
+		price
+			credits : 10000.0 -> 12500.0
+			metal : 3500.0 -> 4500.0
+			crystal : 4000.0 -> 5000.0
+		supply_cost : 200 -> 250
+
+## Unit_skin Changes
+
+**Anrakhazh Scion**
+	skin_stages
+		gui
+			hud_icon : trader_loyalist_super_capital_hud_icon -> dlc3_herald_super_capital_ship_hud_icon
+			hud_monochrome_icon : dlc2_trader_loyalist_super_capital_ship_main_view_icon -> dlc3_herald_super_capital_ship_main_view_icon
+			hud_picture : trader_loyalist_super_capital_hud_picture -> dlc3_herald_super_capital_ship_hud_picture
+			tooltip_picture : trader_loyalist_super_capital_tooltip_picture -> dlc3_herald_super_capital_ship_tooltip_picture
+		unit_mesh
+			mesh : dlc2_trader_loyalist_super_capital_ship -> dlc3_herald_super_capital_ship
+			shader : ship -> dlc3
+		child_mesh_alias_bindings
+			map
+				[NEW] dlc3_herald_super_capital_ship_component_armor_0 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_armor_0', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_armor_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_0 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_0', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_1 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_1', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_1', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_2 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_2', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_2', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_3 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_3', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_3', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_4 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_4', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_4', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_5 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_5', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_5', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_6 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_6', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_6', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_7 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_7', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_7', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_engine_upgrade : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_engine_upgrade', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_engine_upgrade', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_missile_upgrade : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_missile_upgrade', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_missile_upgrade', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_shield_stinger : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_shield_stinger', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_shield_stinger', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_shield_upgrade : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_shield_upgrade', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_shield_upgrade', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_shield_upgrade_prong_0 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_shield_upgrade_prong_0', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_shield_upgrade_prong_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_component_shield_upgrade_prong_1 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_component_shield_upgrade_prong_1', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_component_shield_upgrade_prong_1', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_prong_0 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_0', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_prong_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_prong_1 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_1', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_prong_1', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_prong_2 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_2', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_prong_2', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_prong_3 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_3', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_prong_3', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_prong_4 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_4', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_prong_4', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_super_capital_ship_prong_5 : {'mesh_alias_name': 'dlc3_herald_super_capital_ship_prong_5', 'mesh_definition': {'mesh': 'dlc3_herald_super_capital_ship_prong_5', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_type_1_heavy_titan_barrel_0 : {'mesh_alias_name': 'dlc3_herald_type_1_heavy_titan_barrel_0', 'mesh_definition': {'mesh': 'dlc3_herald_type_1_heavy_titan_barrel_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_type_1_heavy_titan_mount_0 : {'mesh_alias_name': 'dlc3_herald_type_1_heavy_titan_mount_0', 'mesh_definition': {'mesh': 'dlc3_herald_type_1_heavy_titan_mount_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_type_4_heavy_titan_barrel_0 : {'mesh_alias_name': 'dlc3_herald_type_4_heavy_titan_barrel_0', 'mesh_definition': {'mesh': 'dlc3_herald_type_4_heavy_titan_barrel_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_type_4_heavy_titan_mount_0 : {'mesh_alias_name': 'dlc3_herald_type_4_heavy_titan_mount_0', 'mesh_definition': {'mesh': 'dlc3_herald_type_4_heavy_titan_mount_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_type_5_pd_large_barrel_0 : {'mesh_alias_name': 'dlc3_herald_type_5_pd_large_barrel_0', 'mesh_definition': {'mesh': 'dlc3_herald_type_5_pd_large_barrel_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[NEW] dlc3_herald_type_5_pd_large_mount_0 : {'mesh_alias_name': 'dlc3_herald_type_5_pd_large_mount_0', 'mesh_definition': {'mesh': 'dlc3_herald_type_5_pd_large_mount_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_component_cargo : {'mesh_alias_name': 'dlc2_trader_loyalist_super_capital_ship_component_cargo', 'mesh_definition': {'mesh': 'dlc2_trader_loyalist_super_capital_ship_component_cargo', 'shader': 'ship', 'is_shadow_blocker': True}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_component_missile : {'mesh_alias_name': 'dlc2_trader_loyalist_super_capital_ship_component_missile', 'mesh_definition': {'mesh': 'dlc2_trader_loyalist_super_capital_ship_component_missile', 'shader': 'ship', 'is_shadow_blocker': True}}
+				[REMOVED] medturret_barrel_0 : {'mesh_alias_name': 'medturret_barrel_0', 'mesh_definition': {'mesh': 'trader_asset_medturret_barrel_0', 'shader': 'ship', 'is_shadow_blocker': True}}
+				[REMOVED] medturret_mount_0 : {'mesh_alias_name': 'medturret_mount_0', 'mesh_definition': {'mesh': 'trader_asset_medturret_mount_0', 'shader': 'ship', 'is_shadow_blocker': True}}
+				[REMOVED] pdturret_barrel_0 : {'mesh_alias_name': 'pdturret_barrel_0', 'mesh_definition': {'mesh': 'trader_asset_pdturret_barrel_0', 'shader': 'ship', 'is_shadow_blocker': True}}
+				[REMOVED] pdturret_mount_0 : {'mesh_alias_name': 'pdturret_mount_0', 'mesh_definition': {'mesh': 'trader_asset_pdturret_mount_0', 'shader': 'ship', 'is_shadow_blocker': True}}
+				[REMOVED] trader_asset_advbeam_barrel_0 : {'mesh_alias_name': 'trader_asset_advbeam_barrel_0', 'mesh_definition': {'mesh': 'trader_asset_advbeam_barrel_0', 'shader': 'ship', 'is_shadow_blocker': True}}
+				[REMOVED] trader_asset_advbeam_mount_0 : {'mesh_alias_name': 'trader_asset_advbeam_mount_0', 'mesh_definition': {'mesh': 'trader_asset_advbeam_mount_0', 'shader': 'ship', 'is_shadow_blocker': True}}
+				[REMOVED] dlc3_herald_type_5_pd_barrel_0 : {'mesh_alias_name': 'dlc3_herald_type_5_pd_barrel_0', 'mesh_definition': {'mesh': 'dlc3_herald_type_5_pd_barrel_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+				[REMOVED] dlc3_herald_type_5_pd_mount_0 : {'mesh_alias_name': 'dlc3_herald_type_5_pd_mount_0', 'mesh_definition': {'mesh': 'dlc3_herald_type_5_pd_mount_0', 'shader': 'dlc3', 'is_shadow_blocker': True}}
+		main_view_icon
+			icon : dlc2_trader_loyalist_super_capital_ship_main_view_icon -> dlc3_herald_super_capital_ship_main_view_icon
+			selected_icon : dlc2_trader_loyalist_super_capital_ship_main_view_icon_selected -> dlc3_herald_super_capital_ship_main_view_icon_selected
+			sub_selected_icon : dlc2_trader_loyalist_super_capital_ship_main_view_icon_sub_selected -> dlc3_herald_super_capital_ship_main_view_icon_sub_selected
+		effects
+			exhaust_effects
+				particle_effects
+					[NEW] dlc3_large_exhaust_shrink : {'particle_effect': 'dlc3_large_exhaust_shrink'}
+					[REMOVED] exhaust_tech_large_01_super_cap : {'particle_effect': 'exhaust_tech_large_01_super_cap'}
+			hyperspace_effects
+				charge_effect : hyperspace_tech_titan_chargeup -> dlc3_hyperspace_portal_charge_large
+				charge_effect_between_stars : hyperspace_tech_titan_chargeup_interstellar -> dlc3_hyperspace_portal_charge_large
+				charge_effect_destabilized : hyperspace_tech_titan_chargeup_unstable -> dlc3_hyperspace_portal_charge_large
+				travel_effect : hyperspace_tech_titan_travel -> dlc3_phase_travel_large
+				travel_effect_between_stars : hyperspace_tech_titan_travel_interstellar -> dlc3_phase_travel_large
+				travel_effect_destabilized : hyperspace_tech_titan_travel_unstable -> dlc3_phase_travel_large
+				exit_effect : hyperspace_tech_titan_exit -> dlc3_phase_portal_exit_large
+			damage_effects
+				max_damage_effect_count : 100 -> 50
+				damage_effects
+					0
+						max_count : 15 -> 24
+						weight : 10.0 -> 4.0
+						hull_percentage_threshold : 0.99 -> 0.4
+						particle_effect : damage_air_decompression -> dlc3_herald_damage_stage3
+						[REMOVED] sound : ambient_loop_airdecompression
+					1
+						max_count : 5 -> 8
+						weight : 5.0 -> 4.0
+						hull_percentage_threshold : 0.99 -> 0.7
+						particle_effect : damage_smoke_2 -> dlc3_herald_damage_stage3
+					2
+						max_count : 10 -> 18
+						weight : 5.0 -> 3.0
+						hull_percentage_threshold : 0.75 -> 0.55
+						particle_effect : damage_smoke_3 -> dlc3_herald_damage_stage2
+					3
+						max_count : 15 -> 8
+						weight : 15.0 -> 3.0
+						hull_percentage_threshold : 0.75 -> 0.8
+						particle_effect : tec_damage_escaping_gas -> dlc3_herald_damage_stage2
+						[REMOVED] sound : ambient_loop_tech_escaping_gas
+					4
+						max_count : 10 -> 20
+						weight : 10.0 -> 2.0
+						hull_percentage_threshold : 0.99 -> 0.95
+						particle_effect : damage_electricity -> dlc3_herald_damage_stage1
+						[REMOVED] sound : ambient_loop_electrical_damage
+			flair_effects
+				center
+					particle_effect : ambient_trader_loyal_super_cap_bottom_rows -> dlc3_super_capital_detection
+					[NEW] constraint : has_unit_item
+					[NEW] unit_item : dlc3_herald_cloak_detector_array
+			shield_effect : dlc2_trader_loyalist_super_capital_ship -> dlc3_herald_super_capital_ship
+			effect_alias_bindings
+				[NEW] dlc3_herald_super_capital_ship_beam_weapon_beam : {'alias_name': 'dlc3_herald_super_capital_ship_beam_weapon_beam', 'alias_binding': {'beam': 'dlc3_super_heavy_beam', 'sounds': ['weapon_loop_eidolon_energy_heavy_nullbeam_0', 'weapon_loop_eidolon_energy_heavy_nullbeam_1', 'weapon_loop_eidolon_energy_heavy_nullbeam_2']}}
+				[NEW] dlc3_herald_super_capital_ship_beam_weapon_hit_hull : {'alias_name': 'dlc3_herald_super_capital_ship_beam_weapon_hit_hull', 'alias_binding': {'particle_effect': 'dlc3_super_heavy_beam_impact', 'sounds': ['weapon_impact_energy_heavy_hithull', 'weapon_impact_energy_heavy_hithull_01', 'weapon_impact_energy_heavy_hithull_02']}}
+				[NEW] dlc3_herald_super_capital_ship_beam_weapon_hit_shield : {'alias_name': 'dlc3_herald_super_capital_ship_beam_weapon_hit_shield', 'alias_binding': {'particle_effect': 'dlc3_super_heavy_beam_impact', 'sounds': ['weapon_impact_generic_heavy_hitshields', 'weapon_impact_generic_heavy_hitshields_01', 'weapon_impact_generic_heavy_hitshields_02', 'weapon_impact_generic_heavy_hitshields_03']}}
+				[NEW] dlc3_herald_super_capital_ship_beam_weapon_muzzle : {'alias_name': 'dlc3_herald_super_capital_ship_beam_weapon_muzzle', 'alias_binding': {'particle_effect': 'dlc3_super_heavy_beam_muzzle'}}
+				[NEW] dlc3_herald_super_capital_ship_missile_large_muzzle : {'alias_name': 'dlc3_herald_super_capital_ship_missile_large_muzzle', 'alias_binding': {'particle_effect': 'dlc3_torpedo_muzzle_medium', 'sounds': ['weapon_muzzle_psi_light_missile', 'weapon_muzzle_psi_light_missile_01', 'weapon_muzzle_psi_light_missile_02', 'weapon_muzzle_psi_light_missile_03']}}
+				[NEW] dlc3_herald_super_capital_ship_missile_muzzle : {'alias_name': 'dlc3_herald_super_capital_ship_missile_muzzle', 'alias_binding': {'particle_effect': 'dlc3_torpedo_muzzle_medium', 'sounds': ['weapon_muzzle_psi_light_missile', 'weapon_muzzle_psi_light_missile_01', 'weapon_muzzle_psi_light_missile_02', 'weapon_muzzle_psi_light_missile_03']}}
+				[NEW] dlc3_herald_super_capital_ship_null_cannon_weapon_hit_hull : {'alias_name': 'dlc3_herald_super_capital_ship_null_cannon_weapon_hit_hull', 'alias_binding': {'particle_effect': 'dlc3_medium_projectile_impact', 'sounds': ['weapon_impact_physical_medium_hithull', 'weapon_impact_physical_medium_hithull_01', 'weapon_impact_physical_medium_hithull_02', 'weapon_impact_physical_medium_hithull_03', 'weapon_impact_physical_medium_hithull_04']}}
+				[NEW] dlc3_herald_super_capital_ship_null_cannon_weapon_hit_shield : {'alias_name': 'dlc3_herald_super_capital_ship_null_cannon_weapon_hit_shield', 'alias_binding': {'particle_effect': 'dlc3_medium_projectile_impact', 'sounds': ['weapon_impact_generic_medium_hitshields', 'weapon_impact_generic_medium_hitshields_01', 'weapon_impact_generic_medium_hitshields_02', 'weapon_impact_generic_medium_hitshields_03']}}
+				[NEW] dlc3_herald_super_capital_ship_null_cannon_weapon_muzzle : {'alias_name': 'dlc3_herald_super_capital_ship_null_cannon_weapon_muzzle', 'alias_binding': {'particle_effect': 'dlc3_medium_projectile_muzzle', 'sounds': ['weapon_muzzle_dlc3_medium_nullcannon', 'weapon_muzzle_dlc3_medium_nullcannon_01', 'weapon_muzzle_dlc3_medium_nullcannon_02']}}
+				[NEW] dlc3_herald_super_capital_ship_null_cannon_weapon_projectile_travel : {'alias_name': 'dlc3_herald_super_capital_ship_null_cannon_weapon_projectile_travel', 'alias_binding': {'particle_effect': 'dlc3_medium_projectile_travel'}}
+				[NEW] dlc3_herald_super_capital_ship_planet_bombing_weapon_beam : {'alias_name': 'dlc3_herald_super_capital_ship_planet_bombing_weapon_beam', 'alias_binding': {'beam': 'dlc3_bombardment_beam', 'sounds': ['weapon_loop_phase_energy_planetbomb']}}
+				[NEW] dlc3_herald_super_capital_ship_planet_bombing_weapon_charge : {'alias_name': 'dlc3_herald_super_capital_ship_planet_bombing_weapon_charge', 'alias_binding': {'particle_effect': 'dlc3_herald_bombardment_muzzle_charge', 'sounds': ['weapon_muzzle_phase_medium_wavecannon_charge', 'weapon_muzzle_phase_medium_wavecannon_charge_01']}}
+				[NEW] dlc3_herald_super_capital_ship_planet_bombing_weapon_hit_hull : {'alias_name': 'dlc3_herald_super_capital_ship_planet_bombing_weapon_hit_hull', 'alias_binding': {'particle_effect': 'dlc3_herald_bombardment_impact', 'sounds': ['weapon_impact_phase_energy_planetbomb_hithull']}}
+				[NEW] dlc3_herald_super_capital_ship_planet_bombing_weapon_hit_shield : {'alias_name': 'dlc3_herald_super_capital_ship_planet_bombing_weapon_hit_shield', 'alias_binding': {'particle_effect': 'dlc3_herald_bombardment_impact', 'sounds': ['weapon_impact_generic_heavy_hitshields', 'weapon_impact_generic_heavy_hitshields_01', 'weapon_impact_generic_heavy_hitshields_02', 'weapon_impact_generic_heavy_hitshields_03']}}
+				[NEW] dlc3_herald_super_capital_ship_planet_bombing_weapon_muzzle : {'alias_name': 'dlc3_herald_super_capital_ship_planet_bombing_weapon_muzzle', 'alias_binding': {'particle_effect': 'dlc3_herald_bombardment_muzzle', 'sounds': ['weapon_muzzle_phase_energy_planetbomb']}}
+				[NEW] dlc3_herald_super_continuity_field_active : {'alias_name': 'dlc3_herald_super_continuity_field_active', 'alias_binding': {'particle_effect': 'dlc3_herald_super_continuity_field_active'}}
+				[NEW] dlc3_herald_super_continuity_field_buff_on_target_large : {'alias_name': 'dlc3_herald_super_continuity_field_buff_on_target_large', 'alias_binding': {'particle_effect': 'dlc3_herald_super_continuity_field_buff_on_target_large'}}
+				[NEW] dlc3_herald_super_continuity_field_buff_on_target_medium : {'alias_name': 'dlc3_herald_super_continuity_field_buff_on_target_medium', 'alias_binding': {'particle_effect': 'dlc3_herald_super_continuity_field_buff_on_target_medium'}}
+				[NEW] dlc3_herald_super_continuity_field_buff_on_target_small : {'alias_name': 'dlc3_herald_super_continuity_field_buff_on_target_small', 'alias_binding': {'particle_effect': 'dlc3_herald_super_continuity_field_buff_on_target_small'}}
+				[NEW] dlc3_herald_super_continuity_field_passive_on_spawner : {'alias_name': 'dlc3_herald_super_continuity_field_passive_on_spawner', 'alias_binding': {'particle_effect': 'dlc3_herald_super_continuity_field_passive_on_spawner'}}
+				[NEW] dlc3_herald_super_entropic_beam_beam : {'alias_name': 'dlc3_herald_super_entropic_beam_beam', 'alias_binding': {'beam': 'dlc3_herald_super_entropic_beam_beam', 'sounds': ['weapon_loop_tech_energy_beam']}}
+				[NEW] dlc3_herald_super_entropic_beam_charge : {'alias_name': 'dlc3_herald_super_entropic_beam_charge', 'alias_binding': {'particle_effect': 'dlc3_entropic_beam_charge', 'sounds': ['weapon_muzzle_tech_energy_beam']}}
+				[NEW] dlc3_herald_super_entropic_beam_hit_hull : {'alias_name': 'dlc3_herald_super_entropic_beam_hit_hull', 'alias_binding': {'particle_effect': 'dlc3_entropic_beam_impact', 'sounds': ['weapon_impact_energy_heavy_hithull', 'weapon_impact_energy_heavy_hithull_01', 'weapon_impact_energy_heavy_hithull_02']}}
+				[NEW] dlc3_herald_super_entropic_beam_hit_shield : {'alias_name': 'dlc3_herald_super_entropic_beam_hit_shield', 'alias_binding': {'particle_effect': 'dlc3_entropic_beam_impact', 'sounds': ['weapon_impact_generic_heavy_hitshields', 'weapon_impact_generic_heavy_hitshields_01', 'weapon_impact_generic_heavy_hitshields_02', 'weapon_impact_generic_heavy_hitshields_03']}}
+				[NEW] dlc3_herald_super_entropic_beam_muzzle : {'alias_name': 'dlc3_herald_super_entropic_beam_muzzle', 'alias_binding': {'particle_effect': 'dlc3_entropic_beam_muzzle'}}
+				[NEW] dlc3_herald_super_mass_summoning_area : {'alias_name': 'dlc3_herald_super_mass_summoning_area', 'alias_binding': {'particle_effect': 'dlc3_herald_super_mass_summoning_area'}}
+				[NEW] dlc3_herald_super_mass_summoning_buff_large : {'alias_name': 'dlc3_herald_super_mass_summoning_buff_large', 'alias_binding': {'particle_effect': 'dlc3_herald_super_mass_summoning_buff_large'}}
+				[NEW] dlc3_herald_super_mass_summoning_buff_medium : {'alias_name': 'dlc3_herald_super_mass_summoning_buff_medium', 'alias_binding': {'particle_effect': 'dlc3_herald_super_mass_summoning_buff_medium'}}
+				[NEW] dlc3_herald_super_mass_summoning_buff_small : {'alias_name': 'dlc3_herald_super_mass_summoning_buff_small', 'alias_binding': {'particle_effect': 'dlc3_herald_super_mass_summoning_buff_small'}}
+				[NEW] dlc3_herald_super_phasic_wave_activate : {'alias_name': 'dlc3_herald_super_phasic_wave_activate', 'alias_binding': {'particle_effect': 'dlc3_herald_phasic_wave_muzzle'}}
+				[NEW] dlc3_herald_super_phasic_wave_buff_on_target_large : {'alias_name': 'dlc3_herald_super_phasic_wave_buff_on_target_large', 'alias_binding': {'particle_effect': 'dlc3_herald_phasic_wave_status_large', 'sounds': ['ambient_impact_phase_phaseouthull']}}
+				[NEW] dlc3_herald_super_phasic_wave_buff_on_target_medium : {'alias_name': 'dlc3_herald_super_phasic_wave_buff_on_target_medium', 'alias_binding': {'particle_effect': 'dlc3_herald_phasic_wave_status_medium', 'sounds': ['ambient_impact_phase_phaseouthull']}}
+				[NEW] dlc3_herald_super_phasic_wave_buff_on_target_small : {'alias_name': 'dlc3_herald_super_phasic_wave_buff_on_target_small', 'alias_binding': {'particle_effect': 'dlc3_herald_phasic_wave_status_small', 'sounds': ['ambient_impact_phase_phaseouthull']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_autocannon_hit_shield : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_autocannon_hit_shield', 'alias_binding': {'particle_effect': 'medium_autocannon_impact', 'sounds': ['weapon_impact_generic_medium_hitshields', 'weapon_impact_generic_medium_hitshields_01', 'weapon_impact_generic_medium_hitshields_02', 'weapon_impact_generic_medium_hitshields_03']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_autocannon_weapon_hit_hull : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_autocannon_weapon_hit_hull', 'alias_binding': {'particle_effect': 'medium_autocannon_impact', 'sounds': ['weapon_impact_physical_medium_hithull', 'weapon_impact_physical_medium_hithull_01', 'weapon_impact_physical_medium_hithull_02', 'weapon_impact_physical_medium_hithull_03', 'weapon_impact_physical_medium_hithull_04']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_autocannon_weapon_muzzle : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_autocannon_weapon_muzzle', 'alias_binding': {'particle_effect': 'trader_capital_medium_autocannon_weapon_muzzle', 'sounds': ['weapon_muzzle_tech_medium_autocannon', 'weapon_muzzle_tech_medium_autocannon_01', 'weapon_muzzle_tech_medium_autocannon_02', 'weapon_muzzle_tech_medium_autocannon_03', 'weapon_muzzle_tech_medium_autocannon_04', 'weapon_muzzle_tech_medium_autocannon_05']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_autocannon_weapon_projectile_travel : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_autocannon_weapon_projectile_travel', 'alias_binding': {'particle_effect': 'trader_medium_autocannon_weapon_projectile_travel'}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_beam_weapon_beam : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_beam_weapon_beam', 'alias_binding': {'beam': 'trader_advanced_beam', 'sounds': ['weapon_techstarbasebeamheavy_travel']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_beam_weapon_hit_hull : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_beam_weapon_hit_hull', 'alias_binding': {'particle_effect': 'trader_loyalist_beam_impact', 'sounds': ['weapon_impact_energy_heavy_hithull', 'weapon_impact_energy_heavy_hithull_01', 'weapon_impact_energy_heavy_hithull_02']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_beam_weapon_hit_shield : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_beam_weapon_hit_shield', 'alias_binding': {'particle_effect': 'trader_loyalist_beam_impact', 'sounds': ['weapon_impact_generic_heavy_hitshields', 'weapon_impact_generic_heavy_hitshields_01', 'weapon_impact_generic_heavy_hitshields_02', 'weapon_impact_generic_heavy_hitshields_03']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_beam_weapon_muzzle : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_beam_weapon_muzzle', 'alias_binding': {'particle_effect': 'trader_loyalist_beam_muzzle'}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_missile_weapon_muzzle : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_missile_weapon_muzzle', 'alias_binding': {'particle_effect': 'titan_torpedo_muzzle', 'sounds': ['weapon_muzzle_tech_medium_missile_capship', 'weapon_muzzle_tech_medium_missile_capship_01', 'weapon_muzzle_tech_medium_missile_capship_02', 'weapon_muzzle_tech_medium_missile_capship_03']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_planet_bombing_weapon_hit_hull : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_planet_bombing_weapon_hit_hull', 'alias_binding': {'particle_effect': 'nuke', 'sounds': ['weapon_impact_tech_planetbomb']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_planet_bombing_weapon_hit_shield : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_planet_bombing_weapon_hit_shield', 'alias_binding': {'particle_effect': 'nuke', 'sounds': ['weapon_impact_tech_planetbomb']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_planet_bombing_weapon_muzzle : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_planet_bombing_weapon_muzzle', 'alias_binding': {'particle_effect': 'trader_titan_bombing_muzzle', 'sounds': ['weapon_muzzle_tech_planetbomb']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_planet_bombing_weapon_projectile_travel : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_planet_bombing_weapon_projectile_travel', 'alias_binding': {'particle_effect': 'weapon_techfrigateplanetbombing_travel'}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_point_defense_autocannon_hit_hull : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_point_defense_autocannon_hit_hull', 'alias_binding': {'particle_effect': 'pd_autocannon_impact', 'sounds': ['weapon_impact_physical_pointdefense_hithull', 'weapon_impact_physical_pointdefense_hithull_01', 'weapon_impact_physical_pointdefense_hithull_02', 'weapon_impact_physical_pointdefense_hithull_03']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_point_defense_autocannon_hit_shield : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_point_defense_autocannon_hit_shield', 'alias_binding': {'particle_effect': 'pd_autocannon_impact', 'sounds': ['weapon_impact_generic_pointdefense_hitshields', 'weapon_impact_generic_pointdefense_hitshields_01', 'weapon_impact_generic_pointdefense_hitshields_02', 'weapon_impact_generic_pointdefense_hitshields_03']}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_point_defense_autocannon_projectile_travel : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_point_defense_autocannon_projectile_travel', 'alias_binding': {'particle_effect': 'trader_point_defense_autocannon_weapon_projectile_travel'}}
+				[REMOVED] dlc2_trader_loyalist_super_capital_ship_point_defense_autocannon_weapon_muzzle : {'alias_name': 'dlc2_trader_loyalist_super_capital_ship_point_defense_autocannon_weapon_muzzle', 'alias_binding': {'particle_effect': 'trader_capital_point_defense_autocannon_weapon_muzzle', 'sounds': ['weapon_muzzle_tech_pointdefense_autocannon', 'weapon_muzzle_tech_pointdefense_autocannon_01', 'weapon_muzzle_tech_pointdefense_autocannon_02', 'weapon_muzzle_tech_pointdefense_autocannon_03']}}
+				[REMOVED] dlc2_trader_loyalist_super_coordinate_on_spawner : {'alias_name': 'dlc2_trader_loyalist_super_coordinate_on_spawner', 'alias_binding': {'particle_effect': 'mark_target', 'sounds': ['ability_activate_tech_coord_assault']}}
+				[REMOVED] dlc2_trader_loyalist_super_coordinate_on_target_large : {'alias_name': 'dlc2_trader_loyalist_super_coordinate_on_target_large', 'alias_binding': {'particle_effect': 'mark_target_large'}}
+				[REMOVED] dlc2_trader_loyalist_super_coordinate_on_target_medium : {'alias_name': 'dlc2_trader_loyalist_super_coordinate_on_target_medium', 'alias_binding': {'particle_effect': 'mark_target_medium'}}
+				[REMOVED] dlc2_trader_loyalist_super_coordinate_on_target_small : {'alias_name': 'dlc2_trader_loyalist_super_coordinate_on_target_small', 'alias_binding': {'particle_effect': 'mark_target_small'}}
+				[REMOVED] dlc2_trader_loyalist_super_hold_the_line_on_spawner : {'alias_name': 'dlc2_trader_loyalist_super_hold_the_line_on_spawner', 'alias_binding': {'particle_effect': 'hold_the_line', 'sounds': ['ability_activate_tech_holdtheline']}}
+				[REMOVED] dlc2_trader_loyalist_super_hold_the_line_on_target_large : {'alias_name': 'dlc2_trader_loyalist_super_hold_the_line_on_target_large', 'alias_binding': {'particle_effect': 'hold_the_line_on_large', 'sounds': ['ambient_loop_tech_holdtheline_target']}}
+				[REMOVED] dlc2_trader_loyalist_super_hold_the_line_on_target_medium : {'alias_name': 'dlc2_trader_loyalist_super_hold_the_line_on_target_medium', 'alias_binding': {'particle_effect': 'hold_the_line_on_medium', 'sounds': ['ambient_loop_tech_holdtheline_target']}}
+				[REMOVED] dlc2_trader_loyalist_super_hold_the_line_on_target_small : {'alias_name': 'dlc2_trader_loyalist_super_hold_the_line_on_target_small', 'alias_binding': {'particle_effect': 'hold_the_line_on_small', 'sounds': ['ambient_loop_tech_holdtheline_target']}}
+				[REMOVED] dlc2_trader_loyalist_super_mag_shield_active : {'alias_name': 'dlc2_trader_loyalist_super_mag_shield_active', 'alias_binding': {'particle_effect': 'buff_trader_magnetic_overshield', 'sounds': ['ambient_loop_tech_magnetic_overshield']}}
+				[REMOVED] dlc2_trader_loyalist_super_mag_shield_start : {'alias_name': 'dlc2_trader_loyalist_super_mag_shield_start', 'alias_binding': {'particle_effect': 'buff_trader_magnetic_overshield_activate', 'sounds': ['ability_activate_tech_magnetic_overshield']}}
+				[REMOVED] dlc2_trader_loyalist_super_reserves_activate : {'alias_name': 'dlc2_trader_loyalist_super_reserves_activate', 'alias_binding': {'particle_effect': 'reserve_fleet', 'sounds': ['ability_activate_tech_reserve_fleet']}}
+		sounds
+			move_sounds
+				engine : engine_techcapitalship -> ambient_loop_eidolon_supercapengine
+			[NEW] dialogue : {'spawned': {'neutral': ['dlc3_herald_super_spawned_neutral_0']}, 'selected': {'neutral': ['dlc3_herald_super_selected_neutral_0', 'dlc3_herald_super_selected_neutral_1', 'dlc3_herald_super_selected_neutral_2', 'dlc3_herald_super_selected_neutral_3'], 'scared': ['dlc3_herald_super_selected_scared_0', 'dlc3_herald_super_selected_scared_1', 'dlc3_herald_super_selected_scared_2', 'dlc3_herald_super_selected_scared_3']}, 'order_issued': {'neutral': ['dlc3_herald_super_order_issued_neutral_0', 'dlc3_herald_super_order_issued_neutral_1', 'dlc3_herald_super_order_issued_neutral_2', 'dlc3_herald_super_order_issued_neutral_3']}, 'attack_order_issued': {'neutral': ['dlc3_herald_super_attack_order_issued_neutral_0', 'dlc3_herald_super_attack_order_issued_neutral_1', 'dlc3_herald_super_attack_order_issued_neutral_2', 'dlc3_herald_super_attack_order_issued_neutral_3'], 'scared': ['dlc3_herald_super_attack_order_issued_scared_0', 'dlc3_herald_super_attack_order_issued_scared_1', 'dlc3_herald_super_attack_order_issued_scared_2', 'dlc3_herald_super_attack_order_issued_scared_3'], 'smug': ['dlc3_herald_super_attack_order_issued_smug_0', 'dlc3_herald_super_attack_order_issued_smug_1', 'dlc3_herald_super_attack_order_issued_smug_2', 'dlc3_herald_super_attack_order_issued_smug_3']}, 'retreat': {'neutral': ['dlc3_herald_super_retreat_neutral_0'], 'scared': ['dlc3_herald_super_retreat_scared_0']}, 'hyperspace_charge_started': {'neutral': ['dlc3_herald_super_hyperspace_charge_started_neutral_0']}, 'cannot_hyperspace': {'neutral': ['dlc3_herald_super_cannot_hyperspace_neutral_0'], 'scared': ['dlc3_herald_super_cannot_hyperspace_scared_0']}, 'shields_down': {'neutral': ['dlc3_herald_super_shields_down_neutral_0'], 'scared': ['dlc3_herald_super_shields_down_scared_0']}, 'armor_down': {'neutral': ['dlc3_herald_super_armor_down_neutral_0'], 'scared': ['dlc3_herald_super_armor_down_scared_0']}, 'became_crippled': {'neutral': ['dlc3_herald_super_became_crippled_neutral_0'], 'scared': ['dlc3_herald_super_became_crippled_scared_0']}, 'destroyed': {'neutral': ['dlc3_herald_super_destroyed_neutral_0'], 'scared': ['dlc3_herald_super_destroyed_scared_0']}, 'ship_component_finished_building': {'neutral': ['dlc3_herald_super_ship_component_finished_building_neutral_0']}, 'ability_cooldown_is_not_completed': {'neutral': ['dlc3_herald_super_ability_cooldown_is_not_completed_neutral_0'], 'scared': ['dlc3_herald_super_ability_cooldown_is_not_completed_scared_0']}, 'insufficient_antimatter': {'neutral': ['dlc3_herald_super_insufficient_antimatter_neutral_0'], 'scared': ['dlc3_herald_super_insufficient_antimatter_scared_0']}}
+		death_sequence_group : trader_titan -> dlc3_titan0
+
+## Research_subject Changes
+
+**[NEW] dlc3_herald_unlock_asset_transfer**
+	domain : civilian
+	tier : 1
+	field : civilian_coercion
+	field_coord
+		2
+		5
+	research_time : 90.0
+	price
+		credits : 600.0
+		metal : 150.0
+		crystal : 150.0
+	alliance_offer_unlocks
+		assets
+		exotics
+		influence
+		items
+		planets
+	name : Coercive Transfer
+	name_uppercase : COERCIVE TRANSFER
+	description : Allows resources, exotics, planets, items and influence to be traded to other players.
+	hud_icon : alliance_offer_accepted_notification_icon
+	tooltip_picture : alliance_offer_accepted_notification_tooltip_picture
+
+**[NEW] dlc3_herald_unlock_faction_victory_item**
+	domain : military
+	tier : 4
+	field : military_awakening
+	field_coord
+		9
+		7
+	research_time : 360.0
+	price
+		credits : 1850.0
+		metal : 900.0
+		crystal : 900.0
+	exotic_price
+			exotic_type : ultimate
+			count : 5
+	prerequisites
+			dlc3_herald_unlock_super_capital_ship
+	name : Stellar Shrouding Beam Blueprint
+	name_uppercase : STELLAR SHROUDING BEAM BLUEPRINT
+	hud_icon : dlc3_herald_stellar_shrouding_beam_hud_icon
+	tooltip_picture : dlc3_herald_stellar_shrouding_beam_tooltip_picture
+	simulation_option_is_active : factional_victory_enabled
+	required_product : dlc_Herald
+
+**[NEW] dlc3_herald_unlock_super_capital_ship_back_cloak_unit_item**
+	domain : military
+	tier : 4
+	field : military_awakening
+	field_coord
+		8
+		6
+	research_time : 330.0
+	price
+		credits : 1800.0
+		metal : 850.0
+		crystal : 850.0
+	prerequisites
+			dlc3_herald_unlock_super_capital_ship
+	name : Scion Cloak Generator Design
+	name_uppercase : SCION CLOAK GENERATOR DESIGN
+	hud_icon : dlc3_herald_super_capital_ship_back_cloak_hud_icon
+	tooltip_picture : dlc3_herald_super_capital_ship_back_cloak_tooltip_picture
+	required_product : dlc_Herald
+
+**[NEW] dlc3_herald_upgrade_super_limit_0**
+	domain : military
+	tier : 4
+	field : military_awakening
+	field_coord
+		8
+		5
+	research_time : 330.0
+	price
+		credits : 1800.0
+		metal : 850.0
+		crystal : 850.0
+	exotic_price
+			exotic_type : ultimate
+			count : 2
+	prerequisites
+			dlc3_herald_unlock_super_capital_ship
+	bonus_unit_limits
+		global
+				tag : super_capital_ship
+				unit_limit : 1
+	name : Hierarchy Stabilization
+	name_uppercase : HIERARCHY STABILIZATION
+	description : Before multiple similarly powerful Awakened Eidolon can be brought into the same sector, chains of authority and measures of power must be carefully calculated. Only by establishing a clear hierarchy can a second Command Ship be summoned without causing devastating infighting.
+	hud_icon : dlc3_herald_upgrade_super_limit_0_hud_icon
+	tooltip_picture : dlc3_herald_upgrade_super_limit_0_tooltip_picture
+	arbitary_research_line
+		before_after_heading : Command Ship Limit:
+		before_number : 1.0
+		after_number : 2.0
+
+**[NEW] dlc3_herald_upgrade_super_limit_1**
+	domain : military
+	tier : 4
+	field : military_awakening
+	field_coord
+		9
+		5
+	research_time : 360.0
+	price
+		credits : 1850.0
+		metal : 900.0
+		crystal : 900.0
+	exotic_price
+			exotic_type : ultimate
+			count : 3
+	prerequisites
+			dlc3_herald_upgrade_super_limit_0
+	bonus_unit_limits
+		global
+				tag : super_capital_ship
+				unit_limit : 1
+	name : Entropic Enticement
+	name_uppercase : ENTROPIC ENTICEMENT
+	description : Once hierarchical clarity is established, summoning an additional Command Ship to a sector requires enticing the most capable of Awakened Eidolon with promises of power that can only be fulfilled by advancing the tide of entropy.
+	hud_icon : dlc3_herald_upgrade_super_limit_1_hud_icon
+	tooltip_picture : dlc3_herald_upgrade_super_limit_1_tooltip_picture
+	arbitary_research_line
+		before_after_heading : Command Ship Limit:
+		before_number : 2.0
+		after_number : 3.0
+
+**dlc3_herald_unlock_carrier_capital_weapon**
+	tier : 2 -> 3
+	field_coord
+		0 : 5 -> 6
+		1 : 2 -> 1
+	research_time : 175.0 -> 235.0
+	price
+		credits : 1050.0 -> 1400.0
+		metal : 400.0 -> 600.0
+		crystal : 400.0 -> 600.0
+
+**dlc3_herald_unlock_super_capital_ship**
+	field_coord
+		0 : 7 -> 6
+		1 : 1 -> 5
+	research_time : 260.0 -> 235.0
+	price
+		credits : 1450.0 -> 1400.0
+		metal : 650.0 -> 600.0
+		crystal : 650.0 -> 600.0
+	[NEW] exotic_price : [{'exotic_type': 'ultimate', 'count': 1}]
+	hud_icon : dlc3_herald_max_supply_0_research_subject_hud_icon -> dlc3_herald_super_capital_ship_hud_icon
+	tooltip_picture : dlc3_herald_max_supply_0_research_subject_tooltip_picture -> dlc3_herald_super_capital_ship_tooltip_picture
+	[NEW] required_product : dlc_Herald
+
+## Player Changes
+
+**dlc3_herald**
+	unit_build_groups
+		[NEW] super_capital_ship : {'id': 'super_capital_ship', 'name': 'unit_build_group_name.super_capital_ship', 'column_count': 1}
+	buildable_units
+		[NEW] dlc3_herald_super_capital_ship
+	faction_buildable_units
+		[NEW] dlc3_herald_super_capital_ship
+	research
+		research_subjects
+			[NEW] dlc3_herald_unlock_super_capital_ship
+			[NEW] dlc3_herald_unlock_super_capital_ship_back_cloak_unit_item
+			[NEW] dlc3_herald_upgrade_super_limit_0
+			[NEW] dlc3_herald_upgrade_super_limit_1
+			[NEW] dlc3_herald_unlock_faction_victory_item
+	ship_components
+		[NEW] dlc3_herald_super_capital_ship_armor_0
+		[NEW] dlc3_herald_super_capital_ship_back_cloak
+		[NEW] dlc3_herald_super_capital_ship_back_temporal_echoes
+		[NEW] dlc3_herald_super_capital_ship_chin_detector
+		[NEW] dlc3_herald_super_capital_ship_tail_engine
+		[NEW] dlc3_herald_super_capital_ship_tail_hangar
+		[NEW] dlc3_herald_super_capital_ship_tail_shield
+		[NEW] dlc3_herald_super_capital_ship_unlock_missile_0
+		[NEW] dlc3_herald_stellar_shrouding_beam
+	[NEW] alliance_offer_asset_transfer_tax_rate : 0.1
+	victory_gui
+		types
+			factional
+				won_texts
+					player_victory.status.factional.won
+						phrase : player_victory.phrase.factional.won.trader_loyalist -> player_victory.phrase.factional.won.herald
+				lost_texts
+					player_victory.status.factional.lost
+						phrase : player_victory.phrase.factional.lost.trader_loyalist -> player_victory.phrase.factional.lost.herald
+	[NEW] factional_victory : {'objectives_required': 1, 'victory_countdown_in_seconds': 300, 'objective_unit_item': 'dlc3_herald_stellar_shrouding_beam', 'objective_item_buildable_unit': 'dlc3_herald_super_capital_ship', 'hyperspace_on_victory': False, 'gui_definition': {'item_prefix': 'tooltip.herald_factional_victory_lead', 'optional_tooltip_line': 'tooltip.herald_optional_tooltip_line', 'countdown_line': 'tooltip.herald_countdown_line'}}
+
+
+# Viturak Changes
+
+
+# Pirate Changes
+
+## Action_data_source Changes
+
+**Pillage**
+	target_filters
+		pillage_culture_target_filter
+			target_filter
+				constraints
+					composite_or
+						constraints
+							has_definition
+								unit_definition : vasari_culture_center_structure -> dlc3_herald_culture_center_structure
+		pillage_exotic_refinery_target_filter
+			target_filter
+				constraints
+					composite_or
+						constraints
+							has_definition
+								unit_definition : vasari_exotic_factory_structure -> dlc3_herald_exotic_factory_structure
+		pillage_extractor_crystal_target_filter
+			target_filter
+				constraints
+					composite_or
+						constraints
+							has_definition
+								unit_definition : vasari_crystal_extractor_structure -> dlc3_herald_crystal_extractor_structure
+		pillage_extractor_metal_target_filter
+			target_filter
+				constraints
+					composite_or
+						constraints
+							has_definition
+								unit_definition : vasari_metal_extractor_structure -> dlc3_herald_metal_extractor_structure
+		pillage_research_civilian_target_filter
+			target_filter
+				constraints
+					composite_or
+						constraints
+							has_definition
+								unit_definition : vasari_civilian_research_lab_structure -> dlc3_herald_civilian_research_lab_structure
+		pillage_research_military_target_filter
+			target_filter
+				constraints
+					composite_or
+						constraints
+							has_definition
+								unit_definition : vasari_military_research_lab_structure -> dlc3_herald_military_research_lab_structure
+
+
+# Pranast Changes
+
+
+# Jiskun Changes
+
+
+# Eivonns Changes
+
+
+# Aluxian Changes
+
+
+# Ancient Changes
+
+
+# Artifact Changes

@@ -1,0 +1,1882 @@
+{
+    "version": 0,
+    "spatial":
+    {
+        "radius": 853.071167,
+        "box":
+        {
+            "center": [-0.00029, -0.05014, -0.039169],
+            "extents": [390.614258, 677.025513, 389.354492]
+        },
+        "collision_rank": 2
+    },
+    "physics":
+    {
+        "can_move_linear": true,
+        "max_linear_speed": 650.0,
+        "time_to_max_linear_speed": 8.125,
+        "arrival_tolerance_spatial_radius_scalar": 0.25,
+        "death_linear_speed_range": [0.75, 1.25],
+        "can_move_angular": true,
+        "max_angular_speed": 15.0,
+        "time_to_max_angular_speed": 15.0,
+        "max_bank_angle": 5.0,
+        "death_angular_speed_range": [2.0, 4.0],
+        "linear_acceleration_angle": 75.0,
+        "can_strafe_linear": true,
+        "strafe_max_linear_speed": 250.0,
+        "time_to_strafe_max_linear_speed": 20.0,
+        "strafe_max_linear_distance_spatial_radius_scalar": 3.0,
+        "strafe_start_angle": 0.0,
+        "strafe_stop_angle": 180.0,
+        "strafe_speed_start_angle": 10.0,
+        "strafe_max_start_turning_angle": 170.0
+    },
+    "hyperspace":
+    {
+        "speed": 215000.0,
+        "speed_between_stars": 752500.0,
+        "charge_time": 8.0,
+        "charge_time_variance": 1.0,
+        "min_charge_angle": 10.0,
+        "max_charge_angle": 45.0
+    },
+    "move":
+    {
+        "follow_distance": 2070.231445
+    },
+    "attack":
+    {
+        "attack_pattern":
+        {
+            "type": "stop_and_fire"
+        }
+    },
+    "ai":
+    {
+        "attack_target_type_groups": [
+            "heavy_capital",
+            "defense"
+        ],
+        "attack_target_type_groups_to_ignore": [
+            "torpedo_strikecraft_corvette"
+        ],
+        "attack_target_type_groups_matching_weapon": "dlc3_herald_super_capital_ship_beam",
+        "auto_follow_target_priority": 5.0,
+        "pursuit":
+        {
+            "min_distance_to_target": 5000.0
+        },
+        "attack_target_type_range_scalar": 1.5
+    },
+    "ai_attack_target":
+    {
+        "attack_priority": 50.0,
+        "is_always_a_threat": true,
+        "attack_target_type": "supercapital"
+    },
+    "user_interface":
+    {
+        "pip_type": "super_capital_ship",
+        "can_ever_be_selected": true,
+        "selection_priority": 450,
+        "selection_group_unit_type": "combat_ship",
+        "can_move": true,
+        "can_rotate": true,
+        "can_attack": true,
+        "can_show_distance_to_plane_line": true,
+        "bar_size": "large"
+    },
+    "weapons":
+    {
+        "weapons": [
+        {
+            "weapon": "dlc3_herald_super_capital_ship_beam",
+            "mesh_point": "child.dlc3_herald_type_1_heavy_titan_mount_0",
+            "weapon_position": [-290.09845, 556.430481, -207.151855],
+            "forward": [-0.470405, 0.476647, -0.742649],
+            "up": [-0.874418, -0.365068, 0.319561],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_beam",
+            "mesh_point": "child.dlc3_herald_type_1_heavy_titan_mount_1",
+            "weapon_position": [289.84729, 556.430481, -207.151917],
+            "forward": [0.457203, 0.321854, -0.829081],
+            "up": [0.864546, -0.379523, 0.329428],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_beam",
+            "mesh_point": "child.dlc3_herald_type_1_heavy_titan_mount_2",
+            "weapon_position": [213.76207, -158.152878, -184.209991],
+            "forward": [-0.054286, -0.001512, -0.998524],
+            "up": [0.93836, 0.341796, -0.051533],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_beam",
+            "mesh_point": "child.dlc3_herald_type_1_heavy_titan_mount_3",
+            "weapon_position": [-213.370316, -158.152954, -184.209946],
+            "forward": [0.042557, -0.033736, -0.998524],
+            "up": [-0.938528, 0.341335, -0.051532],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_beam",
+            "mesh_point": "child.dlc3_herald_type_1_heavy_titan_mount_4",
+            "weapon_position": [61.910725, 272.016968, -40.327515],
+            "forward": [-0.078264, -0.093775, -0.992513],
+            "up": [-0.242155, 0.967539, -0.07232],
+            "yaw_arc":
+            {
+                "min_angle": -50.0,
+                "max_angle": 50.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_beam",
+            "mesh_point": "child.dlc3_herald_type_1_heavy_titan_mount_5",
+            "weapon_position": [-65.345665, 273.873016, -40.327808],
+            "forward": [0.014942, -0.14339, -0.989554],
+            "up": [0.370005, 0.920204, -0.127754],
+            "yaw_arc":
+            {
+                "min_angle": -50.0,
+                "max_angle": 50.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_beam",
+            "mesh_point": "child.dlc3_herald_type_1_heavy_titan_mount_6",
+            "weapon_position": [163.436142, -106.160294, 337.797485],
+            "forward": [-0.038428, 0.128837, 0.990921],
+            "up": [0.985132, 0.171059, 0.015963],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_beam",
+            "mesh_point": "child.dlc3_herald_type_1_heavy_titan_mount_7",
+            "weapon_position": [-163.728577, -106.160362, 337.797791],
+            "forward": [-0.007954, -0.134212, 0.990921],
+            "up": [-0.984226, 0.176193, 0.015963],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_null_cannon",
+            "mesh_point": "child.dlc3_herald_type_4_heavy_titan_mount_1",
+            "weapon_position": [164.504181, 305.471832, -80.03167],
+            "forward": [-0.03158, -0.063959, 0.997453],
+            "up": [0.908619, -0.417622, 0.001989],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": -10.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_null_cannon",
+            "mesh_point": "child.dlc3_herald_type_4_heavy_titan_mount_2",
+            "weapon_position": [135.496368, 235.571625, -6.914495],
+            "forward": [-0.03103, -0.064227, 0.997453],
+            "up": [0.912169, -0.40981, 0.001989],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": -10.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_null_cannon",
+            "mesh_point": "child.dlc3_herald_type_4_heavy_titan_mount_3",
+            "weapon_position": [104.491753, 179.91449, -41.581421],
+            "forward": [-0.03103, -0.064227, 0.997453],
+            "up": [0.912169, -0.40981, 0.001989],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": -10.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_null_cannon",
+            "mesh_point": "child.dlc3_herald_type_4_heavy_titan_mount_8",
+            "weapon_position": [-164.400375, 305.471832, -80.031631],
+            "forward": [-0.032676, 0.060063, 0.99766],
+            "up": [-0.91757, -0.397528, -0.00612],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": -10.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_null_cannon",
+            "mesh_point": "child.dlc3_herald_type_4_heavy_titan_mount_4",
+            "weapon_position": [-135.169678, 235.571686, -6.914464],
+            "forward": [-0.026441, 0.066247, 0.997453],
+            "up": [-0.918077, -0.396397, 0.00199],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": -10.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_null_cannon",
+            "mesh_point": "child.dlc3_herald_type_4_heavy_titan_mount_5",
+            "weapon_position": [-104.357773, 179.914474, -41.581421],
+            "forward": [-0.024773, 0.066889, 0.997453],
+            "up": [-0.927726, -0.373257, 0.001989],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -70.0,
+                "max_angle": -10.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_0",
+            "weapon_position": [-175.484268, 469.389008, 4.845388],
+            "forward": [-0.299173, -0.835373, 0.461138],
+            "up": [-0.560836, 0.544929, 0.62331],
+            "yaw_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 90.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_1",
+            "weapon_position": [175.709259, 469.389069, 4.845354],
+            "forward": [0.204976, -0.778583, 0.593122],
+            "up": [0.512646, 0.601621, 0.612574],
+            "yaw_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 90.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 0.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_2",
+            "weapon_position": [31.257759, 595.438538, -142.066284],
+            "forward": [-0.19333, 0.291479, -0.936837],
+            "up": [0.979785, 0.107404, -0.168776],
+            "yaw_arc":
+            {
+                "min_angle": -120.0,
+                "max_angle": 90.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_3",
+            "weapon_position": [-30.862446, 595.438538, -142.066284],
+            "forward": [0.403754, 0.322615, -0.856097],
+            "up": [-0.910001, 0.238012, -0.339483],
+            "yaw_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 120.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_4",
+            "weapon_position": [-341.534943, 655.001404, -353.385651],
+            "forward": [-0.501966, 0.451889, -0.737446],
+            "up": [0.863627, 0.307904, -0.399178],
+            "yaw_arc":
+            {
+                "min_angle": -140.0,
+                "max_angle": 140.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_5",
+            "weapon_position": [341.554565, 655.001343, -353.385681],
+            "forward": [0.522821, 0.416754, -0.743623],
+            "up": [-0.85232, 0.27034, -0.447735],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_6",
+            "weapon_position": [0.447747, -137.195343, -88.539543],
+            "forward": [0.017838, -0.998468, 0.052372],
+            "up": [0.02673, -0.051886, -0.998295],
+            "yaw_arc":
+            {
+                "min_angle": -40.0,
+                "max_angle": 200.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_7",
+            "weapon_position": [163.526688, -23.03718, -110.455009],
+            "forward": [0.38433, -0.296042, -0.874442],
+            "up": [0.806779, 0.56814, 0.162247],
+            "yaw_arc":
+            {
+                "min_angle": -200.0,
+                "max_angle": 40.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_8",
+            "weapon_position": [-163.715103, -23.037178, -110.455025],
+            "forward": [-0.080873, -0.085793, -0.993025],
+            "up": [-0.870168, 0.491938, 0.028366],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_9",
+            "weapon_position": [-132.57637, 113.424469, 177.796661],
+            "forward": [0.028467, 0.190365, 0.981301],
+            "up": [-0.98568, 0.168577, -0.004109],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_10",
+            "weapon_position": [132.647812, 113.4245, 177.796692],
+            "forward": [-0.005703, 0.139198, 0.990248],
+            "up": [0.982369, 0.185831, -0.020464],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_11",
+            "weapon_position": [-0.028627, -282.751434, 68.547836],
+            "forward": [-0.017838, -0.950891, -0.309012],
+            "up": [-0.02673, -0.308497, 0.95085],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_12",
+            "weapon_position": [0.447897, -610.387512, -105.163994],
+            "forward": [-0.017836, 0.84794, -0.529792],
+            "up": [-0.02673, -0.530092, -0.847519],
+            "yaw_arc":
+            {
+                "min_angle": -60.0,
+                "max_angle": 200.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_13",
+            "weapon_position": [47.80946, -313.602661, -38.295712],
+            "forward": [0.123529, 0.022335, 0.99209],
+            "up": [0.990692, -0.060378, -0.121996],
+            "yaw_arc":
+            {
+                "min_angle": -200.0,
+                "max_angle": 60.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_14",
+            "weapon_position": [-47.938496, -313.602661, -38.2957],
+            "forward": [-0.121115, -0.033017, 0.992089],
+            "up": [-0.992185, -0.026197, -0.121998],
+            "yaw_arc":
+            {
+                "min_angle": -120.0,
+                "max_angle": 160.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_15",
+            "weapon_position": [-88.761002, 222.81076, 252.661865],
+            "forward": [0.476986, -0.182949, 0.859659],
+            "up": [-0.832526, 0.219503, 0.508645],
+            "yaw_arc":
+            {
+                "min_angle": -160.0,
+                "max_angle": 120.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": 5.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_16",
+            "weapon_position": [89.001808, 222.81076, 252.661865],
+            "forward": [-0.459097, -0.044596, 0.887266],
+            "up": [0.846109, 0.282482, 0.452],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": -20.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_point_defense_shock_cannon",
+            "mesh_point": "child.dlc3_herald_type_5_pd_large_mount_17",
+            "weapon_position": [-0.117806, 200.571014, -40.056702],
+            "forward": [0.017838, -0.998468, 0.052372],
+            "up": [0.02673, -0.051886, -0.998295],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -90.0,
+                "max_angle": -20.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_missile",
+            "required_unit_item": "dlc3_herald_super_capital_ship_unlock_missile_0",
+            "mesh_point": "weapon.1_right",
+            "weapon_position": [12.62767, 298.332916, 283.470917],
+            "non_turret_muzzle_positions": [
+                [23.761013, 256.814606, 294.291656],
+                [22.091297, 260.530853, 293.325989],
+                [13.939301, 281.871765, 287.74646],
+                [18.412939, 283.393219, 287.000549],
+                [14.702893, 287.158142, 285.999847],
+                [17.290598, 290.289917, 285.06778],
+                [16.503979, 295.028564, 284.16098],
+                [8.840703, 308.219147, 280.944794],
+                [12.698886, 312.796997, 279.59433],
+                [6.627479, 314.107117, 279.59433],
+                [10.687547, 319.220673, 278.214996],
+                [4.63117, 320.903046, 277.798096],
+                [22.091295, 264.571442, 293.325989],
+                [9.872135, 325.957947, 276.78891],
+                [4.230795, 328.333954, 275.90686],
+                [7.34578, 332.020233, 274.450287],
+                [4.170043, 337.718109, 273.895447],
+                [7.376373, 341.005463, 273.085236],
+                [3.502996, 345.607819, 271.702759],
+                [6.401998, 350.002991, 271.270355],
+                [15.470049, 265.693176, 291.370392],
+                [11.226423, 265.693176, 291.370392],
+                [11.792994, 270.697723, 290.423584],
+                [16.412899, 270.697723, 290.423584],
+                [19.518818, 272.848083, 289.107117],
+                [13.216967, 275.31723, 289.107117],
+                [18.12974, 278.488617, 287.74646]
+            ],
+            "forward": [-0.043331, 0.107609, 0.993249],
+            "up": [0.0, 0.994182, -0.10771],
+            "yaw_arc":
+            {
+                "min_angle": -45.0,
+                "max_angle": 45.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -45.0,
+                "max_angle": 45.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_missile",
+            "required_unit_item": "dlc3_herald_super_capital_ship_unlock_missile_0",
+            "mesh_point": "weapon.1_left",
+            "weapon_position": [-12.520607, 298.362915, 283.515015],
+            "non_turret_muzzle_positions": [
+                [-23.312782, 256.814606, 294.291748],
+                [-9.85997, 326.075317, 276.46701],
+                [-21.971424, 260.223877, 292.83432],
+                [-13.346037, 281.963623, 287.528229],
+                [-18.378714, 283.394836, 287.162445],
+                [-14.596716, 287.283142, 286.400818],
+                [-17.214884, 290.107452, 285.060303],
+                [-16.276098, 295.314972, 285.060303],
+                [-8.978438, 308.272034, 280.824341],
+                [-12.457707, 312.941925, 280.273071],
+                [-6.703828, 314.075195, 279.555206],
+                [-10.633794, 319.587982, 278.270447],
+                [-4.468142, 320.99292, 277.829834],
+                [-21.971424, 264.555847, 291.723083],
+                [-4.147648, 328.393463, 276.000641],
+                [-7.073244, 332.320496, 275.310883],
+                [-4.093727, 337.653473, 273.366699],
+                [-7.19215, 341.341553, 272.953979],
+                [-3.641298, 345.448151, 271.54248],
+                [-6.40093, 349.318542, 270.267975],
+                [-15.437858, 265.903351, 291.723083],
+                [-11.278912, 265.903351, 291.723083],
+                [-16.402435, 270.471466, 290.373199],
+                [-11.7637, 270.471466, 290.373199],
+                [-19.6099, 272.861633, 289.524048],
+                [-13.062068, 275.55368, 289.232635],
+                [-17.782585, 278.55365, 289.232666]
+            ],
+            "forward": [-0.043331, 0.107609, 0.993249],
+            "up": [0.0, 0.994182, -0.10771],
+            "yaw_arc":
+            {
+                "min_angle": -45.0,
+                "max_angle": 45.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -45.0,
+                "max_angle": 45.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_missile_large",
+            "required_unit_item": "dlc3_herald_super_capital_ship_unlock_missile_0",
+            "mesh_point": "weapon.0_right",
+            "weapon_position": [113.838463, 448.671967, 58.075672],
+            "non_turret_muzzle_positions": [
+                [106.965317, 423.633636, 98.803833],
+                [94.422195, 422.159332, 107.164543],
+                [108.731918, 449.980255, 55.589302],
+                [125.86158, 454.483185, 49.963211],
+                [107.740746, 455.847076, 45.793476],
+                [107.740746, 461.411987, 32.993362],
+                [125.227722, 460.091583, 39.741741],
+                [138.166153, 476.731506, 8.314392],
+                [155.513901, 480.053497, 3.941045],
+                [148.429398, 485.405396, -8.122485],
+                [102.281197, 429.433746, 93.058411],
+                [90.351799, 431.143768, 88.269379],
+                [114.275841, 432.90329, 83.100601],
+                [104.41404, 436.95459, 80.342751],
+                [91.104759, 438.996155, 76.364914],
+                [109.146553, 444.330872, 66.444405],
+                [93.416153, 445.463104, 63.624966],
+                [125.302238, 447.072693, 59.974129]
+            ],
+            "forward": [0.064095, 0.692824, 0.718252],
+            "up": [0.300646, 0.672888, -0.675895],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_missile_large",
+            "required_unit_item": "dlc3_herald_super_capital_ship_unlock_missile_0",
+            "mesh_point": "weapon.0_left",
+            "weapon_position": [-114.128593, 448.900208, 58.605156],
+            "non_turret_muzzle_positions": [
+                [-93.517471, 422.159393, 107.164551],
+                [-105.21019, 423.858307, 101.982521],
+                [-110.004082, 450.238007, 56.107307],
+                [-126.906738, 454.188599, 50.347298],
+                [-108.074722, 455.828125, 45.699776],
+                [-124.329468, 459.954163, 39.765419],
+                [-108.095253, 462.043976, 32.843246],
+                [-138.452286, 477.038788, 7.663808],
+                [-155.533295, 480.147736, 3.274998],
+                [-149.958572, 485.691589, -7.94121],
+                [-102.389488, 429.73819, 92.746994],
+                [-91.248383, 431.824493, 90.257019],
+                [-115.611794, 432.973145, 84.013756],
+                [-104.187813, 437.26593, 81.033356],
+                [-91.579041, 439.229065, 76.671532],
+                [-93.329643, 445.799896, 64.253349],
+                [-109.946899, 444.837616, 67.901245],
+                [-125.939423, 447.386719, 61.10799]
+            ],
+            "forward": [-0.136419, 0.808736, 0.572133],
+            "up": [-0.990633, -0.11486, -0.073846],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_missile_large",
+            "required_unit_item": "dlc3_herald_super_capital_ship_unlock_missile_0",
+            "mesh_point": "weapon.0_center",
+            "weapon_position": [-0.031352, 523.405029, 7.293878],
+            "non_turret_muzzle_positions": [
+                [12.87058, 485.517975, 64.634392],
+                [-13.783169, 485.517975, 64.634392],
+                [-8.275567, 521.456604, 10.517188],
+                [0.103043, 529.324097, -1.782891],
+                [10.065156, 538.600037, -15.692638],
+                [-9.829211, 538.600037, -15.692636],
+                [-0.5818, 545.997559, -27.55879],
+                [7.429428, 583.044678, -83.718788],
+                [-7.415831, 583.044678, -83.718788],
+                [-0.221882, 591.687561, -95.24646],
+                [7.145494, 491.332672, 55.795376],
+                [-7.893988, 491.332672, 55.795357],
+                [17.233578, 498.022705, 45.594532],
+                [-16.698767, 498.022705, 45.594532],
+                [7.687768, 503.323059, 37.83609],
+                [-8.302028, 503.323059, 37.836094],
+                [0.42117, 511.685394, 25.945663],
+                [9.481689, 521.456604, 10.517186]
+            ],
+            "forward": [0.0, 0.743383, 0.668866],
+            "up": [0.0, 0.668866, -0.743383],
+            "yaw_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -180.0,
+                "max_angle": 180.0
+            }
+        },
+        {
+            "weapon": "dlc3_herald_super_capital_ship_planet_bombing",
+            "mesh_point": "bomb",
+            "weapon_position": [0.090246, 65.88208, 324.732849],
+            "non_turret_muzzle_positions": [
+                [0.090246, 65.88208, 324.732849]
+            ],
+            "forward": [-0.0, 0.0, 1.0],
+            "up": [0.0, 1.0, -0.0],
+            "yaw_arc":
+            {
+                "min_angle": -10.0,
+                "max_angle": 10.0
+            },
+            "pitch_arc":
+            {
+                "min_angle": -10.0,
+                "max_angle": 10.0
+            }
+        }],
+        "max_range_weapon_index": 0
+    },
+    "formation":
+    {
+        "leader_priority": 3,
+        "offsets_per_formation_type":
+        {
+            "ships_and_structures":
+            {
+                "rank": 1,
+                "group": 2
+            }
+        }
+    },
+    "spawn_debris":
+    {
+        "spawn_debris_time": 6.5,
+        "generic_group_name": "trader",
+        "generic_counts":
+        {
+            "small_debris": [25, 30],
+            "large_debris": [25, 30]
+        },
+        "spawn_loot":
+        {
+            "loot_unit": "dlc3_ship_loot_herald",
+            "loot_name": "dlc3_herald_super_capital_ship_loot_name",
+            "loot_level": 1,
+            "experience_given": 600.0,
+            "exotics": [
+            {
+                "bundles": [
+                {
+                    "types": [
+                        "defense"
+                    ],
+                    "counts": [1, 2]
+                },
+                {
+                    "types": [
+                        "economic"
+                    ],
+                    "counts": [1, 2]
+                }],
+                "weight": 1.0
+            }],
+            "assets":
+            {
+                "credits": [500.0, 1500.0],
+                "metal": [175.0, 525.0],
+                "crystal": [125.0, 375.0]
+            }
+        }
+    },
+    "health":
+    {
+        "release_time_after_death": 60.0,
+        "can_collide_duration_after_death": 6.0,
+        "durability": 600.0,
+        "can_ever_be_resurrected": true,
+        "levels": [
+        {
+            "max_hull_points": 6000.0,
+            "hull_point_restore_rate": 6.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 0.75,
+            "max_armor_points": 5000.0,
+            "armor_point_restore_rate": 8.0,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 120.0,
+            "max_shield_points": 11000.0,
+            "shield_point_restore_rate": 10.0,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 60.0,
+                "restore_percentage": 0.25
+            },
+            "experience_given_on_death": 400.0
+        },
+        {
+            "max_hull_points": 6535.0,
+            "hull_point_restore_rate": 7.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 0.8,
+            "max_armor_points": 5225.0,
+            "armor_point_restore_rate": 9.2,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 125.0,
+            "max_shield_points": 11980.0,
+            "shield_point_restore_rate": 12.4,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 58.0,
+                "restore_percentage": 0.27
+            },
+            "experience_given_on_death": 480.0
+        },
+        {
+            "max_hull_points": 7070.0,
+            "hull_point_restore_rate": 8.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 0.85,
+            "max_armor_points": 5450.0,
+            "armor_point_restore_rate": 10.4,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 130.0,
+            "max_shield_points": 12960.0,
+            "shield_point_restore_rate": 14.8,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 56.0,
+                "restore_percentage": 0.29
+            },
+            "experience_given_on_death": 600.0
+        },
+        {
+            "max_hull_points": 7605.0,
+            "hull_point_restore_rate": 9.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 0.9,
+            "max_armor_points": 5675.0,
+            "armor_point_restore_rate": 11.6,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 135.0,
+            "max_shield_points": 13940.0,
+            "shield_point_restore_rate": 17.200001,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 54.0,
+                "restore_percentage": 0.32
+            },
+            "experience_given_on_death": 760.0
+        },
+        {
+            "max_hull_points": 8140.0,
+            "hull_point_restore_rate": 10.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 0.95,
+            "max_armor_points": 5900.0,
+            "armor_point_restore_rate": 12.8,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 140.0,
+            "max_shield_points": 14920.0,
+            "shield_point_restore_rate": 19.6,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 52.0,
+                "restore_percentage": 0.35
+            },
+            "experience_given_on_death": 960.0
+        },
+        {
+            "max_hull_points": 8670.0,
+            "hull_point_restore_rate": 11.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 1.0,
+            "max_armor_points": 6125.0,
+            "armor_point_restore_rate": 14.0,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 145.0,
+            "max_shield_points": 15895.0,
+            "shield_point_restore_rate": 22.0,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 50.0,
+                "restore_percentage": 0.38
+            },
+            "experience_given_on_death": 1200.0
+        },
+        {
+            "max_hull_points": 9205.0,
+            "hull_point_restore_rate": 12.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 1.05,
+            "max_armor_points": 6350.0,
+            "armor_point_restore_rate": 15.2,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 150.0,
+            "max_shield_points": 16875.0,
+            "shield_point_restore_rate": 24.4,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 48.0,
+                "restore_percentage": 0.41
+            },
+            "experience_given_on_death": 1480.0
+        },
+        {
+            "max_hull_points": 9740.0,
+            "hull_point_restore_rate": 13.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 1.1,
+            "max_armor_points": 6575.0,
+            "armor_point_restore_rate": 16.4,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 155.0,
+            "max_shield_points": 17855.0,
+            "shield_point_restore_rate": 26.799999,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 46.0,
+                "restore_percentage": 0.44
+            },
+            "experience_given_on_death": 1800.0
+        },
+        {
+            "max_hull_points": 10275.0,
+            "hull_point_restore_rate": 14.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 1.17,
+            "max_armor_points": 6800.0,
+            "armor_point_restore_rate": 17.6,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 160.0,
+            "max_shield_points": 18835.0,
+            "shield_point_restore_rate": 29.200001,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 43.0,
+                "restore_percentage": 0.47
+            },
+            "experience_given_on_death": 2160.0
+        },
+        {
+            "max_hull_points": 10810.0,
+            "hull_point_restore_rate": 15.0,
+            "hull_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "hull_crippled_percentage": 1.25,
+            "max_armor_points": 7025.0,
+            "armor_point_restore_rate": 18.799999,
+            "armor_point_restore_cooldown_duration_after_damage_taken": 60.0,
+            "armor_strength": 165.0,
+            "max_shield_points": 19815.0,
+            "shield_point_restore_rate": 31.6,
+            "shield_point_restore_cooldown_duration_after_damage_taken": 20.0,
+            "shield_burst_restore":
+            {
+                "cooldown_duration": 40.0,
+                "restore_percentage": 0.5
+            },
+            "experience_given_on_death": 2560.0
+        }]
+    },
+    "antimatter":
+    {
+        "max_antimatter": 0.0,
+        "antimatter_restore_rate": 0.0
+    },
+    "corruption":
+    {
+        "max_corruption": 10000.0,
+        "corruption_decay_rate": 50.0,
+        "corruption_decay_delay_duration_after_gain": 60.0,
+        "corruption_thresholds": [0.1, 0.5, 0.9],
+        "positive_corruption_buffs": [
+            "dlc3_herald_ship_corruption_benefit_extreme",
+            "dlc3_herald_ship_corruption_benefit_mild",
+            "dlc3_herald_ship_corruption_benefit_moderate"
+        ]
+    },
+    "levels":
+    {
+        "type": "experience",
+        "levels": [
+        {
+            "experience_to_next_level": 350.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 520.0,
+                    "antimatter_restore_rate": 1.2,
+                    "max_squadron_capacity": 5.0
+                },
+                "scalar_values":
+                {}
+            }
+        },
+        {
+            "experience_to_next_level": 875.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 550.0,
+                    "antimatter_restore_rate": 1.32,
+                    "max_squadron_capacity": 6.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.03,
+                    "cooldown_duration": -0.005
+                }
+            }
+        },
+        {
+            "experience_to_next_level": 1575.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 580.0,
+                    "antimatter_restore_rate": 1.44,
+                    "max_squadron_capacity": 6.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.06,
+                    "cooldown_duration": -0.01
+                }
+            }
+        },
+        {
+            "experience_to_next_level": 2625.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 610.0,
+                    "antimatter_restore_rate": 1.56,
+                    "max_squadron_capacity": 7.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.09,
+                    "cooldown_duration": -0.015
+                }
+            }
+        },
+        {
+            "experience_to_next_level": 4025.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 640.0,
+                    "antimatter_restore_rate": 1.68,
+                    "max_squadron_capacity": 7.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.12,
+                    "cooldown_duration": -0.02
+                }
+            }
+        },
+        {
+            "experience_to_next_level": 5775.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 670.0,
+                    "antimatter_restore_rate": 1.8,
+                    "max_squadron_capacity": 8.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.15,
+                    "cooldown_duration": -0.025
+                }
+            }
+        },
+        {
+            "experience_to_next_level": 7875.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 700.0,
+                    "antimatter_restore_rate": 1.92,
+                    "max_squadron_capacity": 8.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.18,
+                    "cooldown_duration": -0.03
+                }
+            }
+        },
+        {
+            "experience_to_next_level": 10500.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 730.0,
+                    "antimatter_restore_rate": 2.04,
+                    "max_squadron_capacity": 9.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.21,
+                    "cooldown_duration": -0.035
+                }
+            }
+        },
+        {
+            "experience_to_next_level": 13650.0,
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 760.0,
+                    "antimatter_restore_rate": 2.16,
+                    "max_squadron_capacity": 9.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.24,
+                    "cooldown_duration": -0.04
+                }
+            }
+        },
+        {
+            "unit_modifiers":
+            {
+                "additive_values":
+                {
+                    "max_antimatter": 790.0,
+                    "antimatter_restore_rate": 2.28,
+                    "max_squadron_capacity": 10.0
+                },
+                "scalar_values":
+                {}
+            },
+            "weapon_modifiers":
+            {
+                "additive_values":
+                {},
+                "scalar_values":
+                {
+                    "damage": 0.27,
+                    "cooldown_duration": -0.045
+                }
+            }
+        }]
+    },
+    "build":
+    {
+        "build_time": 300.0,
+        "price":
+        {
+            "credits": 6500.0,
+            "metal": 3000.0,
+            "crystal": 2750.0
+        },
+        "exotic_price": [
+        {
+            "exotic_type": "offense",
+            "count": 1
+        },
+        {
+            "exotic_type": "defense",
+            "count": 1
+        },
+        {
+            "exotic_type": "utility",
+            "count": 2
+        },
+        {
+            "exotic_type": "ultimate",
+            "count": 1
+        }],
+        "prerequisites": [
+            ["dlc3_herald_unlock_super_capital_ship"]
+        ],
+        "build_kind": "super_capital_ship",
+        "supply_cost": 150,
+        "build_point_offset": [0.0, 0.0, 400.715187],
+        "build_group_id": "super_capital_ship"
+    },
+    "carrier":
+    {
+        "base_max_squadron_capacity": 0,
+        "strikecraft_kinds": [
+            "interceptor",
+            "bomber"
+        ],
+        "launch_destination_formation": "titan_strikecraft",
+        "launch_destination_formation_offset":
+        {
+            "rank": 3,
+            "group": 2
+        },
+        "launch_points": [
+        {
+            "position": [0.09024, 19.094084, 250.277542],
+            "rotation": [1.0, -1e-06, 1e-06, -0.0, 0.707106, 0.707107, -1e-06, -0.707107,
+                0.707106
+            ]
+        }],
+        "land_points": [
+        {
+            "position": [0.090213, 232.669846, -18.940481],
+            "rotation": [1.0, -0.0, 0.0, 0.0, 1.0, -0.0, -0.0, 0.0, 1.0]
+        }]
+    },
+    "items":
+    {
+        "levels": [
+        {
+            "max_ship_component_count": 8
+        }]
+    },
+    "item_builds": [
+    {
+        "build_group": [
+            "dlc3_herald_infused_armor",
+            "dlc3_herald_infused_reactor",
+            "dlc3_herald_safeguard",
+            "dlc3_herald_stellar_shrouding_beam"
+        ],
+        "weight": 15.0
+    },
+    {
+        "build_group": [
+            "dlc3_herald_dissipation_field",
+            "dlc3_herald_energized_lattice",
+            "dlc3_herald_immolation_beam",
+            "dlc3_herald_stigmata_projector"
+        ],
+        "weight": 15.0
+    },
+    {
+        "build_group": [
+            "dlc3_herald_amalgam_grafter",
+            "dlc3_herald_metamorphic_structure",
+            "dlc3_herald_null_catalyst",
+            "dlc3_herald_retributive_capacitive_shield"
+        ],
+        "weight": 15.0
+    }],
+    "target_filter_unit_type": "super_capital_ship",
+    "tags": [
+        "super_capital_ship"
+    ],
+    "item_access_tags": [
+        "dlc3_herald_super_capital_ship"
+    ],
+    "is_loot_collector": true,
+    "abilities": [
+    {
+        "abilities": [
+            "dlc3_herald_super_entropic_beam",
+            "dlc3_herald_super_phasic_wave",
+            "dlc3_herald_super_continuity_field",
+            "dlc3_herald_super_mass_summoning"
+        ]
+    }],
+    "ship_roles": [
+        "attack_ship",
+        "bomb_planet"
+    ],
+    "cloak_ability": "dlc3_herald_super_capital_ship_back_cloak",
+    "skin_groups": [
+    {
+        "skins": [
+            "dlc3_herald_super_capital_ship"]
+    }],
+    "child_meshes": [
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_prong_0",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_prong_0",
+        "is_weapon_effects_destination": true,
+        "will_transition_positions": true,
+        "state_constraint": "in_phase_jump_or_charging",
+        "transition_time": 1.5,
+        "position_states": [
+        {
+            "state_name": "idle",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.984808, -0.173648, 0.0, 0.173648, 0.984808, 0.0,
+                0.0, 0.0, 1.0
+            ]
+        },
+        {
+            "state_name": "phase_space",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_prong_1",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_prong_1",
+        "is_weapon_effects_destination": true,
+        "will_transition_positions": true,
+        "state_constraint": "in_phase_jump_or_charging",
+        "transition_time": 1.5,
+        "position_states": [
+        {
+            "state_name": "idle",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.984808, 0.173648, 0.0, -0.173648, 0.984808, 0.0,
+                0.0, 0.0, 1.0
+            ]
+        },
+        {
+            "state_name": "phase_space",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_prong_2",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_prong_2",
+        "is_weapon_effects_destination": true,
+        "will_transition_positions": true,
+        "state_constraint": "in_phase_jump_or_charging",
+        "transition_time": 1.5,
+        "transition_delay": 0.3,
+        "position_states": [
+        {
+            "state_name": "idle",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.829038, 0.559193, 0.0, -0.559193, 0.829038, 0.0,
+                0.0, 0.0, 1.0
+            ]
+        },
+        {
+            "state_name": "phase_space",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_prong_3",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_prong_3",
+        "is_weapon_effects_destination": true,
+        "will_transition_positions": true,
+        "state_constraint": "in_phase_jump_or_charging",
+        "transition_time": 1.5,
+        "transition_delay": 0.3,
+        "position_states": [
+        {
+            "state_name": "idle",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.829038, -0.559193, 0.0, 0.559193, 0.829038, 0.0,
+                0.0, 0.0, 1.0
+            ]
+        },
+        {
+            "state_name": "phase_space",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_prong_4",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_prong_4",
+        "is_weapon_effects_destination": true,
+        "will_transition_positions": true,
+        "state_constraint": "in_phase_jump_or_charging",
+        "transition_time": 1.5,
+        "transition_delay": 0.6,
+        "position_states": [
+        {
+            "state_name": "idle",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.968381, -0.241922, 0.060925, 0.241445, 0.970296,
+                0.01519, -0.062791, 0.0, 0.998027
+            ]
+        },
+        {
+            "state_name": "phase_space",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.99889, 0.0, -0.047106, 0.0, 1.0, 0.0, 0.047106,
+                0.0, 0.99889
+            ]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_prong_5",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_prong_5",
+        "is_weapon_effects_destination": true,
+        "will_transition_positions": true,
+        "state_constraint": "in_phase_jump_or_charging",
+        "transition_time": 1.5,
+        "transition_delay": 0.6,
+        "position_states": [
+        {
+            "state_name": "idle",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.96166, 0.241922, 0.129167, -0.239769, 0.970296, 
+                -0.032205, -0.133121, 0.0, 0.9911
+            ]
+        },
+        {
+            "state_name": "phase_space",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.999229, 0.0, -0.03926, 0.0, 1.0, 0.0, 0.03926,
+                0.0, 0.999229
+            ]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_armor_0",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_armor_0",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_armor_0"
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak"
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_0",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_0",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak",
+        "will_transition_positions": true,
+        "transition_time": 1.5,
+        "position_states": [
+        {
+            "state_name": "is_cloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.818029, 0.151005, -0.555, -0.042871, 0.978245,
+                0.202973, 0.573577, -0.142244, 0.806707
+            ]
+        },
+        {
+            "state_name": "uncloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_1",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_1",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak",
+        "will_transition_positions": true,
+        "transition_time": 1.5,
+        "position_states": [
+        {
+            "state_name": "is_cloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.818029, -0.151005, 0.555, 0.042871, 0.978245,
+                0.202973, -0.573577, -0.142244, 0.806707
+            ]
+        },
+        {
+            "state_name": "uncloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_2",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_2",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak",
+        "will_transition_positions": true,
+        "transition_time": 1.5,
+        "transition_delay": 0.3,
+        "position_states": [
+        {
+            "state_name": "is_cloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.898794, 0.0, -0.438371, 0.0, 1.0, 0.0, 0.438371,
+                0.0, 0.898794
+            ]
+        },
+        {
+            "state_name": "uncloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_3",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_3",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak",
+        "will_transition_positions": true,
+        "transition_time": 1.5,
+        "transition_delay": 0.3,
+        "position_states": [
+        {
+            "state_name": "is_cloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.898794, 0.0, 0.438371, 0.0, 1.0, 0.0, -0.438371,
+                0.0, 0.898794
+            ]
+        },
+        {
+            "state_name": "uncloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_4",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_4",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak",
+        "will_transition_positions": true,
+        "transition_time": 1.5,
+        "transition_delay": 0.6,
+        "position_states": [
+        {
+            "state_name": "is_cloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.927043, -0.06941, -0.368476, 0.016182, 0.989207, 
+                -0.145626, 0.374607, 0.129039, 0.918161
+            ]
+        },
+        {
+            "state_name": "uncloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_5",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_5",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak",
+        "will_transition_positions": true,
+        "transition_time": 1.5,
+        "transition_delay": 0.6,
+        "position_states": [
+        {
+            "state_name": "is_cloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.927043, 0.06941, 0.368476, -0.016182, 0.989207, 
+                -0.145626, -0.374607, 0.129039, 0.918161
+            ]
+        },
+        {
+            "state_name": "uncloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_6",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_6",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak",
+        "will_transition_positions": true,
+        "transition_time": 1.5,
+        "transition_delay": 0.9,
+        "position_states": [
+        {
+            "state_name": "is_cloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.994181, -0.003639, -0.10766, -0.026034, 0.961686,
+                -0.272913, 0.104528, 0.274127, 0.955996
+            ]
+        },
+        {
+            "state_name": "uncloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_7",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_cloak_upgrade_prong_7",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_cloak",
+        "will_transition_positions": true,
+        "transition_time": 1.5,
+        "transition_delay": 0.9,
+        "position_states": [
+        {
+            "state_name": "is_cloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.994181, 0.053965, 0.093229, -0.026034, 0.960178, 
+                -0.278173, -0.104528, 0.274127, 0.955996
+            ]
+        },
+        {
+            "state_name": "uncloaked",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_shield_upgrade",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_shield_upgrade",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_tail_shield"
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_shield_upgrade_prong_0",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_shield_upgrade_prong_0",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_tail_shield",
+        "will_transition_positions": true,
+        "state_constraint": "in_phase_jump_or_charging",
+        "transition_time": 1.5,
+        "position_states": [
+        {
+            "state_name": "idle",
+            "position_offset": [6.290307, 0.0, 0.0],
+            "rotation_offset": [0.925913, -0.147375, -0.347801, 0.048525, 0.959528,
+                -0.277402, 0.374607, 0.239973, 0.895591
+            ]
+        },
+        {
+            "state_name": "phase_space",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_shield_upgrade_prong_1",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_shield_upgrade_prong_1",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_tail_shield",
+        "will_transition_positions": true,
+        "state_constraint": "in_phase_jump_or_charging",
+        "transition_time": 1.5,
+        "position_states": [
+        {
+            "state_name": "idle",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [0.925913, 0.04627, 0.374892, 0.048525, 0.969676, 
+                -0.239527, -0.374607, 0.239973, 0.895591
+            ]
+        },
+        {
+            "state_name": "phase_space",
+            "position_offset": [0.0, 0.0, 0.0],
+            "rotation_offset": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }]
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_engine_upgrade",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_engine_upgrade",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_tail_engine"
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_shield_stinger",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_shield_stinger",
+        "is_weapon_effects_destination": true,
+        "required_unit_item": "dlc3_herald_super_capital_ship_back_temporal_echoes"
+    },
+    {
+        "mesh_alias_name": "dlc3_herald_super_capital_ship_component_missile_upgrade",
+        "mesh_point": "child.dlc3_herald_super_capital_ship_component_missile_upgrade",
+        "is_weapon_effects_destination": true,
+        "hidden_by_unit_item": "dlc3_herald_super_capital_ship_unlock_missile_0"
+    }],
+    "action_effect_size": "large_unit",
+    "can_join_fleet": true,
+    "capture_points": 15
+}

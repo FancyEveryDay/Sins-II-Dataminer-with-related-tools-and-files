@@ -1,0 +1,208 @@
+{
+    "version": 0,
+    "make_dead_on_parent_buff_made_dead": true,
+    "trigger_current_spawner_ownership_changed_while_pending": true,
+    "make_dead_on_distance_to_parent_buff_exceeded":
+    {
+        "distance": "spread_corruption_radius_value",
+        "use_center_xz_distance": true
+    },
+    "restart_other_stacked_buffs_when_started": false,
+    "time_actions": [
+    {
+        "execution_interval_value": "spread_corruption_interval_value",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "constraint":
+                    {
+                        "constraint_type": "composite_or",
+                        "constraints": [
+                        {
+                            "constraint_type": "composite_not",
+                            "constraint":
+                            {
+                                "constraint_type": "players_have_alliance_relationship",
+                                "player_a":
+                                {
+                                    "player_type": "buff_owner_player"
+                                },
+                                "player_b":
+                                {
+                                    "player_type": "unit_owner",
+                                    "owned_unit":
+                                    {
+                                        "unit_type": "operand_destination"
+                                    }
+                                },
+                                "relationship_type": "ally"
+                            }
+                        },
+                        {
+                            "constraint_type": "player_has_race",
+                            "player":
+                            {
+                                "player_type": "unit_owner",
+                                "owned_unit":
+                                {
+                                    "unit_type": "operand_destination"
+                                }
+                            },
+                            "race": "dlc3_herald"
+                        }]
+                    },
+                    "operator_type": "add_corruption",
+                    "corruption_add_value": "spread_corruption_strength_value",
+                    "planet_corruption_strength_modifier_type": "planet_corruption_strength",
+                    "planet_corruption_strength_modifier_unit":
+                    {
+                        "unit_type": "previous_spawner"
+                    }
+                }]
+            },
+            {
+                "constraint":
+                {
+                    "constraint_type": "composite_and",
+                    "constraints": [
+                    {
+                        "constraint_type": "players_have_alliance_relationship",
+                        "player_a":
+                        {
+                            "player_type": "buff_owner_player"
+                        },
+                        "player_b":
+                        {
+                            "player_type": "unit_owner",
+                            "owned_unit":
+                            {
+                                "unit_type": "current_spawner"
+                            }
+                        },
+                        "relationship_type": "ally"
+                    },
+                    {
+                        "constraint_type": "composite_not",
+                        "constraint":
+                        {
+                            "constraint_type": "player_has_race",
+                            "player":
+                            {
+                                "player_type": "unit_owner",
+                                "owned_unit":
+                                {
+                                    "unit_type": "current_spawner"
+                                }
+                            },
+                            "race": "dlc3_herald"
+                        }
+                    }]
+                },
+                "action_type": "make_buff_dead"
+            }]
+        }
+    }],
+    "trigger_event_actions": [
+    {
+        "trigger_event_type": "on_current_spawner_player_ownership_changed",
+        "action_group":
+        {
+            "actions": [
+            {
+                "constraint":
+                {
+                    "constraint_type": "composite_and",
+                    "constraints": [
+                    {
+                        "constraint_type": "players_have_alliance_relationship",
+                        "player_a":
+                        {
+                            "player_type": "buff_owner_player"
+                        },
+                        "player_b":
+                        {
+                            "player_type": "unit_owner",
+                            "owned_unit":
+                            {
+                                "unit_type": "current_spawner"
+                            }
+                        },
+                        "relationship_type": "ally"
+                    },
+                    {
+                        "constraint_type": "composite_not",
+                        "constraint":
+                        {
+                            "constraint_type": "player_has_race",
+                            "player":
+                            {
+                                "player_type": "unit_owner",
+                                "owned_unit":
+                                {
+                                    "unit_type": "current_spawner"
+                                }
+                            },
+                            "race": "dlc3_herald"
+                        }
+                    }]
+                },
+                "action_type": "make_buff_dead"
+            }]
+        }
+    },
+    {
+        "trigger_event_type": "on_current_spawner_player_alliance_changed",
+        "action_group":
+        {
+            "actions": [
+            {
+                "constraint":
+                {
+                    "constraint_type": "composite_and",
+                    "constraints": [
+                    {
+                        "constraint_type": "players_have_alliance_relationship",
+                        "player_a":
+                        {
+                            "player_type": "buff_owner_player"
+                        },
+                        "player_b":
+                        {
+                            "player_type": "unit_owner",
+                            "owned_unit":
+                            {
+                                "unit_type": "current_spawner"
+                            }
+                        },
+                        "relationship_type": "ally"
+                    },
+                    {
+                        "constraint_type": "composite_not",
+                        "constraint":
+                        {
+                            "constraint_type": "player_has_race",
+                            "player":
+                            {
+                                "player_type": "unit_owner",
+                                "owned_unit":
+                                {
+                                    "unit_type": "current_spawner"
+                                }
+                            },
+                            "race": "dlc3_herald"
+                        }
+                    }]
+                },
+                "action_type": "make_buff_dead"
+            }]
+        }
+    }]
+}

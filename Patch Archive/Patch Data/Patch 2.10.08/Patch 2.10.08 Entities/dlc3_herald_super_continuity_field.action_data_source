@@ -1,0 +1,286 @@
+{
+    "version": 0,
+    "level_count": 5,
+    "per_buff_memory_declaration":
+    {
+        "float_variable_ids": [
+            "was_invulnerable",
+			"proc_chance"]
+    },
+    "target_filters": [
+    {
+        "target_filter_id": "continuity_field_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "corvette",
+                "cruiser",
+                "frigate"
+            ],
+            "ownerships": [
+                "self"
+            ],
+            "constraints": [
+            {
+                "constraint_type": "composite_not",
+                "constraint":
+                {
+                    "constraint_type": "is_structure_builder"
+                }
+            },
+            {
+                "constraint_type": "composite_not",
+                "constraint":
+                {
+                    "constraint_type": "has_buff",
+                    "buff": "dlc3_herald_super_continuity_field_passive_on_target_invulnerable"
+                }
+            }]
+        }
+    },
+    {
+        "target_filter_id": "continuity_field_active_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "capital_ship",
+                "corvette",
+                "cruiser",
+                "frigate",
+                "starbase",
+                "structure",
+                "super_capital_ship",
+                "titan"
+            ],
+            "ownerships": [
+                "self"
+            ],
+            "constraints": [
+            {
+                "constraint_type": "composite_not",
+                "constraint":
+                {
+                    "constraint_type": "is_structure_builder"
+                }
+            },
+            {
+                "constraint_type": "composite_not",
+                "constraint":
+                {
+                    "constraint_type": "has_buff",
+                    "buff": "dlc3_herald_super_continuity_field_passive_on_target_invulnerable"
+                }
+            }]
+        }
+    },
+    {
+        "target_filter_id": "continuity_field_active_auto_cast_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "capital_ship",
+                "corvette",
+                "cruiser",
+                "frigate",
+                "starbase",
+                "structure",
+                "super_capital_ship",
+                "titan"
+            ],
+            "ownerships": [
+                "self"
+            ],
+            "constraints": [
+            {
+                "constraint_type": "has_weapon"
+            },
+            {
+                "constraint_type": "composite_not",
+                "constraint":
+                {
+                    "constraint_type": "has_buff",
+                    "buff": "dlc3_herald_super_continuity_field_passive_on_target_invulnerable",
+                    "include_pending_buffs": true
+                }
+            },
+			{
+				"constraint_type": "has_corruption_at_or_above_threshold",
+				"threshold": 0.9
+            },
+            {
+                "constraint_type": "has_missing_shields",
+                "percentage_missing_threshold": 0.25
+            }]
+        }
+    },
+    {
+        "target_filter_id": "continuity_field_active_auto_cast_override_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "capital_ship",
+                "corvette",
+                "cruiser",
+                "frigate",
+                "starbase",
+                "structure",
+                "super_capital_ship",
+                "titan"
+            ],
+            "ownerships": [
+                "self"
+            ],
+            "constraints": [
+            {
+                "constraint_type": "has_weapon"
+            },
+            {
+                "constraint_type": "composite_not",
+                "constraint":
+                {
+                    "constraint_type": "has_buff",
+                    "buff": "dlc3_herald_super_continuity_field_passive_on_target_invulnerable",
+                    "include_pending_buffs": true
+                }
+            },
+			{
+				"constraint_type": "has_corruption_at_or_above_threshold",
+				"threshold": 0.9
+            },
+            {
+                "constraint_type": "has_missing_shields",
+                "percentage_missing_threshold": 0.25
+            }]
+        }
+    }],
+    "action_values": [
+    {
+        "action_value_id": "continuity_field_activation_corruption_gain_value",
+        "action_value":
+        {
+            "transform_type": "source_ability_antimatter_cost",
+            "values": [1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_antimatter_cost_value",
+        "action_value":
+        {
+            "values": [70.0, 80.0, 90.0, 100.0, 120.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_cooldown_time_value",
+        "action_value":
+        {
+            "values": [90.0, 90.0, 90.0, 90.0, 90.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_duration_value",
+        "action_value":
+        {
+            "values": [40.0, 50.0, 60.0, 70.0, 90.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_radius_value",
+        "action_value":
+        {
+            "values": [5000.0, 6500.0, 8000.0, 10000.0, 12500.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_auto_cast_radius_value",
+        "action_value":
+        {
+            "values": [4000.0, 5500.0, 7000.0, 9000.0, 11500.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_auto_cast_target_count_value",
+        "action_value":
+        {
+            "values": [10.0, 10.0, 10.0, 10.0, 10.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_invulnerable_duration_value",
+        "action_value":
+        {
+            "values": [20.0, 25.0, 30.0, 40.0, 60.0]
+        }
+    },
+	{
+        "action_value_id": "continuity_field_phase_echo_chance",
+        "action_value":
+        {
+            "values": [0.35, 0.4, 0.45, 0.5, 0.75]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_was_invulnerable_value",
+        "action_value":
+        {
+            "transform_type": "current_buff_memory_value",
+            "memory_float_variable_id": "was_invulnerable",
+            "values": [1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+    },
+	{
+        "action_value_id": "continuity_field_proc_chance_value",
+        "action_value":
+        {
+            "transform_type": "current_buff_memory_value",
+            "memory_float_variable_id": "proc_chance",
+            "values": [1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_spawn_range_value",
+        "action_value":
+        {
+            "values": [300.0, 300.0, 300.0, 300.0, 300.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_clone_count_value",
+        "action_value":
+        {
+            "values": [1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_corruption_overflow_value",
+        "action_value":
+        {
+            "values": [1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+    },
+    {
+        "action_value_id": "continuity_field_corruption_overflow_threshold_value",
+        "action_value":
+        {
+            "values": [1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+    }],
+    "buff_unit_modifiers": [
+    {
+        "buff_unit_modifier_id": "continuity_field_corruption_overflow_threshold_modifier",
+        "buff_unit_modifier":
+        {
+            "modifier_type": "corruption_overflow_threshold",
+            "value_behavior": "additive",
+            "value_id": "continuity_field_corruption_overflow_threshold_value"
+        }
+    },
+    {
+        "buff_unit_modifier_id": "continuity_field_corruption_overflow_modifier",
+        "buff_unit_modifier":
+        {
+            "modifier_type": "overflow_shield_points_per_corruption",
+            "value_behavior": "additive",
+            "value_id": "continuity_field_corruption_overflow_value"
+        }
+    }]
+}

@@ -1,0 +1,18 @@
+{
+    "version": 0,
+    "action_values": [
+    {
+        "action_value_id": "phase_lane_detection_phase_lane_distance",
+        "action_value":
+        {
+            "values": [2.0]
+        }
+    },
+    {
+        "action_value_id": "gravity_well_distance_value",
+        "action_value":
+        {
+            "values": [1.0]
+        }
+    }]
+}

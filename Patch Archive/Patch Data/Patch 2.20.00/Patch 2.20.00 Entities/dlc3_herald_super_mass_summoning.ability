@@ -1,0 +1,76 @@
+{
+    "version": 0,
+    "action_data_source": "dlc3_herald_super_mass_summoning",
+    "level_source": "internal_level",
+    "min_required_unit_levels": [5, 9],
+    "is_ultimate_ability": true,
+    "active_actions":
+    {
+        "cooldown_time": "mass_summoning_cooldown_time_value",
+        "antimatter_cost": "mass_summoning_antimatter_cost_value",
+        "actions":
+        {
+            "actions": [
+            {
+                "action_type": "use_position_operators_on_single_position",
+                "position":
+                {
+                    "position_type": "target_position"
+                },
+                "position_operators": [
+                {
+                    "operator_type": "create_buff_agent",
+                    "buff_on_agent": "dlc3_herald_super_mass_summoning_on_spawner"
+                }]
+            },
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "operator_type": "add_corruption",
+                    "corruption_add_value": "mass_summoning_activation_corruption_gain_value"
+                }]
+            }]
+        },
+        "targeting_type": "position_targeted",
+        "targeting_ui": "pick_gravity_well",
+        "position_target_gravity_well_must_be_fully_detected": true,
+        "between_gravity_well_range": "mass_summoning_range_value"
+    },
+    "gui":
+    {
+        "hud_icon": "dlc3_herald_super_mass_summoning_ability_hud_icon",
+        "tooltip_picture": "dlc3_herald_super_mass_summoning_ability_tooltip_picture",
+        "name": "dlc3_herald_super_mass_summoning_ability_name",
+        "description": "dlc3_herald_super_mass_summoning_ability_description",
+        "targeting":
+        {
+            "targeting_type": "between_gravity_well_range",
+            "values":
+            {
+                "range": "mass_summoning_range_value",
+                "radius": "mass_summoning_radius_value"
+            }
+        },
+        "tooltip_line_groups": [
+        {
+            "header_text": "dlc3_herald_super_mass_summoning_ability_header",
+            "lines": [
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.radius",
+                "value_id": "mass_summoning_radius_value"
+            },
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.charge_delay",
+                "value_id": "mass_summoning_charge_time_value",
+                "value_suffix": "seconds"
+            }]
+        }]
+    }
+}

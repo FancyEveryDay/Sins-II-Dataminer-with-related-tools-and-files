@@ -1,0 +1,49 @@
+{
+    "version": 0,
+    "target_filters": [
+    {
+        "target_filter_id": "inhibitor_purge_corruption_planet_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "planet"
+            ],
+            "ownerships": [
+                "friendly",
+                "none",
+                "enemy"]
+        }
+    }],
+    "action_values": [
+    {
+        "action_value_id": "inhibitor_purge_corruption_interval_value",
+        "action_value":
+        {
+            "values": [1.0]
+        }
+    },
+    {
+        "action_value_id": "inhibitor_purge_corruption_planet_remove_corruption_value",
+        "action_value":
+        {
+            "values": [0.005]
+        }
+    },
+    {
+        "action_value_id": "inhibitor_purge_corruption_ignore_shroud_limit_value",
+        "action_value":
+        {
+            "values": [1.0]
+        }
+    }],
+    "buff_planet_modifiers": [
+    {
+        "buff_planet_modifier_id": "inhibitor_purge_corruption_ignore_shroud_limit_modifier",
+        "buff_planet_modifier":
+        {
+            "modifier_type": "ignore_shroud_limit",
+            "value_behavior": "scalar",
+            "value_id": "inhibitor_purge_corruption_ignore_shroud_limit_value"
+        }
+    }]
+}

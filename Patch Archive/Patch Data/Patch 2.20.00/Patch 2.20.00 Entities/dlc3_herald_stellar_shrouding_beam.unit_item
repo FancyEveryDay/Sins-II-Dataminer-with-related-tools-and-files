@@ -1,0 +1,47 @@
+{
+    "version": 0,
+    "required_product": "dlc_Herald",
+    "item_type": "ship_component",
+    "hud_icon": "dlc3_herald_stellar_shrouding_beam_hud_icon",
+    "tooltip_picture": "dlc3_herald_stellar_shrouding_beam_tooltip_picture",
+    "name": "dlc3_herald_stellar_shrouding_beam_unit_item_name",
+    "description": "dlc3_herald_stellar_shrouding_beam_unit_item_description",
+    "build_time": 120.0,
+    "price":
+    {
+        "credits": 50000,
+        "metal": 40000,
+        "crystal": 40000
+    },
+    "exotic_price": [
+    {
+        "exotic_type": "offense",
+        "count": 5
+    },
+    {
+        "exotic_type": "defense",
+        "count": 5
+    },
+    {
+        "exotic_type": "utility",
+        "count": 5
+    },
+    {
+        "exotic_type": "economic",
+        "count": 5
+    },
+    {
+        "exotic_type": "ultimate",
+        "count": 10
+    }],
+    "required_unit_tags": [
+        "super_capital_ship"
+    ],
+    "max_count_on_unit": 1,
+    "build_prerequisites": [
+        ["dlc3_herald_unlock_faction_victory_item"]
+    ],
+    "build_group_id": "utility",
+    "ability": "dlc3_herald_stellar_shrouding_beam",
+    "is_factional_victory_item": true
+}

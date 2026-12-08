@@ -1,0 +1,60 @@
+{
+    "version": 0,
+    "spatial":
+    {
+        "radius": 37319.113281,
+        "line_of_sight_radius": 24879.410156,
+        "box":
+        {
+            "center": [-0.000976, 0.0, 0.000976],
+            "extents": [24879.40625, 24879.404297, 24879.40625]
+        },
+        "can_be_displaced_on_collision": false
+    },
+    "gravity_well_fixture":
+    {
+        "inner_move_distance": 13000.0,
+        "axis_rotation_speed": [0.2, 0.3],
+        "axis_tilt_angle": [0.0, 0.0]
+    },
+    "star":
+    {
+        "max_corruption": 10.0,
+        "shrouding_duration": 900.0,
+        "shroud_channel":
+        {
+            "sustain_timeout_duration": 3.0,
+            "decay_grace_duration": 300.0,
+            "decay_rate": 0.01
+        },
+        "dark_star":
+        {
+            "skin": "dark_star_0"
+        },
+        "rift_fixture": "dlc3_dark_star_rift_fixture",
+        "rift_stages": [
+        {
+            "shroud_progress": 0.5,
+            "max_jump_distance": 1
+        },
+        {
+            "shroud_progress": 0.8,
+            "max_jump_distance": 2
+        }]
+    },
+    "user_interface":
+    {
+        "can_ever_be_selected": true,
+        "selection_priority": 800,
+        "under_cursor_type": "sphere"
+    },
+    "items":
+    {},
+    "target_filter_unit_type": "star",
+    "skin_groups": [
+    {
+        "skins": [
+            "orange_star"]
+    }],
+    "action_effect_size": "small_unit"
+}

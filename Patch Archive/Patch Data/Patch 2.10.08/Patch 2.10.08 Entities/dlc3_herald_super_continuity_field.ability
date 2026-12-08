@@ -1,0 +1,122 @@
+{
+    "version": 0,
+    "action_data_source": "dlc3_herald_super_continuity_field",
+    "level_source": "internal_level",
+    "min_required_unit_levels": [0, 2, 4, 6, 8],
+    "passive_actions":
+    {
+        "persistant_buff": "dlc3_herald_super_continuity_field_passive_on_spawner"
+    },
+    "active_actions":
+    {
+        "cooldown_time": "continuity_field_cooldown_time_value",
+        "antimatter_cost": "continuity_field_antimatter_cost_value",
+        "actions":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators": [
+                {
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_super_continuity_field_active"
+                },
+                {
+                    "operator_type": "add_corruption",
+                    "corruption_add_value": "continuity_field_activation_corruption_gain_value"
+                }]
+            }]
+        },
+        "auto_cast":
+        {
+            "enabled_by_default_behavior": "always",
+            "caster_constraint":
+            {
+                "constraint_type": "composite_and",
+                "constraints": [
+                {
+                    "constraint_type": "unit_passes_unit_constraint",
+                    "unit":
+                    {
+                        "unit_type": "current_spawner"
+                    },
+                    "unit_constraint":
+                    {
+                        "constraint_type": "weapon_has_target"
+                    }
+                },
+                {
+                    "constraint_type": "has_valid_targets_in_radius",
+                    "radius_origin_unit":
+                    {
+                        "unit_type": "current_spawner"
+                    },
+                    "target_filter_id": "continuity_field_active_auto_cast_target_filter",
+                    "radius_value": "continuity_field_auto_cast_radius_value",
+                    "target_count_value": "continuity_field_auto_cast_target_count_value",
+                    "target_override_filter_id": "continuity_field_active_auto_cast_override_target_filter"
+                }]
+            }
+        }
+    },
+    "gui":
+    {
+        "hud_icon": "dlc3_herald_super_continuity_field_ability_hud_icon",
+        "tooltip_picture": "dlc3_herald_super_continuity_field_ability_tooltip_picture",
+        "name": "dlc3_herald_super_continuity_field_ability_name",
+        "description": "dlc3_herald_super_continuity_field_ability_description",
+        "targeting":
+        {
+            "targeting_type": "radius",
+            "values":
+            {
+                "radius": "continuity_field_radius_value"
+            }
+        },
+        "tooltip_line_groups": [
+        {
+            "header_text": "tooltip.aura_tooltip_lines_sub_header_label",
+            "lines": [
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.radius",
+                "value_id": "continuity_field_radius_value"
+            },
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.chance_to_phase_echo_on_death",
+                "value_id": "continuity_field_phase_echo_chance",
+                "value_float_format": "percentage"
+            },
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.phase_echo_duration",
+                "value_id": "continuity_field_invulnerable_duration_value",
+                "value_suffix": "seconds"
+            }]
+        },
+        {
+            "header_text": "tooltip.ability.on_activation",
+            "lines": [
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.radius",
+                "value_id": "continuity_field_radius_value"
+            },
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.duration",
+                "value_id": "continuity_field_duration_value",
+                "value_suffix": "seconds"
+            },
+            {
+                "rendering_type": "buff_unit_modifier",
+                "unit_modifier_id": "continuity_field_corruption_overflow_modifier"
+            }]
+        }]
+    }
+}

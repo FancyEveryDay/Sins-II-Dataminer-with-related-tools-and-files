@@ -360,6 +360,11 @@
     "Eidolon Anathema Oblivion Silo Design"
    ]
   ],
+  "Eidolon Phase Destablizer": [
+   [
+    "Eidolon Phase Destabilizer Design"
+   ]
+  ],
   "Eidolon Planetary Shield": [
    [
     "Eidolon Planetary Shield Design"
@@ -370,9 +375,19 @@
     "Eidolon Dimensional Shifter Design"
    ]
   ],
+  "Eidolon Stellar Shrouding Beam": [
+   [
+    "Eidolon Stellar Shrouding Beam Blueprint"
+   ]
+  ],
   "Eidolon Stigmata Projector": [
    [
     "Eidolon Stigmata Projector Design"
+   ]
+  ],
+  "Eidolon Scion Cloak Generator": [
+   [
+    "Eidolon Scion Cloak Generator Design"
    ]
   ],
   "Eidolon Thought Harvester": [
@@ -733,6 +748,11 @@
   "Vasari Exodus Xeno Embassy": [
    [
     "Vasari Exodus Xeno Embassy Blueprint"
+   ]
+  ],
+  "Vasari Pilot Cloning Bay": [
+   [
+    "Vasari Pilot Cloning Bay Blueprint"
    ]
   ],
   "Vasari Crystallizing Gas Refinery": [
@@ -1488,6 +1508,11 @@
     "Eidolon Iskazhar Epitaph Summoning"
    ]
   ],
+  "Eidolon Anrakhazh Scion": [
+   [
+    "Eidolon Anrakhazh Scion Summoning"
+   ]
+  ],
   "Eidolon Support Defense Platform": [
    [
     "Eidolon Support Defense Platform Design"
@@ -1763,9 +1788,14 @@
     "Advent Exotic Refinery Blueprint"
    ]
   ],
-  "Advent Greater Material Communion": [
+  "Advent Collective Distribution": [
    [
-    "Advent Material Communion"
+    "Advent Telepathic Coordination"
+   ]
+  ],
+  "Advent Material Communion": [
+   [
+    "Advent Collective Distribution"
    ]
   ],
   "Advent Improved Meteoroid Control": [
@@ -2543,6 +2573,26 @@
     "Vasari Symbols Of Authority"
    ]
   ],
+  "dlc3_advent Corruption Redirection": [
+   [
+    "dlc3_advent Shrouded Embrace"
+   ]
+  ],
+  "dlc3_advent Shrouded Attunement": [
+   [
+    "dlc3_advent Corruption Redirection"
+   ]
+  ],
+  "dlc3_advent Sacrificial Cleansing": [
+   [
+    "dlc3_advent Telepathic Isolation"
+   ]
+  ],
+  "dlc3_advent Incorruptible Unity": [
+   [
+    "dlc3_advent Sacrificial Cleansing"
+   ]
+  ],
   "Eidolon Distributed Purging": [
    [
     "Eidolon Communications Node Blueprint"
@@ -2618,6 +2668,11 @@
     "Eidolon Forced Generator Cycling"
    ]
   ],
+  "Eidolon Stellar Shrouding Beam Blueprint": [
+   [
+    "Eidolon Anrakhazh Scion Summoning"
+   ]
+  ],
   "Eidolon Phase Dart Platform Weapon Refit": [
    [
     "Eidolon Phase Dart Defense Platform Design"
@@ -2678,6 +2733,11 @@
     "Eidolon Iskazhar Epitaph Summoning"
    ]
   ],
+  "Eidolon Phase Destabilizer Design": [
+   [
+    "Eidolon Iskazhar Epitaph Summoning"
+   ]
+  ],
   "Eidolon Planetary Shield Design": [
    [
     "Eidolon Iskazhar Epitaph Summoning"
@@ -2686,6 +2746,11 @@
   "Eidolon Dimensional Shifter Design": [
    [
     "Eidolon Iskazhar Epitaph Summoning"
+   ]
+  ],
+  "Eidolon Scion Cloak Generator Design": [
+   [
+    "Eidolon Anrakhazh Scion Summoning"
    ]
   ],
   "Eidolon Support Defense Platform Hangar Refit": [
@@ -2998,6 +3063,16 @@
     "Eidolon Hardened Structures"
    ]
   ],
+  "Eidolon Hierarchy Stabilization": [
+   [
+    "Eidolon Anrakhazh Scion Summoning"
+   ]
+  ],
+  "Eidolon Entropic Enticement": [
+   [
+    "Eidolon Hierarchy Stabilization"
+   ]
+  ],
   "Eidolon Charged Quarnium": [
    [
     "Eidolon Quarnium Forging"
@@ -3026,6 +3101,26 @@
   "Eidolon Remote Interlinking": [
    [
     "Eidolon Phasic Guidance"
+   ]
+  ],
+  "dlc3_trader Phasic Telemetry Monitoring": [
+   [
+    "dlc3_trader Dark Zone Designation"
+   ]
+  ],
+  "dlc3_trader Phasic Catastrophe Mitigation": [
+   [
+    "dlc3_trader Phasic Telemetry Monitoring"
+   ]
+  ],
+  "dlc3_vasari Phasic Counter Resonance": [
+   [
+    "dlc3_vasari Phasic Energy Suppression"
+   ]
+  ],
+  "dlc3_vasari Inhibitor Adaptation": [
+   [
+    "dlc3_vasari Phasic Counter Resonance"
    ]
   ],
   "TEC Triple Fortress": [

@@ -1,0 +1,77 @@
+{
+    "version": 0,
+    "make_dead_on_parent_buff_made_dead": true,
+    "stacking_ownership_type": "for_all_players",
+    "restart_other_stacked_buffs_when_started": true,
+    "trigger_event_actions": [
+    {
+        "trigger_event_type": "on_buff_started",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_phase_lanes",
+                "gravity_well_origin_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "max_jump_distance_value": "phase_lane_detection_phase_lane_distance",
+                "operators": [
+                {
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_super_capital_ship_chin_detector_on_phase_lane"
+                }]
+            },
+            {
+                "action_type": "use_unit_operators_on_gravity_wells",
+                "gravity_well_origin_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "max_jump_distance_value": "gravity_well_distance_value",
+                "operators": [
+                {
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_super_capital_ship_chin_detector_on_gravity_well_target"
+                }]
+            }]
+        }
+    },
+    {
+        "trigger_event_type": "on_phase_lanes_changed",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "make_buff_dead",
+                "buff": "all_child_buffs"
+            },
+            {
+                "action_type": "use_unit_operators_on_phase_lanes",
+                "gravity_well_origin_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "max_jump_distance_value": "phase_lane_detection_phase_lane_distance",
+                "operators": [
+                {
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_super_capital_ship_chin_detector_on_phase_lane"
+                }]
+            },
+            {
+                "action_type": "use_unit_operators_on_gravity_wells",
+                "gravity_well_origin_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "max_jump_distance_value": "gravity_well_distance_value",
+                "operators": [
+                {
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_super_capital_ship_chin_detector_on_gravity_well_target"
+                }]
+            }]
+        }
+    }]
+}

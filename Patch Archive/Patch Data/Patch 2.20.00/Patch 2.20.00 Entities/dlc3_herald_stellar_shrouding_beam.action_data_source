@@ -1,0 +1,126 @@
+{
+    "version": 0,
+    "target_filters": [
+    {
+        "target_filter_id": "stellar_shrouding_beam_target_filter",
+        "target_filter":
+        {
+            "unit_types": [
+                "star"
+            ],
+            "ownerships": [
+                "enemy",
+                "friendly",
+                "none",
+                "self"
+            ],
+            "constraints": [
+            {
+                "constraint_type": "can_begin_star_shrouding"
+            }]
+        }
+    }],
+    "action_values": [
+    {
+        "action_value_id": "stellar_shrouding_beam_cooldown_time_value",
+        "action_value":
+        {
+            "values": [60.0]
+        }
+    },
+    {
+        "action_value_id": "stellar_shrouding_beam_range_value",
+        "action_value":
+        {
+            "values": [30000.0]
+        }
+    },
+    {
+        "action_value_id": "stellar_shrouding_beam_shroud_duration_display_value",
+        "action_value":
+        {
+            "values": [900.0]
+        }
+    },
+    {
+        "action_value_id": "stellar_shrouding_beam_charge_duration_value",
+        "action_value":
+        {
+            "values": [1.0]
+        }
+    },
+    {
+        "action_value_id": "stellar_shrouding_beam_beam_duration_value",
+        "action_value":
+        {
+            "values": [4.0]
+        }
+    },
+    {
+        "action_value_id": "stellar_shrouding_beam_sustain_interval_value",
+        "action_value":
+        {
+            "values": [1.0]
+        }
+    },
+    {
+        "action_value_id": "stellar_shrouding_beam_first_beam_segment_delay_value",
+        "action_value":
+        {
+            "values": [3.0]
+        }
+    },
+    {
+        "action_value_id": "stellar_shrouding_beam_segment_duration_value",
+        "action_value":
+        {
+            "values": [2.0]
+        }
+    }],
+    "effect_alias_bindings": [
+    {
+        "alias_name": "dlc3_herald_stellar_shrouding_beam_charge",
+        "alias_binding":
+        {
+            "particle_effect": "dlc3_herald_bombardment_muzzle_charge",
+            "sounds": [
+                "weapon_muzzle_phase_medium_wavecannon_charge",
+                "weapon_muzzle_phase_medium_wavecannon_charge_01"
+            ]
+        }
+    },
+    {
+        "alias_name": "dlc3_herald_stellar_shrouding_beam_muzzle",
+        "alias_binding":
+        {
+            "particle_effect": "dlc3_herald_bombardment_muzzle",
+            "sounds": [
+                "weapon_muzzle_phase_energy_planetbomb"]
+        }
+    },
+    {
+        "alias_name": "dlc3_herald_stellar_shrouding_beam_beam",
+        "alias_binding":
+        {
+            "beam": "dlc3_bombardment_beam",
+            "sounds": [
+                "weapon_loop_phase_energy_planetbomb"]
+        }
+    },
+    {
+        "alias_name": "dlc3_herald_stellar_shrouding_beam_segment",
+        "alias_binding":
+        {
+            "beam": "dlc3_herald_stellar_shrouding_channel_beam"
+        }
+    },
+    {
+        "alias_name": "dlc3_herald_stellar_shrouding_beam_hit_hull",
+        "alias_binding":
+        {
+            "particle_effect": "dlc3_herald_bombardment_impact",
+            "sounds": [
+                "weapon_impact_phase_energy_planetbomb_hithull"]
+        }
+    }]
+}

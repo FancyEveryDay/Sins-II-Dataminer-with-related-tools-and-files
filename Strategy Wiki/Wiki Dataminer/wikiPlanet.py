@@ -1,6 +1,6 @@
 import glob, json
 from pathlib import Path
-from wikiUtilities import LOCALIZED_TEXT, SINS_DIRECTORY, PLANET_UNIFORMS, WIKIFILES_DIR
+from wikiUtilities import LOCALIZED_TEXT, SINS_DIRECTORY, PLANET_UNIFORMS, WIKIFILES_DIR, formatModifier
 
 SPECIAL_DEV_TRACK_DICT = {"max_military_structure_slots" : "Military Orbit Slots",
                           "max_civilian_structure_slots" : "Civilian Orbit Slots",
@@ -14,34 +14,12 @@ SPECIAL_DEV_TRACK_DICT = {"max_military_structure_slots" : "Military Orbit Slots
                           "civilian_research_points_per_population": "Civilian Research Points per 100 Population",
                           "military_research_rate_scalar": "Military Research Rate",
                           "military_research_rate_per_population_scalar": "Military Research Rate per 100 Population",
-                          "military_research_points_per_population": "Military Research Poins per 100 Population",
-                            }   
+                          "military_research_points_per_population": "Military Research Points per 100 Population",
+                          "max_corruption_structure_count" : "Corruption Structure Cap",
+                            }
 
 def main():
     wiki_planet = {}
-
-    # Get base dev track levels
-
-    with open(SINS_DIRECTORY / 'entities' / 'advent_rebel.player', 'r') as file:
-        examplePlayer = json.load(file)
-
-
-    planetBaseDevLevels = {}
-    for planet in (examplePlayer['planet_types']):
-        #print(f"{planet["planet_type"]}")
-        
-        planetBaseDevLevels[planet["planet_type"]] = {"planet_item_capacity" : planet["tracks"]["logistics"][0].get("max_planet_component_slots")}
-        
-        for track, levels in planet["tracks"].items():
-            count = -1
-            for i in levels:
-                # try:
-                #     prereq = i["prerequisites"]
-                # except : prereq = False
-                # if prereq == False:
-                count += 1
-
-            planetBaseDevLevels[planet["planet_type"]][track] = count
 
     # Create PlayerDict
 
@@ -105,7 +83,7 @@ def main():
 
 
         # Add development track summaries
-        planet['base_dev_tracks'] = planetBaseDevLevels[planet['name']]
+        planet['base_dev_tracks'] = {} #planetBaseDevLevels[planet['name']]
 
 
         # Simplify survey field
@@ -131,31 +109,6 @@ def main():
         planet['asteroids'] = planetUnit[name]['asteroids']
         planet['stripped_to_the_core_resources'] = planetUnit[name]['stripped_to_the_core_resources']
 
-
-        # Add planet quality
-        numSum = 0
-        for _, num in planet['base_dev_tracks'].items():
-            if _ == 'focus':
-                if num > 0 and num//3 < 1:
-                    numSum += 1
-                else:
-                    numSum += num//3
-            else:
-                numSum += num
-
-        numSum += round(planet['population']['population_maximum']/100)
-
-        if numSum < 20:
-            quality = 'Poor'
-        elif numSum < 26:
-            quality = 'Fair'
-        elif numSum < 31:
-            quality = 'Rich'
-        else:
-            quality = 'Super Rich'        
-        planet['quality'] = f"{quality} ({int(round(numSum, 0 ))} Quality Points)"
-
-
         # Add full dev tracks
         popList = []
         planet['tracks'] = {}
@@ -177,6 +130,8 @@ def main():
                             planetTracks.pop('planet_type')
                             planetTracks.pop('maintenance_cost_rates')
                             planetTracks.pop('can_ever_be_colonized')
+
+                            planet['base_dev_tracks']["planet_item_capacity"] = planetTracks["tracks"]["logistics"][0].get("max_planet_component_slots")
                             
                             # Reduce unnecessary data depth
                             for track, trackList in planetTracks['tracks'].items():
@@ -189,15 +144,36 @@ def main():
                                         ingameText = SPECIAL_DEV_TRACK_DICT.get(resource, resource)
                                         ingameText = LOCALIZED_TEXT.get('tooltip.upgrade_planet_track.' + ingameText + '_label', ingameText)
 
-                                        if "per 100" in ingameText.lower():
+                                        # ingameText = get_planet_track_name(resource)
+
+                                        if ingameText is not None and "100" in ingameText.lower():
                                             value = round(value*100, 3)
                                         
                                         # Removing a specific unwanted value
-                                        if ingameText == "Planet Item Slots":
+                                        if ingameText in ("Planet Item Slots", "Corruption Structure Cap"):
                                             continue
-                                        
+
+                                        if resource == "planet_modifiers":
+                                            for modifier in value:
+                                                ingameText = LOCALIZED_TEXT.get('planet_modifier.' + modifier['modifier_type'], modifier['modifier_type'])
+                                                v = modifier.get('value', None)
+                                                if ingameText == "Maximum Planet Corruption":
+                                                    newLevel[ingameText] = "+" + str(int(v*100))
+                                                else:
+                                                    v = int(v) if v % 1 == 0 else v
+                                                    newLevel[ingameText] = ("+" if v > 0 else "") + (str(v) if modifier["value_behavior"] == "additive" else f"{v*100}%")
+
+                                            continue
+
+                                        value = int(value) if isinstance(value, float) and value % 1 == 0 else value
                                         newLevel[ingameText] = value
                                     trackList[level_i] = dict(sorted(newLevel.items()))
+
+                                    # Build summary along with main tracks
+                                    if planet['base_dev_tracks'].get(track, False):
+                                        planet['base_dev_tracks'][track] = level_i if level_i > planet['base_dev_tracks'][track] else planet['base_dev_tracks'][track]
+                                    else:
+                                        planet['base_dev_tracks'][track] = level_i
 
                                 planetTracks[track] = trackList
 
@@ -205,9 +181,38 @@ def main():
                             planetTracks.pop('tracks')
 
                             planet['tracks'][raceName] = planetTracks
+
                 except KeyError:
                     print(f'Failed to Parse <{name}> track data for <{fileName}>')
-        
+
+
+        # Add planet quality
+        numSum = 0
+        for track, num in planet['base_dev_tracks'].items():
+            if track == 'focus':
+                if num > 0 and num//4 < 1:
+                    numSum += 1
+                else:
+                    numSum += num//4
+            elif track in ['population', 'industry', 'culture', 'corruption']:
+                if num > 0 and num//4 < 1:
+                    numSum += 1
+                else:
+                    numSum += num//4
+            else:
+                numSum += num
+
+        numSum += round(planet['population']['population_maximum']/100)
+
+        if numSum < 20:
+            quality = 'Poor'
+        elif numSum < 30:
+            quality = 'Fair'
+        elif numSum < 40:
+            quality = 'Rich'
+        else:
+            quality = 'Super Rich'        
+        planet['quality'] = f"{quality} ({int(round(numSum, 0 ))} Quality Points)"
 
         # Cleanup - Removes non-conforming player files from the dict on first iteration.
         for pop in popList:

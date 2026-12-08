@@ -13,7 +13,8 @@ def getUniqueLists(subject : str, wiki_player : dict, playerDict : dict, itemDic
 
     for faction, itemList in playerDict.items():
         race = itemList['race']
-        raceIsDLC = itemList.get('name').find("dlc_") > 0
+        raceIsDLC = itemList.get('name').find("dlc") > 0
+        raceIsEidolon = itemList.get('name').find("herald") > 0 # This is a hacky way to check for Eidolon, but it works for now. Will definately break if eidolon gets factions.
         uniquePlanetItemList = itemList['unique_' + subject] = []
         print(f"Finding unique {subject} for {faction}")
         unique_count = 0
@@ -24,8 +25,8 @@ def getUniqueLists(subject : str, wiki_player : dict, playerDict : dict, itemDic
             item_is_copy = False
 
             for f, i in playerDict.items():
-                race2IsDLC = (itemList.get('name').find("dlc_") < 0 and i.get('name').find("dlc_") > -1)
-                if race != i.get('race') or (f == faction) or (race2IsDLC):
+                race2IsDLC = (itemList.get('name').find("dlc") < 0 and i.get('name').find("dlc_") > -1)
+                if (race != i.get('race') or (f == faction) or (race2IsDLC)) and not raceIsEidolon:
                     continue
 
                 for j in i.get( subject, [] ):
@@ -34,7 +35,7 @@ def getUniqueLists(subject : str, wiki_player : dict, playerDict : dict, itemDic
                         break
                         
                 # If the item is a copy, add it to the general subject dict of the race.
-                if item_is_copy == True and not raceIsDLC:
+                if (item_is_copy == True and not raceIsDLC) or raceIsEidolon:
                     general_count += 1
                     try: 
                         string = f'{race} {LOCALIZED_TEXT[itemDict[item]]}'
@@ -48,7 +49,7 @@ def getUniqueLists(subject : str, wiki_player : dict, playerDict : dict, itemDic
                     break
             
             # If item is not a copy, add it to the unique_subject dict of the faction.
-            if item_is_copy == False:
+            if item_is_copy == False and not raceIsEidolon:
                 unique_count += 1
                 try: 
                     string = f'{race} {LOCALIZED_TEXT[itemDict[item]]}'

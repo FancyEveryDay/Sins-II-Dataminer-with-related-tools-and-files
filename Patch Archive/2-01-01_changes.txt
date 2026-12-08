@@ -1,0 +1,762 @@
+________________________________________
+    Entity Changes for Patch 2-01-01    
+________________________________________
+
+
+
+# Advent Changes
+
+## Ability Changes
+
+**Clairvoyance**
+	gui
+		tooltip_line_groups
+			advent_unity_clairvoyance_detection_header
+				lines
+					[NEW] buff_unit_modifier : {'rendering_type': 'buff_unit_modifier', 'unit_modifier_id': 'clairvoyance_detection_quality_modifier'}
+
+**Cleanse**
+	active_actions
+		actions
+			actions
+				use_unit_operators_on_units_in_radius_of_unit
+					operators
+						[NEW] remove_corruption : {'operator_type': 'remove_corruption', 'corruption_remove_value': 'cleanse_corruption_remove_value'}
+
+## Action_data_source Changes
+
+**Clairvoyance**
+	action_values
+		[NEW] clairvoyance_detection_quality_value : {'action_value_id': 'clairvoyance_detection_quality_value', 'action_value': {'values': [2.0, 3.0, 4.0]}}
+	[NEW] buff_unit_modifiers : [{'buff_unit_modifier_id': 'clairvoyance_detection_quality_modifier', 'buff_unit_modifier': {'modifier_type': 'detection_quality', 'value_behavior': 'additive', 'value_id': 'clairvoyance_detection_quality_value'}}]
+
+**Cleanse**
+	action_values
+		[NEW] cleanse_corruption_remove_value : {'action_value_id': 'cleanse_corruption_remove_value', 'action_value': {'transform_type': 'per_current_corruption', 'transform_unit': {'unit_type': 'current_spawner'}, 'values': [1.0, 1.0, 1.0]}}
+
+## Buff Changes
+
+**[NEW] advent_unity_clairvoyance_on_agent**
+	make_dead_on_parent_buff_made_dead
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	unit_modifiers
+			buff_unit_modifier_id : clairvoyance_detection_quality_modifier
+
+**advent_unity_clairvoyance_on_fixture**
+	trigger_event_actions
+		on_buff_started
+			action_group
+				actions
+					[NEW] use_position_operators_on_single_position : {'action_type': 'use_position_operators_on_single_position', 'position': {'position_type': 'unit_position', 'unit': {'unit_type': 'current_spawner'}}, 'position_operators': [{'operator_type': 'create_buff_agent', 'buff_on_agent': 'advent_unity_clairvoyance_on_agent'}]}
+
+## Unit Changes
+
+**Phase Jump Inhibitor**
+	abilities
+		abilities
+			[NEW] trader_phase_jump_inhibitor_purge_corruption
+
+**Vespa Corvette**
+	weapons
+		weapons
+			advent_antiarmor_corvette_plasma
+				medium_plasma
+					damage : 40.0 -> 30.0
+					dps : 5.0 -> 3.75
+	health
+		levels
+			max_hull_points : 450.0 -> 400.0
+			max_shield_points : 400.0 -> 350.0
+
+## Research_subject Changes
+
+**[NEW] advent_focus_conversion_2**
+	domain : civilian
+	tier : 4
+	field : civilian_material
+	field_coord
+		9
+		10
+	research_time : 600.0
+	price
+		credits : 1450.0
+		metal : 625.0
+		crystal : 1250.0
+	exotic_price
+			exotic_type : ultimate
+			count : 1
+	prerequisites
+			advent_focus_conversion_1
+	empire_modifiers
+			value_behavior : additive
+			modifier_type : unity_mana_to_metal_conversion_rate
+			value : 1.0
+			value_behavior : additive
+			modifier_type : unity_mana_to_crystal_conversion_rate
+			value : 1.0
+	name : Material Communion
+	name_uppercase : MATERIAL COMMUNION
+	description : Through advanced psionic energy conversion and material adaptation, the Unity can transform almost any substance into valuable resources when a shortage occurs.
+	hud_icon : advent_focus_conversion_2_research_subject_hud_icon
+	tooltip_picture : advent_focus_conversion_2_research_subject_tooltip_picture
+
+**advent_focus_conversion_0**
+	tier : 1 -> 0
+	field_coord
+		0 : 2 -> 0
+	research_time : 120.0 -> 60.0
+	price
+		credits : 500.0 -> 250.0
+		metal : 125.0 -> 25.0
+		crystal : 300.0 -> 75.0
+	empire_modifiers
+		additive
+			modifier_type : unity_mana_use_base_asset_conversion_rates -> unity_mana_to_credits_conversion_rate
+			value : 0.1 -> 2.0
+
+**advent_focus_conversion_1**
+	tier : 2 -> 1
+	field_coord
+		0 : 4 -> 3
+	research_time : 225.0 -> 150.0
+	price
+		credits : 800.0 -> 550.0
+		metal : 250.0 -> 150.0
+		crystal : 600.0 -> 350.0
+	[NEW] exotic_price : [{'exotic_type': 'economic', 'count': 1}]
+	empire_modifiers
+		additive
+			modifier_type : unity_mana_use_improved_asset_conversion_rates -> unity_mana_to_credits_conversion_rate
+			value : 0.15 -> 3.0
+
+**advent_unlock_antiarmor_corvette**
+	tier : 0 -> 1
+	field_coord
+		0 : 1 -> 2
+		1 : 3 -> 2
+	research_time : 75.0 -> 120.0
+	price
+		credits : 300.0 -> 500.0
+		metal : 50.0 -> 125.0
+		crystal : 100.0 -> 300.0
+
+## Player Changes
+
+**advent_loyalist**
+	research
+		research_subjects
+			[REMOVED] dlc3_advent_loyalist_shroud_mitigation
+			[NEW] advent_focus_conversion_2
+			[NEW] dlc3_advent_loyalist_shroud_reduction_0
+			[NEW] dlc3_advent_loyalist_shroud_reduction_1
+			[NEW] dlc3_advent_loyalist_shroud_reduction_2
+	unity
+		[REMOVED] base_mana_to_asset_conversion_rates : {'credits': 10.0, 'metal': 10.0, 'crystal': 10.0}
+		[REMOVED] improved_mana_to_asset_conversion_rates : {'credits': 20.0, 'metal': 20.0, 'crystal': 20.0}
+
+**advent_rebel**
+	research
+		research_subjects
+			[REMOVED] dlc3_advent_rebel_shroud_removal
+			[NEW] advent_focus_conversion_2
+			[NEW] dlc3_advent_rebel_shroud_reduction_0
+			[NEW] dlc3_advent_rebel_shroud_reduction_1
+			[NEW] dlc3_advent_rebel_shroud_reduction_2
+	unity
+		[REMOVED] base_mana_to_asset_conversion_rates : {'credits': 10.0, 'metal': 10.0, 'crystal': 10.0}
+		[REMOVED] improved_mana_to_asset_conversion_rates : {'credits': 20.0, 'metal': 20.0, 'crystal': 20.0}
+
+
+# TEC Changes
+
+## Ability Changes
+
+**Phase Jump Disruption**
+	gui
+		[NEW] tooltip_picture : trader_phase_jump_inhibitor_jump_disruption_ability_tooltip_picture
+
+**[NEW] Phasic Energy Regulation**
+	action_data_source : trader_phase_jump_inhibitor_purge_corruption
+	passive_actions
+		persistant_buff : trader_phase_jump_inhibitor_purge_corruption_on_spawner
+	gui
+		hud_icon : trader_phase_jump_inhibitor_purge_corruption_ability_hud_icon
+		tooltip_picture : trader_phase_jump_inhibitor_purge_corruption_ability_tooltip_picture
+		name : Phasic Energy Regulation
+		description : Unknown mechanisms appear to regulate phase energy flows, slowly bleeding away anomalous energy.
+		tooltip_line_groups
+				lines
+						rendering_type : single_value
+						label_text : {color:corruption}Corruption{color:/} Purged:
+						value_id : inhibitor_purge_corruption_planet_remove_corruption_value
+						value_suffix : per_second
+						value_float_format : three_decimal_place_with_sign
+						value_color : positive
+						rendering_type : single_value
+						label_text : Shroud Restriction Reduction
+						value_id : inhibitor_purge_corruption_ignore_shroud_limit_value
+						value_color : positive
+
+## Action_data_source Changes
+
+**[NEW] Phasic Energy Regulation**
+	target_filters
+			target_filter_id : inhibitor_purge_corruption_planet_target_filter
+			target_filter
+				unit_types
+					planet
+				ownerships
+					friendly
+					none
+					enemy
+	action_values
+			action_value_id : inhibitor_purge_corruption_interval_value
+			action_value
+				values
+					1.0
+			action_value_id : inhibitor_purge_corruption_planet_remove_corruption_value
+			action_value
+				values
+					0.005
+			action_value_id : inhibitor_purge_corruption_ignore_shroud_limit_value
+			action_value
+				values
+					1.0
+	buff_planet_modifiers
+			buff_planet_modifier_id : inhibitor_purge_corruption_ignore_shroud_limit_modifier
+			buff_planet_modifier
+				modifier_type : ignore_shroud_limit
+				value_behavior : scalar
+				value_id : inhibitor_purge_corruption_ignore_shroud_limit_value
+
+## Buff Changes
+
+**Ablative Armor**
+	trigger_event_actions
+		on_try_prevent_damage
+			action_group
+				constraint
+					constraints
+						weapon_has_weapon_tag
+							[NEW] weapon : trigger_event_weapon
+							[REMOVED] weapon : trigger_event_weapon
+
+**Reactive Plating**
+	trigger_event_actions
+		on_try_prevent_damage
+			action_group
+				constraint
+					constraints
+						weapon_has_weapon_tag
+							[NEW] weapon : trigger_event_weapon
+							[REMOVED] weapon : trigger_event_weapon
+
+**[NEW] trader_phase_jump_inhibitor_purge_corruption_on_spawner**
+	make_dead_on_current_spawner_made_dead
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	time_actions
+			execution_interval_value : fixed_one
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+							redirection : current_gravity_well_primary_fixture
+						operators
+								constraint
+									constraint_type : unit_passes_target_filter
+									unit
+										unit_type : operand_destination
+									target_filter_id : inhibitor_purge_corruption_planet_target_filter
+								operator_type : apply_buff
+								buff : trader_phase_jump_inhibitor_purge_corruption_on_target
+
+**[NEW] trader_phase_jump_inhibitor_purge_corruption_on_target**
+	make_dead_on_parent_buff_made_dead
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : per_source_ability
+	restart_other_stacked_buffs_when_started
+	time_actions
+			execution_interval_value : inhibitor_purge_corruption_interval_value
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : remove_corruption
+								corruption_remove_value : inhibitor_purge_corruption_planet_remove_corruption_value
+	planet_modifiers
+			buff_planet_modifier_id : inhibitor_purge_corruption_ignore_shroud_limit_modifier
+
+## Unit Changes
+
+**Phase Jump Inhibitor**
+	abilities
+		abilities
+			[NEW] trader_phase_jump_inhibitor_purge_corruption
+
+## Player Changes
+
+**trader_loyalist**
+	research
+		research_subjects
+			[REMOVED] dlc3_trader_shroud_mitigation
+			[NEW] dlc3_trader_shroud_reduction_0
+			[NEW] dlc3_trader_shroud_reduction_1
+			[NEW] dlc3_trader_shroud_reduction_2
+
+**trader_rebel**
+	research
+		research_subjects
+			[REMOVED] dlc3_trader_shroud_mitigation
+			[NEW] dlc3_trader_shroud_reduction_0
+			[NEW] dlc3_trader_shroud_reduction_1
+			[NEW] dlc3_trader_shroud_reduction_2
+
+
+# Vasari Changes
+
+## Unit Changes
+
+**Phase Jump Inhibitor**
+	abilities
+		abilities
+			[NEW] trader_phase_jump_inhibitor_purge_corruption
+
+## Player Changes
+
+**vasari_rebel**
+	research
+		research_subjects
+			[REMOVED] dlc3_vasari_shroud_removal
+			[NEW] dlc3_vasari_shroud_reduction_0
+			[NEW] dlc3_vasari_shroud_reduction_1
+			[NEW] dlc3_vasari_shroud_reduction_2
+
+
+# Dlc3_herald Changes
+
+## Unit_item Changes
+
+**Phase Destablizer**
+	exotic_price
+		utility
+			count : 3 -> 2
+		[REMOVED] ultimate : {'exotic_type': 'ultimate', 'count': 1}
+	[NEW] ability : dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization
+
+## Ability Changes
+
+**Dimensional Shifter**
+	active_actions
+		targeting_type : unit_targeted -> position_targeted
+		[NEW] position_target_gravity_well_must_be_fully_detected : True
+		[NEW] position_target_relocates_owner_unit : True
+		[REMOVED] target_filters : ['starbase_teleport_target_filter']
+	gui
+		[NEW] tooltip_line_groups : [{'lines': [{'rendering_type': 'single_line', 'label_text': 'tooltip.ability.teleport_to_target', 'value_color': 'positive'}, {'rendering_type': 'single_value', 'label_text': 'tooltip.ability.charge_up_time', 'value_id': 'starbase_teleport_charge_up_duration_value', 'value_suffix': 'seconds'}]}]
+
+**Safeguard Device**
+	passive_actions
+		[NEW] passive_cooldown_time : safeguard_passive_cooldown_time_value
+
+**[NEW] dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization**
+	action_data_source : dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization
+	level_source : unit_item
+	passive_actions
+		persistant_buff : dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization_on_spawner
+	gui
+		tooltip_line_groups
+				header_text : Gravity Well Aura
+				lines
+						rendering_type : single_value
+						label_text : Current {color:hull_points}Hull{color:/} Points Lost on Phase Jump
+						value_id : jump_destablization_hull_damage_value
+						value_float_format : percentage
+						value_color : negative
+						rendering_type : single_value
+						label_text : Current {color:antimatter}Antimatter{color:/} Lost on Phase Jump
+						value_id : jump_destablization_antimatter_remove_value
+						value_float_format : percentage
+						value_color : negative
+
+## Action_data_source Changes
+
+**Dimensional Shifter**
+	target_filters
+		starbase_teleport_target_filter
+			target_filter
+				unit_types
+					[NEW] star
+	action_values
+		[REMOVED] starbase_teleport_damage_value : {'action_value_id': 'starbase_teleport_damage_value', 'action_value': {'values': [120.0]}}
+		[REMOVED] starbase_teleport_radius_value : {'action_value_id': 'starbase_teleport_radius_value', 'action_value': {'values': [4800.0]}}
+
+**Safeguard Device**
+	action_values
+		[NEW] safeguard_passive_cooldown_time_value : {'action_value_id': 'safeguard_passive_cooldown_time_value', 'action_value': {'values': [60.0]}}
+
+**Vile Presence**
+	target_filters
+		vile_presence_auto_cast_target_filter
+			target_filter
+				ownerships
+					[REMOVED] friendly
+					[NEW] none
+					[NEW] self
+
+**[NEW] dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization**
+	target_filters
+			target_filter_id : jump_destablization_target_filter
+			target_filter
+				ownerships
+					enemy
+				constraints
+						constraint_type : can_ever_hyperspace
+						constraint_type : composite_not
+						constraint
+							constraint_type : has_mutation
+							mutation : phase_jump_disruption_immune
+	action_values
+			action_value_id : disruption_on_target_duration
+			action_value
+				values
+					5.0
+			action_value_id : jump_destablization_hull_damage_value
+			action_value
+				transform_type : per_current_hull_points
+				transform_unit
+					unit_type : current_spawner
+				values
+					0.5
+			action_value_id : jump_destablization_penetration_value
+			action_value
+				values
+					1000.0
+			action_value_id : jump_destablization_antimatter_remove_value
+			action_value
+				transform_type : per_current_antimatter
+				transform_unit
+					unit_type : current_spawner
+				values
+					0.5
+
+**dlc3_herald_planet_corruption_spread_mode**
+	target_filters
+		spread_corruption_target_filter
+			target_filter
+				ownerships
+					[REMOVED] ally
+
+## Buff Changes
+
+**Cloak Generator**
+	[NEW] make_dead_on_source_ability_released : True
+
+**Colonize**
+	trigger_event_actions
+		on_current_spawner_planet_colonized
+			action_group
+				actions
+					use_unit_operators_on_single_unit
+						operators
+							increase_planet_track_level
+								[NEW] ignore_shroud_restricted_max_track_level : True
+
+**[NEW] dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization_on_spawner**
+	make_dead_on_source_ability_released
+	make_dead_on_current_spawner_ownership_changed_from_buff_ownership
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : preserve_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	time_actions
+			execution_interval_value : fixed_one
+			action_group
+				constraint
+					constraint_type : unit_passes_unit_constraint
+					unit
+						unit_type : current_spawner
+					unit_constraint
+						constraint_type : is_fully_built
+				actions
+						action_type : use_unit_operators_on_units_in_gravity_well_of_unit
+						gravity_well_origin_unit
+							unit_type : current_spawner
+						operators
+								constraint
+									constraint_type : unit_passes_target_filter
+									unit
+										unit_type : operand_destination
+									target_filter_id : jump_destablization_target_filter
+								operator_type : apply_buff
+								buff : dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization_on_target
+	trigger_event_actions
+			trigger_event_type : on_current_spawner_current_gravity_well_changed
+			action_group
+				actions
+						action_type : make_buff_dead
+						buff : all_child_buffs
+
+**[NEW] dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization_on_target**
+	make_dead_on_parent_buff_made_dead
+	active_duration : disruption_on_target_duration
+	stacking_limit
+		stacking_limit : fixed_one
+		stacking_limit_met_behavior : restart_existing_buff
+	stacking_ownership_type : for_all_players
+	restart_other_stacked_buffs_when_started
+	trigger_event_actions
+			trigger_event_type : on_current_spawner_hyperspace_started
+			action_group
+				actions
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : apply_damage
+								damage_source : ability
+								damage_affect_type : hull_only
+								damage_value : jump_destablization_hull_damage_value
+								penetration_value : jump_destablization_penetration_value
+						action_type : use_unit_operators_on_single_unit
+						destination_unit
+							unit_type : current_spawner
+						operators
+								operator_type : remove_antimatter
+								antimatter_remove_value : jump_destablization_antimatter_remove_value
+			trigger_event_type : on_current_spawner_hyperspace_stopped
+			action_group
+				actions
+						action_type : make_buff_dead
+	unit_mutations
+		phase_jump_disruption
+	gui
+		hud_icon : dlc3_herald_starbase_phase_jump_inhibitor_unit_item_hud_icon
+		name : Phase Destablizer
+		is_expire_time_suppressed
+		is_visible_within_unit_tooltip
+		visibility_scope : negative
+
+**dlc3_herald_safeguard_on_self**
+	trigger_event_actions
+		on_current_spawner_damaged
+			action_group
+				actions
+					[NEW] change_ability_remaining_cooldown : {'action_type': 'change_ability_remaining_cooldown', 'ability': {'ability_type': 'source_ability'}, 'cooldown_type': 'passive', 'change_type': 'reset', 'reduction_value': 'fixed_one'}
+
+**dlc3_herald_starbase_teleporter_charge_up**
+	time_actions
+		starbase_teleport_charge_up_duration_value
+			action_group
+				actions
+					constraint
+						unit
+							unit_type : target -> target_gravity_well
+					operators
+						teleport_to_gravity_well
+							destination_reference_unit
+								unit_type : target -> target_gravity_well
+							[NEW] destination_position : {'position_type': 'target_position'}
+
+**dlc3_herald_titan_crest_cloaking_damage_boost**
+	[NEW] make_dead_on_source_ability_released : True
+
+**dlc3_herald_titan_crest_cloaking_damage_taken_degrade**
+	[NEW] make_dead_on_source_ability_released : True
+
+**dlc3_herald_titan_crest_cloaking_hyperspace_degrade**
+	[NEW] make_dead_on_source_ability_released : True
+
+**dlc3_herald_titan_crest_cloaking_offensive_action_degrade**
+	[NEW] make_dead_on_source_ability_released : True
+
+## Unit Changes
+
+**Sythren Onslaught**
+	weapons
+		weapons
+			dlc3_herald_missile_frigate_shock_cannon
+				light_shock_cannon
+					tags
+						[REMOVED] autocannon
+						[REMOVED] physical
+						[NEW] shock_cannon
+						[NEW] energy
+			dlc3_herald_missile_frigate_void_missile
+				void_missile
+					range : 10000.0 -> 12500.0
+					penetration : 400.0 -> 450.0
+
+**Void Blast Charge**
+	physics
+		max_linear_speed : 1750.0 -> 2000.0
+		time_to_max_linear_speed : 7.0 -> 8.0
+		max_angular_speed : 75.0 -> 60.0
+		time_to_max_angular_speed : 3.0 -> 2.0
+	health
+		levels
+			max_armor_points : 5.0 -> 10.0
+
+## Unit_skin Changes
+
+**Zhaltharien Anathema**
+	skin_stages
+		effects
+			hyperspace_effects
+				charge_effect_between_stars : hyperspace_tech_titan_chargeup_interstellar -> dlc3_hyperspace_portal_charge_large
+				charge_effect_destabilized : hyperspace_tech_titan_chargeup_unstable -> dlc3_hyperspace_portal_charge_large
+			damage_effects
+				max_damage_effect_count : 100 -> 50
+				damage_effects
+					0
+						max_count : 15 -> 24
+						weight : 10.0 -> 4.0
+						hull_percentage_threshold : 0.99 -> 0.4
+						particle_effect : damage_air_decompression -> dlc3_herald_damage_stage3
+						[REMOVED] sound : ambient_loop_airdecompression
+					1
+						max_count : 5 -> 8
+						weight : 5.0 -> 4.0
+						hull_percentage_threshold : 0.99 -> 0.7
+						particle_effect : damage_smoke_2 -> dlc3_herald_damage_stage3
+					2
+						max_count : 10 -> 18
+						weight : 5.0 -> 3.0
+						hull_percentage_threshold : 0.75 -> 0.55
+						particle_effect : damage_smoke_3 -> dlc3_herald_damage_stage2
+					3
+						max_count : 15 -> 8
+						weight : 15.0 -> 3.0
+						hull_percentage_threshold : 0.75 -> 0.8
+						particle_effect : tec_damage_escaping_gas -> dlc3_herald_damage_stage2
+						[REMOVED] sound : ambient_loop_tech_escaping_gas
+					4
+						max_count : 10 -> 20
+						weight : 10.0 -> 2.0
+						hull_percentage_threshold : 0.99 -> 0.95
+						particle_effect : damage_electricity -> dlc3_herald_damage_stage1
+						[REMOVED] sound : ambient_loop_electrical_damage
+			[REMOVED] flair_effects : [{'mesh_point_name': 'center', 'particle_effect': 'tec_damage_rebel_titan', 'constraint': 'is_crippled'}]
+
+## Research_subject Changes
+
+**dlc3_herald_max_supply_2**
+	research_time : 155.0 -> 105.0
+	price
+		credits : 1000.0 -> 650.0
+		metal : 350.0 -> 200.0
+		crystal : 350.0 -> 200.0
+
+**dlc3_herald_max_supply_3**
+	research_time : 235.0 -> 175.0
+	price
+		credits : 1400.0 -> 1050.0
+		metal : 600.0 -> 400.0
+		crystal : 600.0 -> 400.0
+
+**dlc3_herald_max_supply_4**
+	research_time : 330.0 -> 260.0
+	price
+		credits : 1800.0 -> 1450.0
+		metal : 850.0 -> 650.0
+		crystal : 850.0 -> 650.0
+
+**dlc3_herald_unlock_retributive_capacitive_field_item**
+	research_time : 175.0 -> 260.0
+	price
+		credits : 1050.0 -> 1450.0
+		metal : 400.0 -> 650.0
+		crystal : 400.0 -> 650.0
+
+## Player Changes
+
+**dlc3_herald**
+	research
+		research_subjects
+			[NEW] dlc3_herald_unlock_starbase_phase_jump_inhibitor_item
+	ship_components
+		[NEW] dlc3_herald_starbase_phase_jump_inhibitor
+	planet_types
+		city
+			tracks
+				population
+					5
+						population_growth_rate : 0.025 -> 0.03
+		ferrous
+			tracks
+				population
+					2
+						population_growth_rate : 0.01 -> 0.015
+					3
+						population_growth_rate : 0.01 -> 0.02
+		ice
+			tracks
+				influence
+					3
+						max_health_points : 500 -> 750
+		volcanic_moon
+			tracks
+				population
+					2
+						population_growth_rate : 0.01 -> 0.015
+		oceanic
+			tracks
+				influence
+					3
+						max_health_points : 500 -> 750
+		volcanic
+			tracks
+				population
+					2
+						population_growth_rate : 0.01 -> 0.015
+		ship_graveyard
+			tracks
+				population
+					1
+						metal_income_rate_per_population : 0.0038 -> 0.0048
+					2
+						metal_income_rate_per_population : 0.0038 -> 0.0048
+
+
+# Viturak Changes
+
+
+# Pirate Changes
+
+## Ability Changes
+
+**Redline Navigation**
+	gui
+		tooltip_line_groups
+			2
+				lines
+					single_value
+						label_text : pirate_king_capital_ship_redline_navigation_hull_lost -> tooltip.ability.hull_lost_on_hyperspace
+
+
+# Pranast Changes
+
+
+# Jiskun Changes
+
+
+# Eivonns Changes
+
+
+# Aluxian Changes
+
+
+# Ancient Changes
+
+
+# Artifact Changes

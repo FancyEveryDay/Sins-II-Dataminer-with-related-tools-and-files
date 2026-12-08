@@ -1,0 +1,31 @@
+{
+    "version": 0,
+    "action_data_source": "dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization",
+    "level_source": "unit_item",
+    "passive_actions":
+    {
+        "persistant_buff": "dlc3_herald_starbase_phase_jump_inhibitor_jump_destablization_on_spawner"
+    },
+    "gui":
+    {
+        "tooltip_line_groups": [
+        {
+            "header_text": "tooltip.ability.gravity_well_aura_sub_header_label",
+            "lines": [
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.hull_lost_on_hyperspace",
+                "value_id": "jump_destablization_hull_damage_value",
+                "value_float_format": "percentage",
+                "value_color": "negative"
+            },
+            {
+                "rendering_type": "single_value",
+                "label_text": "tooltip.ability.antimatter_lost_on_hyperspace",
+                "value_id": "jump_destablization_antimatter_remove_value",
+                "value_float_format": "percentage",
+                "value_color": "negative"
+            }]
+        }]
+    }
+}

@@ -1,0 +1,102 @@
+{
+    "version": 0,
+    "make_dead_on_all_finite_time_actions_done": true,
+    "stacking_ownership_type": "for_all_players",
+    "restart_other_stacked_buffs_when_started": true,
+    "trigger_event_actions": [
+    {
+        "trigger_event_type": "on_buff_started",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "start_buff_effect",
+                "effect_definition":
+                {
+                    "binding": "unit_skin",
+                    "mesh_point": "center",
+                    "effect": "dlc3_herald_super_mass_summoning_area"
+                }
+            }]
+        }
+    }],
+    "time_actions": [
+    {
+        "execution_interval_count_value": "fixed_one",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_units_in_radius_of_unit",
+                "radius_origin_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "radius_value": "mass_summoning_radius_value",
+                "operators_constraint":
+                {
+                    "constraint_type": "unit_passes_target_filter",
+                    "unit":
+                    {
+                        "unit_type": "operand_destination"
+                    },
+                    "target_filter_id": "mass_summoning_ship_target_filter"
+                },
+                "operators": [
+                {
+                    "operator_type": "apply_buff",
+                    "buff": "dlc3_herald_super_mass_summoning_on_target"
+                }]
+            }]
+        }
+    },
+    {
+        "first_action_delay_time_value": "mass_summoning_charge_time_value",
+        "execution_interval_count_value": "fixed_one",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_units_in_gravity_well_of_unit",
+                "gravity_well_origin_unit":
+                {
+                    "unit_type": "current_spawner"
+                },
+                "operators_constraint":
+                {
+                    "constraint_type": "composite_and",
+                    "constraints": [
+                    {
+                        "constraint_type": "unit_passes_target_filter",
+                        "unit":
+                        {
+                            "unit_type": "operand_destination"
+                        },
+                        "target_filter_id": "mass_summoning_ship_target_filter"
+                    },
+                    {
+                        "constraint_type": "unit_passes_unit_constraint",
+                        "unit":
+                        {
+                            "unit_type": "operand_destination"
+                        },
+                        "unit_constraint":
+                        {
+                            "constraint_type": "has_buff",
+                            "buff": "dlc3_herald_super_mass_summoning_on_target",
+                            "include_pending_buffs": true
+                        }
+                    }]
+                },
+                "operators": [
+                {
+                    "operator_type": "teleport_to_gravity_well",
+                    "destination_reference_unit":
+                    {
+                        "unit_type": "first_spawner"
+                    }
+                }]
+            }]
+        }
+    }]
+}

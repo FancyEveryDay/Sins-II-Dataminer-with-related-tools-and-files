@@ -1,0 +1,22 @@
+{
+    "version": 0,
+    "domain": "military",
+    "tier": 4,
+    "field": "military_awakening",
+    "field_coord": [8, 6],
+    "research_time": 330.0,
+    "price":
+    {
+        "credits": 1800.0,
+        "metal": 850.0,
+        "crystal": 850.0
+    },
+    "prerequisites": [
+        ["dlc3_herald_unlock_super_capital_ship"]
+    ],
+    "name": "dlc3_herald_unlock_super_capital_ship_back_cloak_unit_item_research_subject_name",
+    "name_uppercase": "dlc3_herald_unlock_super_capital_ship_back_cloak_unit_item_research_subject_name_uppercase",
+    "hud_icon": "dlc3_herald_super_capital_ship_back_cloak_hud_icon",
+    "tooltip_picture": "dlc3_herald_super_capital_ship_back_cloak_tooltip_picture",
+    "required_product": "dlc_Herald"
+}

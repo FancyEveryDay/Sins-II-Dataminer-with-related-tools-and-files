@@ -1,0 +1,272 @@
+{
+    "version": 0,
+    "spatial":
+    {
+        "radius": 3260.284863,
+        "surface_radius": 4955.87207,
+        "line_of_sight_radius": 4955.87207,
+        "box":
+        {
+            "center": [0.002441, 0.0, -0.002441],
+            "extents": [2973.520313, 1173.518848, 2967.653613]
+        },
+        "can_collide": false
+    },
+    "gravity_well_fixture":
+    {
+        "inner_move_distance": 12000.0,
+        "axis_rotation_speed": [0.0, 0.0],
+        "axis_tilt_angle": [0.0, 0.0],
+        "is_portal": true,
+        "portal_open_delay": 1.0,
+        "portal_open_duration": 2.0,
+        "portal_close_duration": 2.0,
+        "portal_close_delay": 0.0,
+        "portal_unit_emitter":
+        {
+            "interval_seconds": 120.0,
+            "max_waves": 8,
+            "max_live_supply_owner_max_supply_scalar": 2.5,
+            "special_operation_unit_kind": "dark_star_invasion",
+            "waves": [
+            {
+                "wave_count": 2,
+                "supply": 60,
+                "spawn_units":
+                {
+                    "required_units": [
+                    {
+                        "unit": "dlc3_herald_heavy_frigate",
+                        "count": [2, 3]
+                    }],
+                    "random_units": [
+                    {
+                        "unit": "dlc3_herald_attack_corvette",
+                        "weight": 6.0
+                    },
+                    {
+                        "unit": "dlc3_herald_missile_frigate",
+                        "weight": 5.0
+                    },
+                    {
+                        "unit": "dlc3_herald_antifighter_frigate",
+                        "weight": 3.0
+                    },
+                    {
+                        "unit": "dlc3_herald_cloak_frigate",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_long_range_cruiser",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_defiler_cruiser",
+                        "weight": 1.0
+                    }],
+                    "formation_type": "ships_and_structures"
+                }
+            },
+            {
+                "wave_count": 2,
+                "supply": 190,
+                "spawn_units":
+                {
+                    "required_units": [
+                    {
+                        "unit": "dlc3_herald_heavy_frigate",
+                        "count": [3, 4]
+                    },
+                    {
+                        "unit": "dlc3_herald_battle_capital_ship",
+                        "count": [1, 1]
+                    }],
+                    "random_units": [
+                    {
+                        "unit": "dlc3_herald_attack_corvette",
+                        "weight": 4.0
+                    },
+                    {
+                        "unit": "dlc3_herald_missile_frigate",
+                        "weight": 5.0
+                    },
+                    {
+                        "unit": "dlc3_herald_antifighter_frigate",
+                        "weight": 3.0
+                    },
+                    {
+                        "unit": "dlc3_herald_cloak_frigate",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_long_range_cruiser",
+                        "weight": 3.0
+                    },
+                    {
+                        "unit": "dlc3_herald_siege_cruiser",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_carrier_cruiser",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_defiler_cruiser",
+                        "weight": 1.0
+                    },
+                    {
+                        "unit": "dlc3_herald_siege_capital_ship",
+                        "weight": 1.0
+                    },
+                    {
+                        "unit": "dlc3_herald_carrier_capital_ship",
+                        "weight": 1.0
+                    }],
+                    "formation_type": "ships_and_structures"
+                }
+            },
+            {
+                "wave_count": 2,
+                "supply": 280,
+                "spawn_units":
+                {
+                    "required_units": [
+                    {
+                        "unit": "dlc3_herald_super_capital_ship",
+                        "count": [1, 1]
+                    },
+                    {
+                        "unit": "dlc3_herald_heavy_frigate",
+                        "count": [3, 4]
+                    }],
+                    "random_units": [
+                    {
+                        "unit": "dlc3_herald_missile_frigate",
+                        "weight": 5.0
+                    },
+                    {
+                        "unit": "dlc3_herald_antifighter_frigate",
+                        "weight": 3.0
+                    },
+                    {
+                        "unit": "dlc3_herald_cloak_frigate",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_long_range_cruiser",
+                        "weight": 3.0
+                    },
+                    {
+                        "unit": "dlc3_herald_siege_cruiser",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_carrier_cruiser",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_defiler_cruiser",
+                        "weight": 1.0
+                    },
+                    {
+                        "unit": "dlc3_herald_battle_capital_ship",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_siege_capital_ship",
+                        "weight": 1.0
+                    },
+                    {
+                        "unit": "dlc3_herald_carrier_capital_ship",
+                        "weight": 1.0
+                    },
+                    {
+                        "unit": "dlc3_herald_support_capital_ship",
+                        "weight": 1.0
+                    }],
+                    "formation_type": "ships_and_structures"
+                }
+            },
+            {
+                "supply": 420,
+                "spawn_units":
+                {
+                    "required_units": [
+                    {
+                        "unit": "dlc3_herald_titan",
+                        "count": [1, 1]
+                    },
+                    {
+                        "unit": "dlc3_herald_super_capital_ship",
+                        "count": [1, 1]
+                    },
+                    {
+                        "unit": "dlc3_herald_heavy_frigate",
+                        "count": [3, 4]
+                    }],
+                    "random_units": [
+                    {
+                        "unit": "dlc3_herald_missile_frigate",
+                        "weight": 5.0
+                    },
+                    {
+                        "unit": "dlc3_herald_antifighter_frigate",
+                        "weight": 3.0
+                    },
+                    {
+                        "unit": "dlc3_herald_cloak_frigate",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_long_range_cruiser",
+                        "weight": 3.0
+                    },
+                    {
+                        "unit": "dlc3_herald_siege_cruiser",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_carrier_cruiser",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_defiler_cruiser",
+                        "weight": 1.0
+                    },
+                    {
+                        "unit": "dlc3_herald_battle_capital_ship",
+                        "weight": 2.0
+                    },
+                    {
+                        "unit": "dlc3_herald_siege_capital_ship",
+                        "weight": 1.0
+                    },
+                    {
+                        "unit": "dlc3_herald_carrier_capital_ship",
+                        "weight": 1.0
+                    },
+                    {
+                        "unit": "dlc3_herald_support_capital_ship",
+                        "weight": 1.0
+                    }],
+                    "formation_type": "ships_and_structures"
+                }
+            }]
+        }
+    },
+    "user_interface":
+    {
+        "can_ever_be_selected": true,
+        "selection_priority": 100,
+        "under_cursor_type": "sphere_box"
+    },
+    "items":
+    {},
+    "target_filter_unit_type": "uncolonizable",
+    "skin_groups": [
+    {
+        "skins": [
+            "dlc3_dark_star_rift_fixture_0"]
+    }],
+    "action_effect_size": "medium_unit"
+}

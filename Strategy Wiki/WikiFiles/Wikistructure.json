@@ -634,7 +634,8 @@
   "strike_craft_kind": null,
   "carrier_capacity": null,
   "abilities": [
-   "Impassable Gravity Well"
+   "Impassable Gravity Well",
+   "Phasic Energy Regulation"
   ],
   "levels": null,
   "weapons": null
@@ -1399,7 +1400,7 @@
    ]
   },
   "capture_weight": null,
-  "description": "Build Corruption Reservoirs to corrupt the local planet. Additional Corruption Reservoirs can offset the corruption upkeep costs imposed by Shroud Modes.",
+  "description": "Corruption Reservoirs apply {color:corruption}planetary corruption{color:/} to the local planet.\\n\\nAdditional Corruption Reservoirs can offset the {color:corruption}planetary corruption{color:/} upkeep costs imposed by Shroud Modes.",
   "squadron_size": null,
   "strike_craft_kind": null,
   "carrier_capacity": null,
@@ -3173,7 +3174,8 @@
   "strike_craft_kind": null,
   "carrier_capacity": null,
   "abilities": [
-   "Phase Jump Disruption"
+   "Phase Jump Disruption",
+   "Phasic Energy Regulation"
   ],
   "levels": null,
   "weapons": null
@@ -3991,7 +3993,8 @@
   "strike_craft_kind": null,
   "carrier_capacity": null,
   "abilities": [
-   "Phase Jump Disruption"
+   "Phase Jump Disruption",
+   "Phasic Energy Regulation"
   ],
   "levels": null,
   "weapons": null

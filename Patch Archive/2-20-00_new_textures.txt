@@ -1,0 +1,10 @@
+________________________________________
+     New Textures for Patch 2-20-00     
+________________________________________
+
+[NEW] observer_windows_hidden_icon.png
+[NEW] observer_windows_hidden_icon150.png
+[NEW] observer_windows_hidden_icon200.png
+[NEW] observer_windows_shown_icon.png
+[NEW] observer_windows_shown_icon150.png
+[NEW] observer_windows_shown_icon200.png

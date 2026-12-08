@@ -321,8 +321,8 @@ def FormatUnitEntries(UnitList, weaponDict, filter = AlwaysContains, outputFile 
             except KeyError: unitAntimatterAmt = None
 
         try:
-            startingAntimatterRegen = int(unitDict["levels"]["levels"][0]["unit_modifiers"]["additive_values"]["antimatter_restore_rate"] )
-            endingAntimatterRegen = int(unitDict["levels"]["levels"][9]["unit_modifiers"]["additive_values"]["antimatter_restore_rate"] )
+            startingAntimatterRegen = float(unitDict["levels"]["levels"][0]["unit_modifiers"]["additive_values"]["antimatter_restore_rate"] )
+            endingAntimatterRegen = float(unitDict["levels"]["levels"][9]["unit_modifiers"]["additive_values"]["antimatter_restore_rate"] )
             unitAntimatterRegen = f"{startingAntimatterRegen} - {endingAntimatterRegen} (+{round((endingAntimatterRegen - startingAntimatterRegen) / 9, 2)}/lvl)"
         except:
             try: unitAntimatterRegen = unitDict["antimatter"]["antimatter_restore_rate"]

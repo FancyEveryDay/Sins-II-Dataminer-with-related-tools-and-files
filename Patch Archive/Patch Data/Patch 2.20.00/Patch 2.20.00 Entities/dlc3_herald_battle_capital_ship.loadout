@@ -1,0 +1,142 @@
+{
+    "loadouts": [
+    {
+        "name": "default",
+        "ability_picking_order": [0, 1, 2, 0, 1, 2, 0, 1, 2, 0],
+        "required_items": [
+        {
+            "slot_index": 0,
+            "candidates": [
+            {
+                "item": "dlc3_herald_infused_armor",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_metamorphic_structure",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_dissipation_field",
+                "priority": 1
+            }]
+        },
+        {
+            "slot_index": 1,
+            "candidates": [
+            {
+                "item": "dlc3_herald_null_catalyst",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_immolation_beam",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_cloak_detector_array",
+                "priority": 1
+            }]
+        },
+        {
+            "slot_index": 2,
+            "candidates": [
+            {
+                "item": "dlc3_herald_safeguard",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_energized_lattice",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_infused_reactor",
+                "priority": 1
+            }]
+        },
+        {
+            "slot_index": 3,
+            "candidates": [
+            {
+                "item": "dlc3_herald_antimatter_osmosis",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_movement_boost_field",
+                "priority": 1
+            }]
+        }]
+    },
+    {
+        "name": "cloak_detector_response",
+        "ability_picking_order": [0, 1, 2, 0, 1, 2, 0, 1, 2, 0],
+        "required_items": [
+        {
+            "slot_index": 0,
+            "candidates": [
+            {
+                "item": "dlc3_herald_cloak_detector_array",
+                "priority": 10
+            }]
+        },
+        {
+            "slot_index": 1,
+            "candidates": [
+            {
+                "item": "dlc3_herald_infused_armor",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_metamorphic_structure",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_dissipation_field",
+                "priority": 1
+            }]
+        },
+        {
+            "slot_index": 2,
+            "candidates": [
+            {
+                "item": "dlc3_herald_null_catalyst",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_immolation_beam",
+                "priority": 2
+            }]
+        },
+        {
+            "slot_index": 3,
+            "candidates": [
+            {
+                "item": "dlc3_herald_safeguard",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_energized_lattice",
+                "priority": 2
+            },
+            {
+                "item": "dlc3_herald_infused_reactor",
+                "priority": 1
+            }]
+        }]
+    }],
+    "required_loadouts": [
+    {
+        "loadout": "default",
+        "priority": 5,
+        "target_count_in_empire": 1
+    },
+    {
+        "loadout": "cloak_detector_response",
+        "priority": 10,
+        "target_count_in_empire": 1,
+        "requires_enemy_cloak_observed": true
+    }],
+    "weighted_random_loadouts": [
+    {
+        "loadout": "default",
+        "weight": 1.0
+    }]
+}

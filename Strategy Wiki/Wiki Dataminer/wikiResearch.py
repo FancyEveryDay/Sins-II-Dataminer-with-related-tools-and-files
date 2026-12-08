@@ -128,15 +128,21 @@ def main(prereqsDict):
             print(f"{i} has no name")
             name = i.name.replace(".research_subject", "")
 
+        # get race for localized text calls
+        if "dlc" in nameCall:
+            raceCall = "_".join(nameCall.split("_")[:2])
+        else:
+            raceCall = nameCall.split("_")[0]
+
+        subject['domain'] = LOCALIZED_TEXT.get(f"{raceCall.lower()}_research_domain_partial_name_{subject['domain']}", subject['domain'].capitalize())
+        subject['tier'] = f"{subject['domain'].capitalize()} {getTierNumerals(subject['tier'])}" # We're going to change this back like immediately -_-
+
+        # Get display race
         race = getRace(subject['id'])
 
         if race:
             name = race + ' ' + name
             subject['race'] = race
-
-        subject['domain'] = LOCALIZED_TEXT.get(f"{race.lower()}_research_domain_partial_name_{subject['domain']}", subject['domain'].capitalize())
-        subject['tier'] = f"{subject['domain'].capitalize()} {getTierNumerals(subject['tier'])}" # We're going to change this back like immediately -_-
-
 
         try:
             subject['description'] = LOCALIZED_TEXT.get(subject['description'], None)

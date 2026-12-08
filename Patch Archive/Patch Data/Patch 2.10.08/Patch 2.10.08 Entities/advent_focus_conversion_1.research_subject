@@ -1,0 +1,33 @@
+{
+    "version": 0,
+    "domain": "civilian",
+    "tier": 1,
+    "field": "civilian_material",
+    "field_coord": [3, 10],
+    "research_time": 150.0,
+    "price":
+    {
+        "credits": 550.0,
+        "metal": 150.0,
+        "crystal": 350.0
+    },
+    "exotic_price": [
+    {
+        "exotic_type": "economic",
+        "count": 1
+    }],
+    "prerequisites": [
+        ["advent_focus_conversion_0"]
+    ],
+    "empire_modifiers": [
+    {
+        "value_behavior": "additive",
+        "modifier_type": "unity_mana_to_credits_conversion_rate",
+        "value": 3.0
+    }],
+    "name": "advent_focus_conversion_1_research_subject_name",
+    "name_uppercase": "advent_focus_conversion_1_research_subject_name_uppercase",
+    "description": "advent_focus_conversion_1_research_subject_description",
+    "hud_icon": "advent_focus_conversion_1_research_subject_hud_icon",
+    "tooltip_picture": "advent_focus_conversion_1_research_subject_tooltip_picture"
+}

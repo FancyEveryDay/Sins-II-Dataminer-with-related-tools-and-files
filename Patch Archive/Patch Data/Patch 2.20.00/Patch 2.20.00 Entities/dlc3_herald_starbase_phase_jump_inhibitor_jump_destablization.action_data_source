@@ -1,0 +1,64 @@
+{
+    "version": 0,
+    "target_filters": [
+    {
+        "target_filter_id": "jump_destablization_target_filter",
+        "target_filter":
+        {
+            "ownerships": [
+                "enemy"
+            ],
+            "constraints": [
+            {
+                "constraint_type": "can_ever_hyperspace"
+            },
+            {
+                "constraint_type": "composite_not",
+                "constraint":
+                {
+                    "constraint_type": "has_mutation",
+                    "mutation": "phase_jump_disruption_immune"
+                }
+            }]
+        }
+    }],
+    "action_values": [
+    {
+        "action_value_id": "disruption_on_target_duration",
+        "action_value":
+        {
+            "values": [5.0]
+        }
+    },
+    {
+        "action_value_id": "jump_destablization_hull_damage_value",
+        "action_value":
+        {
+            "transform_type": "per_current_hull_points",
+            "transform_unit":
+            {
+                "unit_type": "current_spawner"
+            },
+            "values": [0.5]
+        }
+    },
+    {
+        "action_value_id": "jump_destablization_penetration_value",
+        "action_value":
+        {
+            "values": [1000.0]
+        }
+    },
+    {
+        "action_value_id": "jump_destablization_antimatter_remove_value",
+        "action_value":
+        {
+            "transform_type": "per_current_antimatter",
+            "transform_unit":
+            {
+                "unit_type": "current_spawner"
+            },
+            "values": [0.5]
+        }
+    }]
+}

@@ -1,0 +1,78 @@
+{
+    "version": 0,
+    "make_dead_on_current_spawner_made_dead": true,
+    "stacking_limit":
+    {
+        "stacking_limit": "fixed_one",
+        "stacking_limit_met_behavior": "preserve_existing_buff"
+    },
+    "stacking_ownership_type": "for_all_players",
+    "restart_other_stacked_buffs_when_started": false,
+    "time_actions": [
+    {
+        "execution_interval_value": "stellar_shrouding_beam_sustain_interval_value",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "target"
+                },
+                "operators": [
+                {
+                    "operator_type": "sustain_shrouding"
+                }]
+            },
+            {
+                "constraint":
+                {
+                    "constraint_type": "composite_not",
+                    "constraint":
+                    {
+                        "constraint_type": "unit_passes_unit_constraint",
+                        "unit":
+                        {
+                            "unit_type": "target"
+                        },
+                        "unit_constraint":
+                        {
+                            "constraint_type": "is_shrouding",
+                            "require_shrouding_player_is_targeter": true
+                        }
+                    }
+                },
+                "action_type": "make_buff_dead"
+            }]
+        }
+    },
+    {
+        "first_action_delay_time_value": "stellar_shrouding_beam_first_beam_segment_delay_value",
+        "execution_interval_value": "stellar_shrouding_beam_segment_duration_value",
+        "action_group":
+        {
+            "actions": [
+            {
+                "action_type": "use_unit_operators_on_single_unit",
+                "destination_unit":
+                {
+                    "unit_type": "target"
+                },
+                "operators": [
+                {
+                    "operator_type": "play_weapon_effects",
+                    "effect_alias_binding": "action_data_source",
+                    "mesh_point": "bomb",
+                    "effects":
+                    {
+                        "beam_effect": "dlc3_herald_stellar_shrouding_beam_segment",
+                        "max_planet_equator_variance": 0.0,
+                        "destination_ignores_fixture_rotation": true
+                    },
+                    "beam_duration": "stellar_shrouding_beam_segment_duration_value"
+                }]
+            }]
+        }
+    }]
+}

@@ -1,0 +1,28 @@
+{
+    "version": 0,
+    "domain": "military",
+    "tier": 4,
+    "field": "military_awakening",
+    "field_coord": [9, 7],
+    "research_time": 360.0,
+    "price":
+    {
+        "credits": 1850.0,
+        "metal": 900.0,
+        "crystal": 900.0
+    },
+    "exotic_price": [
+    {
+        "exotic_type": "ultimate",
+        "count": 5
+    }],
+    "prerequisites": [
+        ["dlc3_herald_unlock_super_capital_ship"]
+    ],
+    "name": "dlc3_herald_unlock_faction_victory_item_research_subject_name",
+    "name_uppercase": "dlc3_herald_unlock_faction_victory_item_research_subject_name_uppercase",
+    "hud_icon": "dlc3_herald_stellar_shrouding_beam_hud_icon",
+    "tooltip_picture": "dlc3_herald_stellar_shrouding_beam_tooltip_picture",
+    "simulation_option_is_active": "factional_victory_enabled",
+    "required_product": "dlc_Herald"
+}
